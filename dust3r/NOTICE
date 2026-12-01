@@ -1,0 +1,16 @@
+DUSt3R
+Copyright 2024-present NAVER Corp.
+
+datasets_preprocess/preprocess_scannetpp.py is from the DUSt3R revision used to
+prepare the ScanNet++ v2 training data:
+https://github.com/naver/dust3r/blob/4c24a6ebf04809f2cfe59915e51779c8984aaa40/datasets_preprocess/preprocess_scannetpp.py
+
+This project contains subcomponents with separate copyright notices and license terms. 
+Your use of the source code for these subcomponents is subject to the terms and conditions of the following licenses.
+
+====
+
+naver/croco
+https://github.com/naver/croco/
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0

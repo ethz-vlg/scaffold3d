@@ -1,0 +1,12 @@
+# Source mappings
+
+## Camera evaluation
+
+The immediate public comparison for `ggpt_evaluation/utils/{metric_camera,metric_posediffuse}.py` is [GGPT at 18b99d3](https://github.com/ChenYutongTHU/GGPT/tree/18b99d3319345d31a0223dffae9a4a640e997765/utils), same two filenames. All three plus five retained functions match that source as Python syntax trees; GGPT's files also contain code not bundled here. The local import is `d7f92289ec11503bb4ac51fd3077c19070f56390`.
+
+- **RayDiffusion.** All 12 executable statements in `metric_camera.py:compute_optimal_alignment` match the cited [ray_diffusion/eval/utils.py at f53303a](https://github.com/jasonyzhang/RayDiffusion/blob/f53303a2983f04b1ce6e60c967cecd1e1695b74f/ray_diffusion/eval/utils.py). See [Jason Y. Zhang's LICENSE](RayDiffusion-LICENSE.txt). This does **not** attribute the GGPT extrinsic pair enumeration, FOV scoring or any evaluation mask to RayDiffusion.
+- **PoseDiffusion.** In `metric_posediffuse.py`, `calculate_auc_np` and `translation_angle` match the function text in [PoseDiffusion pose_diffusion/util/metric.py at b138198](https://github.com/facebookresearch/PoseDiffusion/blob/b138198e2891a0f1a1c3435614b9490adb7fd4d6/pose_diffusion/util/metric.py); `rotation_angle` matches as a syntax tree. `compare_translation_by_angle` adds NumPy-to-Torch input conversion; the remaining eight statements match. Preserve the Meta source header and the [PoseDiffusion LICENSE.txt](PoseDiffusion-VGGSfM-LICENSE.txt). Related implementations exist in [VGGSfM](https://github.com/facebookresearch/vggsfm/blob/e1d9d2eb2b3575525792206fb94b2c749c58dc50/vggsfm/utils/metric.py) and [VGGT evaluation](https://github.com/facebookresearch/vggt/blob/4b8be14b574b58c91ecd699122daf3d8004901d4/evaluation/test_co3d.py); shared statements do not establish which repository GGPT copied from. The local `so3_relative_angle` matches GGPT; an earlier source has not been established.
+
+## Pi3X loss
+
+In `scripts/pi3x/loss.py`, ten alignment helpers through `align_points_scale` match executable bodies, and `weighted_mean`, `angle_diff_vec3`, and `_smooth` match function text. Not a claim about the entire Pi3 loss. Source: [MoGe moge/ at 6b8b43d](https://github.com/microsoft/MoGe/tree/6b8b43db567ca4b08615c39b42cffd6c76cada29/moge): `utils/{alignment,geometry_torch}.py`, `train/losses.py` See [MoGe LICENSE](MoGe-LICENSE.txt), Microsoft; also retain the immediate [Pi3 notice](Pi3-LICENSE.txt).

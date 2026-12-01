@@ -1,0 +1,13 @@
+{
+  "files": {
+    "ggpt/dataloader/base_dataset.py": "f4d0e68e8076971f15ddf4c7d7c801196257d751b871de37d32cae7060b63492",
+    "ggpt/model/base.py": "b4d9deb00f56c941f38fe029f243fcff4192d4fdd18929ba3a61bf3cd50e89d2",
+    "ggpt/model/pointtransformer_v3.py": "471d56316b198033dc359902bfe86b9f68a2aada9827bc4cbcbee3a32cc83230"
+  },
+  "patch_sha256": "7018d7ef35d80b6ef7d89b5e73a2334d4a7312d2abde6841cd31a223da515675",
+  "public_commit": "18b99d3319345d31a0223dffae9a4a640e997765",
+  "sparse_paths": [
+    "ggpt/model/base.py",
+    "ggpt/model/pointtransformer_v3.py"
+  ]
+}

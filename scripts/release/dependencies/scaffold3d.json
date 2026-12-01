@@ -1,0 +1,42 @@
+{
+  "files": {
+    "README.md": "ae7fe7208002903549711f60a476b5435f3b73204890f89fab8caf9cbf93d63b",
+    "configs/benchmark_ggpt.yaml": "dded302dc9098c453e95ed7efc13b2b641247b9a5263daf9d1524a2e2a8b18f1",
+    "configs/benchmark_sfm.yaml": "89a7f3524105dd2751e7395993c95de146be5e195e1d9f4d52c7586f0574892d",
+    "feedforward/__init__.py": "873c1a41477c0a368be1b1c1fc3fd992331ea23c9278997f615b313adb51c59a",
+    "ggpt/dataloader/__init__.py": "2ce9cd6877b9e806d8b1d059b95f9823185e1e313f276b9014ddb7b92d271b7a",
+    "ggpt/dataloader/base_dataset.py": "61f35c26c4ef2dcaa82b7238de9ec3ed311a79d9ba28e62d747256723350e59b",
+    "ggpt/dataloader/points_utils.py": "4489d798ee9468f7461bf7fc41e12e3cf5483f3e52de070a608659a1b7baad9d",
+    "matching/__init__.py": "4b5a11c21a6d2a7910ad74751e66aa4fb63d283f0ad23bb2f041aed88ac661b1",
+    "matching/densematcher.py": "9e2fcaaa9709e4d99ac627ce847844dd6682d94e6b23d3bcc16c1c51ce64b080",
+    "matching/vis_match.py": "f105275af1d79702c300594787b9878fb84c937bee061c3cb03f475e36c94768",
+    "sfm/__init__.py": "9aa4fae2d017a9ed8e37cf53e50fdc507769ce95333a5ef9535f6a4b242c2e1a",
+    "sfm/sfm_func.py": "0ee554b73dafb06b8c3aa15e8fab37de9753ebb94b4e7550c8717668d0d87de5",
+    "utils/__init__.py": "f6bb19bec90660d941f1201e4c83e47531c1263eab80cdf2287bdc6cb1fe04b9",
+    "utils/basic.py": "a195f317c5c71bcf5d19c6a616a695808d6bcceac105b435d5f2322d0ccdeeb6",
+    "utils/common.py": "24a7aafa8a6d490a10a0dbeba77f8c1e0c5c69b2c77f7272812100780a380c32",
+    "utils/geometry.py": "aaeeb7df00d1ec4f76a4bb4adfd5e17ce1c244c7e33f86949d897d1ec947c9bd",
+    "utils/points.py": "dc0dddba721d40b806bd3326a8708816d017000dbde399e8be49fd0e243371b8",
+    "utils/to_pycolmap.py": "56487b55247f2aea6a623c2bebe934b1c24bd4ac7dde1b7ad480f4584d344790"
+  },
+  "patch_sha256": "f0393afde5e6a0d236ecef1f166108656f4f516d5b6fc1481daf62901858cc7a",
+  "public_commit": "18b99d3319345d31a0223dffae9a4a640e997765",
+  "sparse_paths": [
+    "README.md",
+    "configs/benchmark_ggpt.yaml",
+    "configs/benchmark_sfm.yaml",
+    "feedforward/__init__.py",
+    "ggpt/dataloader/__init__.py",
+    "ggpt/dataloader/base_dataset.py",
+    "ggpt/dataloader/points_utils.py",
+    "matching/__init__.py",
+    "matching/densematcher.py",
+    "matching/vis_match.py",
+    "sfm/sfm_func.py",
+    "utils/basic.py",
+    "utils/common.py",
+    "utils/geometry.py",
+    "utils/points.py",
+    "utils/to_pycolmap.py"
+  ]
+}

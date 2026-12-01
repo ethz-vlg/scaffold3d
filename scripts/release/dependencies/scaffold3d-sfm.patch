@@ -1,0 +1,1642 @@
+diff --git a/configs/benchmark_ggpt.yaml b/configs/benchmark_ggpt.yaml
+index b57d25bbb11b3a15833e5a9d539edd5db4d53cee..40456ce76fc6cd9717a601a5ef5600452ce22f1d 100644
+--- a/configs/benchmark_ggpt.yaml
++++ b/configs/benchmark_ggpt.yaml
+@@ -4,10 +4,9 @@ common_config:
+   ddp: True
+   save_vis: False
+   load_ckpt: ckpts/model.step228000.pth
+-  reduce_memory: False #delete intermediate results and models to free memory
+ hydra:
+   run: 
+-    dir: outputs/benchmark/ggpt_vggt-point-romav2-base
++    dir: outputs/benchmark_lowres/ggpt_vggt-point-romav2-base
+ 
+ ggptmodel_config:
+   _target_: ggpt.model.base.BasePredictor
+@@ -35,4 +34,14 @@ valdataset_configs:
+   pca_transform: False
+   chunk_sample: 'random'
+   data_dict:
+-    4ddress_vggt-point-romav2-base: outputs/benchmark/sfm_vggt-point-romav2-base/save/4ddress/*
+\ No newline at end of file
++    eth3d_4views: outputs/benchmark_lowres/sfm_vggt-point-romav2-base/save/eth3d_4views/*
++    # eth3d_8views: outputs/benchmark/sfm_vggt-point-romav2-base/save/eth3d_8views/*
++    # eth3d_16views: outputs/benchmark/sfm_vggt-point-romav2-base/save/eth3d_16views/*
++    scannetpp_4views: outputs/benchmark_lowres/sfm_vggt-point-romav2-base/save/scannetpp_4views/*
++    # scannetpp_8views: outputs/benchmark/sfm_vggt-point-romav2-base/save/scannetpp_8views/*
++    # scannetpp_16views: outputs/benchmark/sfm_vggt-point-romav2-base/save/scannetpp_16views/*
++    tandt_4views: outputs/benchmark_lowres/sfm_vggt-point-romav2-base/save/tandt_4views/*
++    # tandt_8views: outputs/benchmark/sfm_vggt-point-romav2-base/save/tandt_8views/*
++    # tandt_16views: outputs/benchmark/sfm_vggt-point-romav2-base/save/tandt_16views/*
++    # mvdvrk: outputs/benchmark/sfm_vggt-point-romav2-base/save/mvdvrk/*
++    4ddress: outputs/benchmark_lowres/sfm_vggt-point-romav2-base/save/4ddress/*
+diff --git a/configs/benchmark_sfm.yaml b/configs/benchmark_sfm.yaml
+index 92d1f94be2795118707b68c0b2d123c8ce12fd16..b193562657eda2351af52a98a064cc293cd23856 100644
+--- a/configs/benchmark_sfm.yaml
++++ b/configs/benchmark_sfm.yaml
+@@ -4,42 +4,42 @@ valdataset_configs:
+     name: eth3d_4views
+     root: GGPT_eval/ind_data/eth3d/4
+     sample_extracted: True
+-  - _target_: sfm.dataloader.extracted.ExtractedDataset
+-    name: eth3d_8views
+-    root: GGPT_eval/ind_data/eth3d/8
+-    sample_extracted: True
+-  - _target_: sfm.dataloader.extracted.ExtractedDataset
+-    name: eth3d_16views
+-    root: GGPT_eval/ind_data/eth3d/16
+-    sample_extracted: True
++  # - _target_: sfm.dataloader.extracted.ExtractedDataset
++  #   name: eth3d_8views
++  #   root: GGPT_eval/ind_data/eth3d/8
++  #   sample_extracted: True
++  # - _target_: sfm.dataloader.extracted.ExtractedDataset
++  #   name: eth3d_16views
++  #   root: GGPT_eval/ind_data/eth3d/16
++  #   sample_extracted: True
+   - _target_: sfm.dataloader.extracted.ExtractedDataset
+     name: scannetpp_4views
+     root: GGPT_eval/ind_data/scannetpp/4
+     sample_extracted: True
+-  - _target_: sfm.dataloader.extracted.ExtractedDataset
+-    name: scannetpp_8views
+-    root: GGPT_eval/ind_data/scannetpp/8
+-    sample_extracted: True
+-  - _target_: sfm.dataloader.extracted.ExtractedDataset
+-    name: scannetpp_16views
+-    root: GGPT_eval/ind_data/scannetpp/16
+-    sample_extracted: True
++  # - _target_: sfm.dataloader.extracted.ExtractedDataset
++  #   name: scannetpp_8views
++  #   root: GGPT_eval/ind_data/scannetpp/8
++  #   sample_extracted: True
++  # - _target_: sfm.dataloader.extracted.ExtractedDataset
++  #   name: scannetpp_16views
++  #   root: GGPT_eval/ind_data/scannetpp/16
++  #   sample_extracted: True
+   - _target_: sfm.dataloader.extracted.ExtractedDataset
+     name: tandt_4views
+     root: GGPT_eval/ind_data/tandt/4
+     sample_extracted: True
+-  - _target_: sfm.dataloader.extracted.ExtractedDataset
+-    name: tandt_8views
+-    root: GGPT_eval/ind_data/tandt/8
+-    sample_extracted: True
+-  - _target_: sfm.dataloader.extracted.ExtractedDataset
+-    name: tandt_16views
+-    root: GGPT_eval/ind_data/tandt/16
+-    sample_extracted: True
+-  - _target_: sfm.dataloader.extracted.ExtractedDataset
+-    name: mvdvrk
+-    root: GGPT_eval/ood_data/mvdvrk
+-    sample_extracted: True
++  # - _target_: sfm.dataloader.extracted.ExtractedDataset
++  #   name: tandt_8views
++  #   root: GGPT_eval/ind_data/tandt/8
++  #   sample_extracted: True
++  # - _target_: sfm.dataloader.extracted.ExtractedDataset
++  #   name: tandt_16views
++  #   root: GGPT_eval/ind_data/tandt/16
++  #   sample_extracted: True
++  # - _target_: sfm.dataloader.extracted.ExtractedDataset
++  #   name: mvdvrk
++  #   root: GGPT_eval/ood_data/mvdvrk
++  #   sample_extracted: True
+   - _target_: sfm.dataloader.extracted.ExtractedDataset
+     name: 4ddress
+     root: GGPT_eval/ood_data/4ddress
+@@ -67,9 +67,9 @@ ba_config:
+   shared_camera: True #!
+   refine_focal_length: True
+   calibrated: False  
++  camera_type: PINHOLE
+   loss_function_type: 'cauchy'
+   loss_function_scale: 0.1
+-  camera_type: PINHOLE
+ 
+ dlt_config:
+   score_thresh: 0.1
+@@ -77,7 +77,7 @@ dlt_config:
+   max_epipolar_error: 4 # no
+   min_tri_angle: 3
+   max_reproj_error: 4
+-  batch_size: 500000
++  batch_size: 100000
+ 
+ common_config:
+   seed: 47
+@@ -86,8 +86,7 @@ common_config:
+   save_vis: False
+   save_outputs: True
+   run_sfm: True
+-  reduce_memory: False #delete intermediate results and models to free memory
+ 
+ hydra:
+   run: 
+-    dir: outputs/benchmark/vggt-point_romav2-base
+\ No newline at end of file
++    dir: outputs/benchmark/vggt-point_romav2-base
+diff --git a/feedforward/__init__.py b/feedforward/__init__.py
+index 003b92691ea3dec280778511219b0e45e53cef35..a397df86f56ffaed4b54e89fca41f566034fc327 100644
+--- a/feedforward/__init__.py
++++ b/feedforward/__init__.py
+@@ -1,9 +1,22 @@
+-
+ import torch
+-from utils.geometry import unproject_depth_map_to_point_map_torch, closed_form_inverse_se3
++from utils.geometry import (
++    assert_centered_principal_point,
++    closed_form_inverse_se3,
++    normalize_centered_intrinsics_to_opencv,
++    unproject_depth_map_to_point_map_torch,
++)
+ from PIL import Image
+ import numpy as np
+ import sys 
++import cv2
++
++
++def _resize_images_lanczos(images, output_height, output_width):
++    images_np = images.detach().cpu().numpy()
++    resized = []
++    for image in images_np:
++        resized.append(cv2.resize(image, (output_width, output_height), interpolation=cv2.INTER_LANCZOS4))
++    return torch.from_numpy(np.stack(resized, axis=0)).float()
+ 
+ def preprocess(images, output_width=518):
+     # Used to reproduce the submitted results
+@@ -17,11 +30,25 @@ def preprocess(images, output_width=518):
+         images = images.permute(0,2,1,3)  #(N,H,W,C)
+         original_width, original_height = original_height, original_width
+     output_height = round(output_width*original_height/original_width/14)*14
+-    images_ff = torch.nn.functional.interpolate(images.permute(0,3,1,2), size=(output_height, output_width), mode='bilinear', align_corners=False)
+-    images_ff = images_ff.permute(0,2,3,1)  #(N,H,W,C)
++    images_ff = _resize_images_lanczos(images, output_height, output_width)
+     return images_ff
+ 
+ 
++def _normalize_intrinsics_hw(intrinsics, height, width):
++    return normalize_centered_intrinsics_to_opencv(intrinsics, height, width)
++
++
++def _assert_intrinsics_hw(intrinsics, height, width, *, name):
++    assert_centered_principal_point(
++        intrinsics,
++        int(height),
++        int(width),
++        tol_px=1e-3,
++        name=name,
++    )
++    return intrinsics
++
++
+ class FeedForward_Model(torch.nn.Module):
+     def __init__(self, configs):
+         super(FeedForward_Model, self).__init__()
+@@ -38,7 +65,7 @@ class FeedForward_Model(torch.nn.Module):
+             downloaded_ckpt = 'feedforward/checkpoints/vggt-b/model.pt'
+             self.model.load_state_dict(torch.load(downloaded_ckpt), strict=False)
+             '''
+-            self.model = VGGT.from_pretrained("facebook/VGGT-1B")
++            self.model = VGGT.from_pretrained("facebook/VGGT-1B", revision="860abec7937da0a4c03c41d3c269c366e82abdf9")
+         elif self.configs.model == 'dav3':
+             from depth_anything_3.api import DepthAnything3
+             self.model = DepthAnything3.from_pretrained("depth-anything/DA3NESTED-GIANT-LARGE-1.1")
+@@ -67,26 +94,77 @@ class FeedForward_Model(torch.nn.Module):
+         output_width = 504 if self.configs.model == 'dav3' else 518
+         images_ff = preprocess(images, output_width).to(device) if not preprocessed else images
+         output_dict['images_ff'] = images_ff
++        gt_intrinsics = None
++        if gt_dict is not None and gt_dict.get('intrinsics', None) is not None:
++            gt_intrinsics = gt_dict['intrinsics'].clone()
++            _assert_intrinsics_hw(
++                gt_intrinsics,
++                images_ff.shape[1],
++                images_ff.shape[2],
++                name="FeedForward_Model gt_intrinsics",
++            )
+         if 'vggt' in self.configs.model:
+             dtype = torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float16
++            images_batched = images_ff.permute(0,3,1,2).unsqueeze(0).contiguous()
+             with torch.autocast(device_type='cuda', dtype=dtype):
+-                raw_outputs = self.model(images_ff.permute(0,3,1,2))  #(N,3,H,W)
++                aggregated_tokens_list, patch_start_idx = self.model.aggregator(images_batched)
++            with torch.cuda.amp.autocast(enabled=False):
++                pose_enc_list = self.model.camera_head(aggregated_tokens_list)
++                raw_outputs = {'pose_enc': pose_enc_list[-1]}
++                if 'depth' in self.configs.model:
++                    depth, depth_conf = self.model.depth_head(
++                        aggregated_tokens_list,
++                        images=images_batched,
++                        patch_start_idx=patch_start_idx,
++                    )
++                    raw_outputs['depth'] = depth
++                    raw_outputs['depth_conf'] = depth_conf
++                    dpt_head = self.model.depth_head
++                else:
++                    pts3d, pts3d_conf = self.model.point_head(
++                        aggregated_tokens_list,
++                        images=images_batched,
++                        patch_start_idx=patch_start_idx,
++                    )
++                    raw_outputs['world_points'] = pts3d
++                    raw_outputs['world_points_conf'] = pts3d_conf
++                    dpt_head = self.model.point_head
+             from vggt.utils.pose_enc import pose_encoding_to_extri_intri
+-            output_dict['extrinsics'], output_dict['intrinsics'] = pose_encoding_to_extri_intri(raw_outputs['pose_enc'], images_ff.shape[1:3])
+-            output_dict['extrinsics'], output_dict['intrinsics'] = output_dict['extrinsics'][0], output_dict['intrinsics'][0] #squeeze the batch=1 dimension
++            output_dict['extrinsics'], intrinsics_native = pose_encoding_to_extri_intri(raw_outputs['pose_enc'], images_ff.shape[1:3])
++            output_dict['extrinsics'], intrinsics_native = output_dict['extrinsics'][0], intrinsics_native[0] #squeeze the batch=1 dimension
++            output_dict['intrinsics'] = _normalize_intrinsics_hw(
++                intrinsics_native,
++                images_ff.shape[1],
++                images_ff.shape[2],
++            )
++            _assert_intrinsics_hw(
++                output_dict['intrinsics'],
++                images_ff.shape[1],
++                images_ff.shape[2],
++                name="FeedForward_Model output_intrinsics",
++            )
+             if 'depth' in self.configs.model:
+                 B,N,H,W,D = raw_outputs['depth'].shape
++                # Keep VGGT's native pixel convention when turning depth into 3D.
+                 output_dict['points'] = unproject_depth_map_to_point_map_torch(
+                         depth_map=raw_outputs['depth'].view(B*N,H,W),
+                         extrinsics_cam=output_dict['extrinsics'].view(B*N,3,4),
+-                        intrinsics_cam=output_dict['intrinsics'].view(B*N,3,3)).view(B,N,H,W,3)[0]
++                        intrinsics_cam=intrinsics_native.view(B*N,3,3)).view(B,N,H,W,3)[0]
+                 output_dict['points_conf'] = raw_outputs['depth_conf'][0] #squeeze the batch=1 dimension
+             else:
+                 output_dict['points'] = raw_outputs['world_points'][0]  #(N,H,W,3)
+                 output_dict['points_conf'] = raw_outputs['world_points_conf'][0]  #(N,H,W)
++            output_dict['vggt_dpt_tokens'] = tuple(
++                aggregated_tokens_list[layer_idx][0, :, patch_start_idx:].detach()
++                for layer_idx in dpt_head.intermediate_layer_idx
++            )
++            patch_tokens = aggregated_tokens_list[-1][0, :, patch_start_idx:].detach()
++            patch_h = images_ff.shape[1] // 14
++            patch_w = images_ff.shape[2] // 14
++            output_dict['vggt_cnn_features'] = patch_tokens.view(images_ff.shape[0], patch_h, patch_w, -1).permute(0, 3, 1, 2).contiguous()
+         elif self.configs.model == 'dav3':
+             if self.configs.dav3.get('input_pose', False):
+-                input_intrinsics = gt_dict['intrinsics'].clone()
++                input_intrinsics = gt_intrinsics.clone()
+                 input_intrinsics[...,1,2] = input_intrinsics[...,1,2] + 0.5
+                 input_intrinsics[...,0,2] = input_intrinsics[...,0,2] + 0.5
+                 input_extrinsics = torch.eye(4,device=device)[None,:,:].repeat(images_ff.shape[0],1,1).to(device)
+@@ -94,28 +172,74 @@ class FeedForward_Model(torch.nn.Module):
+             else:
+                 input_intrinsics = None
+                 input_extrinsics = None
++            # The installed DepthAnything3 API expects a Python list of per-view images
++            # for its internal parallel preprocessor, not a stacked torch tensor.
++            dav3_images = [
++                np.clip(img.detach().cpu().numpy() * 255.0, 0.0, 255.0).astype(np.uint8, copy=False)
++                for img in images_ff
++            ]
+             dav3_results = self.model.inference(
+-                image=images_ff.permute(0,3,1,2).unsqueeze(0),
+-                intrinsics=input_intrinsics,
+-                extrinsics=input_extrinsics) # 1, N, C, H, W
++                image=dav3_images,
++                intrinsics=input_intrinsics.detach().cpu().numpy() if input_intrinsics is not None else None,
++                extrinsics=input_extrinsics.detach().cpu().numpy() if input_extrinsics is not None else None,
++                process_res=int(images_ff.shape[2]),
++            )
+ 
+             H, W = images_ff.shape[1:3]
++            def _dav3_get(x, key):
++                if isinstance(x, dict):
++                    return x[key]
++                return getattr(x, key)
++
++            def _dav3_get_optional(x, *keys):
++                if isinstance(x, dict):
++                    for key in keys:
++                        if key in x and x[key] is not None:
++                            return x[key]
++                    return None
++                for key in keys:
++                    value = getattr(x, key, None)
++                    if value is not None:
++                        return value
++                return None
+ 
+-            output_dict['extrinsics'] = dav3_results['extrinsics'][0].float()
+-            output_dict['intrinsics'] = dav3_results['intrinsics'][0].float().clone()
++            def _to_tensor(x):
++                if isinstance(x, torch.Tensor):
++                    return x.detach().float()
++                return torch.from_numpy(np.asarray(x)).float()
++
++            extrinsics = _to_tensor(_dav3_get(dav3_results, 'extrinsics'))
++            intrinsics = _to_tensor(_dav3_get(dav3_results, 'intrinsics')).clone()
++            depths = _to_tensor(_dav3_get(dav3_results, 'depth'))
++            depth_conf_raw = _dav3_get_optional(dav3_results, 'depth_conf', 'conf')
++            if depth_conf_raw is None:
++                raise AssertionError("DepthAnything3 returned no confidence map; GGPT's DA3 path requires per-pixel confidence.")
++            depth_conf = _to_tensor(depth_conf_raw)
++
++            if extrinsics.ndim != 3 or intrinsics.ndim != 3 or depths.ndim != 3 or depth_conf.ndim != 3:
++                raise AssertionError(
++                    "Unexpected DepthAnything3 output shapes: "
++                    f"extrinsics={tuple(extrinsics.shape)} "
++                    f"intrinsics={tuple(intrinsics.shape)} "
++                    f"depth={tuple(depths.shape)} "
++                    f"conf={tuple(depth_conf.shape)}"
++                )
++
++            output_dict['extrinsics'] = extrinsics.to(device)
++            output_dict['intrinsics'] = intrinsics.to(device)
+             #Convert to opencv convention (cx = W-1/2, cy=H/2)
+             output_dict['intrinsics'][...,1,2] = output_dict['intrinsics'][...,1,2] - 0.5
+             output_dict['intrinsics'][...,0,2] = output_dict['intrinsics'][...,0,2] - 0.5
+             output_dict['points'] = unproject_depth_map_to_point_map_torch(
+-                depth_map=dav3_results.depth.view(-1,H,W),
++                depth_map=depths.to(device).view(-1,H,W),
+                 extrinsics_cam=output_dict['extrinsics'][...,:3,:].view(-1,3,4),
+                 intrinsics_cam=output_dict['intrinsics'].view(-1,3,3))
+-            output_dict['points_conf'] = dav3_results['depth_conf'].view(-1,H,W)
++            output_dict['points_conf'] = depth_conf.to(device).view(-1,H,W)
+         elif self.configs.model in ['pi3', 'pi3x']:
+             dtype = torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float16
+             if self.configs.model == 'pi3x':
+                 if self.configs.pi3x.get('input_intrinsics', False):
+-                    input_intrinsics = gt_dict['intrinsics'].clone()
++                    input_intrinsics = gt_intrinsics.clone()
+                     input_intrinsics[...,1,2] = input_intrinsics[...,1,2] + 0.5
+                     input_intrinsics[...,0,2] = input_intrinsics[...,0,2] + 0.5 #Not sure here. But I guess it follows colmap-convention?
+                     input_intrinsics = input_intrinsics.unsqueeze(0)
+@@ -203,5 +327,11 @@ class FeedForward_Model(torch.nn.Module):
+             output_dict = {k:torch.stack(v, axis=1).squeeze(0) for k,v in output_dict.items()}
+         else:
+             raise NotImplementedError(f"Model {self.configs.model} not implemented in FeedForward_Model.")
+-        
++
++        if 'intrinsics' in output_dict:
++            output_dict['intrinsics'] = _normalize_intrinsics_hw(
++                output_dict['intrinsics'],
++                images_ff.shape[1],
++                images_ff.shape[2],
++            )
+         return output_dict
+diff --git a/matching/__init__.py b/matching/__init__.py
+index ca8e71cdabfc833a366a10be29512bb4f74352c8..822ecd5f3b066b2f947dbfe40e2f09ee38c16cda 100644
+--- a/matching/__init__.py
++++ b/matching/__init__.py
+@@ -20,7 +20,7 @@ def init_match_model_single(model_name, device):
+         model = roma_outdoor(device=device,coarse_res=560,symmetric=True).to(device).eval()
+     elif 'romav2' in model_name:
+         from romav2 import RoMaV2
+-        model = RoMaV2(device=device).eval()
++        model = RoMaV2(device=device)
+         setting = model_name.split('-')[-1]
+         if setting == 'precise':
+             pass
+@@ -163,4 +163,4 @@ def run_single_matcher(model_name, model, query_points, images_hr,  hr_to_lr, ou
+     else:
+         raise NotImplementedError
+     match_result = {key: torch.stack(match_result[key], axis=0) if isinstance(match_result[key], list) else match_result[key] for key in match_result} #Nsrc Ntgt H W 2
+-    return match_result
+\ No newline at end of file
++    return match_result
+diff --git a/matching/densematcher.py b/matching/densematcher.py
+index 4d00e86b8209b71e673661bb21b000c46562cfea..e4308e2003f8b126576868f0dc62434f649c36b1 100644
+--- a/matching/densematcher.py
++++ b/matching/densematcher.py
+@@ -42,7 +42,9 @@ def match_dense(model, query_points_hr, images_hr, hr_to_lr,  model_name='roma',
+ 
+     dense_matcher.eval()
+     batchify = True
+-    batch_size = 4
++    batch_size = int(os.environ.get("GGPT_MATCH_BATCH_SIZE", "4"))
++    if batch_size <= 0:
++        raise ValueError(f"GGPT_MATCH_BATCH_SIZE must be positive, got {batch_size}")
+     SCALE_FIRST = True
+     assert SCALE_FIRST, 'numerical stability'
+     # Batchify
+diff --git a/sfm/__init__.py b/sfm/__init__.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..07784c29237ee1b42b1c11b4c531293bf8dddbf2
+--- /dev/null
++++ b/sfm/__init__.py
+@@ -0,0 +1 @@
++"""GGPT SfM package."""
+diff --git a/sfm/sfm_func.py b/sfm/sfm_func.py
+index e5718f6b18ee3eddc73b2196ad057733d571e2b9..2bebe6d091c328494f88e0b4204bf5f84eb6140d 100644
+--- a/sfm/sfm_func.py
++++ b/sfm/sfm_func.py
+@@ -1,249 +1,746 @@
+-import torch 
+ import os
++
+ import numpy as np
+-import PIL
+-import hydra
+-# import pycolmap
++import torch
++from tqdm import tqdm
+ 
+-from matching import  match_images
++from matching import match_images
+ from utils.basic import Print
++from utils.geometry import assert_centered_principal_point, closed_form_inverse_K, homo
+ from utils.to_pycolmap import batch_torch_matrix_to_pycolmap
+-from utils.geometry import compute_epipolar_errors, homo
+-from tqdm import tqdm
+-def run_sfm(images, ff_outputs, match_models, cfg, gt=None, output_dir=None):
+-    import pycolmap
+-    images_ff = ff_outputs['images_ff']  # B,H,W,3
++
++
++# import pycolmap
++
++
++def _env_flag(name, default=False):
++    val = os.environ.get(name, "1" if default else "0").strip().lower()
++    return val in {"1", "true", "yes", "y", "on"}
++
++
++def _visible_mean(values, mask):
++    mask_f = mask.float()
++    denom = mask_f.sum(0).clamp_min(1.0)
++    return (values.float() * mask_f).sum(0) / denom
++
++
++def _inv1p_score(values):
++    return 1.0 / (1.0 + torch.clamp(values.float(), min=0.0))
++
++
++def _dense_query_grid_xy(height, width, device):
++    yy, xx = torch.meshgrid(
++        torch.arange(height, device=device, dtype=torch.float32),
++        torch.arange(width, device=device, dtype=torch.float32),
++        indexing="ij",
++    )
++    return torch.stack((xx, yy), dim=-1).reshape(-1, 2)
++
++
++def build_sparse_match_bundle(images, ff_outputs, match_models, cfg):
++    images_ff = ff_outputs['images_ff']
+     N = images_ff.shape[0]
+     device = images_ff.device
+     ff_h, ff_w = images_ff.shape[1:3]
+-    output_dict = {} 
+-
+-    """
+-    1. Dense matching
+-    """
+-    if isinstance(images, torch.Tensor)==False:
+-        # first convert to torch tensor 
+-        images = torch.from_numpy(np.stack([np.array(img) for img in images], axis=0)).float()/255.0  #(N,H,W,3)
+-        images = images.to(device)
+-    m_h, m_w = images.shape[1:3]
+-    sx, sy = ff_w/m_w, ff_h/m_h
+-    mres_to_fres = torch.tensor([[sx,0,0.5*(sx-1)],[0,sy,0.5*(sy-1)],[0,0,1]], dtype=torch.float32).to(device)  #3,3
++
++    match_on_ff_res = os.environ.get("GGPT_MATCH_ON_FF_RES", "0").strip().lower() in {"1", "true", "yes", "y", "on"}
++    if match_on_ff_res:
++        images_for_matching = images_ff
++        Print("GGPT_MATCH_ON_FF_RES=1: running matcher on feedforward-resolution images.")
++    else:
++        if not isinstance(images, torch.Tensor):
++            images = torch.from_numpy(np.stack([np.array(img) for img in images], axis=0)).float() / 255.0
++            images = images.to(device)
++        images_for_matching = images
++    m_h, m_w = images_for_matching.shape[1:3]
++    sx, sy = ff_w / m_w, ff_h / m_h
++    mres_to_fres = torch.tensor(
++        [[sx, 0, 0.5 * (sx - 1)], [0, sy, 0.5 * (sy - 1)], [0, 0, 1]],
++        dtype=torch.float32,
++        device=device,
++    )
+     match_results = match_images(
+         match_models=match_models,
+-        images_hr=images.permute(0,3,1,2),  #N,3,H,W
+-        lr_h=ff_h, lr_w=ff_w,
+-        hr_to_lr=mres_to_fres
++        images_hr=images_for_matching.permute(0, 3, 1, 2),
++        lr_h=ff_h,
++        lr_w=ff_w,
++        hr_to_lr=mres_to_fres,
+     )
+ 
+-    if cfg.common_config.reduce_memory:
+-        del match_models
+-        torch.cuda.empty_cache()
+-        
+-    M_ba = (match_results['pred_scores']>cfg.ba_config.score_thresh) & (match_results['pred_cycle_error']<cfg.ba_config.cycle_err_thresh)
+-    M_dlt = (match_results['pred_scores']>cfg.dlt_config.score_thresh) & (match_results['pred_cycle_error']<cfg.dlt_config.cycle_err_thresh)
+-
+-    """
+-    2. Sparse ba (TODO: support known camera poses)
+-    """
+-    # 2.1 Chooes tracks for BA
+-    M_ba = M_ba.reshape(N,-1) #Ntgt, Nsrc*H*W
+-    query_sp_scores = match_results['sp_scores'].view(-1)  #Nsrc*H*W
+-    tracknum_perview = torch.zeros(N, dtype=torch.int32).to(device)
+-    selected = torch.zeros(M_ba.shape[1], dtype=torch.bool).to(device) #Num_tracks=Nsrc*H*W
+-    assert M_ba.shape[1] == (N*ff_h*ff_w)
+-    for ni in tqdm(range(N), desc="Selecting tracks for BA"):
+-        to_select_num = cfg.ba_config.mintrack_per_view - tracknum_perview[ni]
+-        if to_select_num<=0:
+-            continue
+-        candidate_tracks = M_ba[ni]&(M_ba.sum(axis=0)>=2)&(~selected) # visible in this view, at least visible in 2 views, not selected, (Ntracks,)
+-        candidate_ids = torch.where(candidate_tracks)[0]
+-        if len(candidate_ids)==0:
+-            continue
+-        candidate_sps = query_sp_scores[candidate_ids]
+-        selected_ids = candidate_ids[torch.argsort(candidate_sps, descending=True)][:to_select_num]
+-        selected[selected_ids] = True
+-        tracknum_perview += M_ba[:,selected_ids].sum(axis=1).to(torch.int32)
++    pred_scores = match_results['pred_scores']
++    pred_cycle_error = match_results['pred_cycle_error']
++    M_dlt = (pred_scores > cfg.dlt_config.score_thresh) & (pred_cycle_error < cfg.dlt_config.cycle_err_thresh)
++    hw = ff_h * ff_w
++
++    tgt_idx = torch.arange(N, device=device, dtype=torch.long).view(N, 1, 1).expand(N, N, hw)
++    src_idx = torch.arange(N, device=device, dtype=torch.long).view(1, N, 1).expand(N, N, hw)
++    hw_idx = torch.arange(hw, device=device, dtype=torch.long).view(1, 1, hw).expand(N, N, hw)
++    nonself = tgt_idx != src_idx
++    keep = M_dlt & nonself
++
++    obs_src_global = (src_idx * hw + hw_idx)[keep].to(torch.int32).cpu()
++    obs_tgt_view = tgt_idx[keep].to(torch.int16).cpu()
++    # These must stay float32: fp16 quantization here measurably changes BA/DLT
++    # results compared with the monolithic baseline path.
++    obs_xy = match_results['pred_matches_lr'][keep].to(torch.float32).cpu()
++    obs_score = pred_scores[keep].to(torch.float32).cpu()
++    obs_cycle_error = pred_cycle_error[keep].to(torch.float32).cpu()
++    sp_scores = match_results['sp_scores'].reshape(-1).to(torch.float32).cpu()
++
++    return {
++        "num_views": int(N),
++        "ff_h": int(ff_h),
++        "ff_w": int(ff_w),
++        "sp_scores": sp_scores,
++        "obs_src_global": obs_src_global,
++        "obs_tgt_view": obs_tgt_view,
++        "obs_xy": obs_xy,
++        "obs_score": obs_score,
++        "obs_cycle_error": obs_cycle_error,
++    }
++
++
++def _materialize_sparse_match_bundle(match_bundle, device):
++    N = int(match_bundle["num_views"])
++    ff_h = int(match_bundle["ff_h"])
++    ff_w = int(match_bundle["ff_w"])
++    hw = ff_h * ff_w
++    total_tracks = N * hw
++
++    tracks_mask = torch.zeros((N, total_tracks), dtype=torch.bool, device=device)
++    tracks_xy = torch.zeros((N, total_tracks, 2), dtype=torch.float32, device=device)
++    tracks_score = torch.zeros((N, total_tracks), dtype=torch.float32, device=device)
++    tracks_cycle_error = torch.zeros((N, total_tracks), dtype=torch.float32, device=device)
++    sp_scores = match_bundle["sp_scores"].to(device=device, dtype=torch.float32).reshape(-1)
++
++    query_xy = _dense_query_grid_xy(ff_h, ff_w, device)
++    for src_view in range(N):
++        start = src_view * hw
++        end = start + hw
++        tracks_mask[src_view, start:end] = True
++        tracks_xy[src_view, start:end] = query_xy
++        tracks_score[src_view, start:end] = 1.0
++        tracks_cycle_error[src_view, start:end] = 0.0
++
++    obs_src_global = match_bundle["obs_src_global"].to(device=device, dtype=torch.long)
++    obs_tgt_view = match_bundle["obs_tgt_view"].to(device=device, dtype=torch.long)
++    tracks_mask[obs_tgt_view, obs_src_global] = True
++    tracks_xy[obs_tgt_view, obs_src_global] = match_bundle["obs_xy"].to(device=device, dtype=torch.float32)
++    tracks_score[obs_tgt_view, obs_src_global] = match_bundle["obs_score"].to(device=device, dtype=torch.float32)
++    tracks_cycle_error[obs_tgt_view, obs_src_global] = match_bundle["obs_cycle_error"].to(device=device,
++                                                                                          dtype=torch.float32)
++
++    return {
++        "sp_scores": sp_scores,
++        "tracks_mask": tracks_mask,
++        "tracks_xy": tracks_xy,
++        "tracks_score": tracks_score,
++        "tracks_cycle_error": tracks_cycle_error,
++        "num_views": N,
++        "ff_h": ff_h,
++        "ff_w": ff_w,
++    }
++
++
++def _compute_sparse_epipolar_errors(w2c_0, w2c_s, K_0, K_s, src_xy, tgt_xy):
++    R1, t1 = w2c_0[:3, :3], w2c_0[:3, -1]
++    R2, t2 = w2c_s[:3, :3], w2c_s[:3, -1]
++    R = R2 @ R1.T
++    t = t2 - R @ t1
++    tx = torch.zeros((3, 3), device=src_xy.device, dtype=torch.float32)
++    tx[0, 1] = -t[2]
++    tx[0, 2] = t[1]
++    tx[1, 0] = t[2]
++    tx[1, 2] = -t[0]
++    tx[2, 0] = -t[1]
++    tx[2, 1] = t[0]
++    E = tx @ R
++    F = closed_form_inverse_K(K_s).T @ E @ closed_form_inverse_K(K_0)
++
++    lines_src_to_tgt = homo(src_xy) @ F.T
++    lines_tgt_to_src = homo(tgt_xy) @ F
++
++    def _perp(line, xy):
++        return (line * homo(xy)).sum(-1).abs() / (torch.norm(line[:, :2], dim=1) + 1e-10)
++
++    dis_a = _perp(lines_src_to_tgt, tgt_xy)
++    dis_b = _perp(lines_tgt_to_src, src_xy)
++    return dis_a, dis_b
++
++
++def run_sfm_from_match_bundle(
++        ff_outputs,
++        match_bundle,
++        cfg,
++        gt=None,
++        output_dir=None,
++):
++    import pycolmap
++    if _env_flag("GGPTSFM_MATCH_GRIDS") or _env_flag("GGPT_SFM_KNOWN_CAMERAS"):
++        raise ValueError("The benchmark profile uses estimated cameras and does not export debug match grids.")
++    images_ff = ff_outputs['images_ff']
++    N = images_ff.shape[0]
++    device = images_ff.device
++    ff_h, ff_w = images_ff.shape[1:3]
++    output_dict = {}
++
++    bundle = _materialize_sparse_match_bundle(match_bundle, device)
++    pred_matches_lr = bundle["tracks_xy"].view(N, N, ff_h * ff_w, 2)
++    pred_scores = bundle["tracks_score"].view(N, N, ff_h * ff_w)
++    pred_cycle_error = bundle["tracks_cycle_error"].view(N, N, ff_h * ff_w)
++    pred_scores_flat = bundle["tracks_score"]
++    pred_cycle_error_flat = bundle["tracks_cycle_error"]
++    M_dlt = bundle["tracks_mask"].clone()
++    M_dlt_pre_epi = M_dlt.clone()
++    M_dlt_dense_pre_epi = M_dlt.view(N, N, ff_h * ff_w).clone()
++    M_ba = (pred_scores > cfg.ba_config.score_thresh) & (
++            pred_cycle_error < cfg.ba_config.cycle_err_thresh) & M_dlt_dense_pre_epi
++    M_ba_dense = M_ba.clone()
++    M_epi_dense = torch.zeros_like(M_ba_dense, dtype=torch.bool)
++
++    M_ba = M_ba.reshape(N, -1)
++    query_sp_scores = bundle["sp_scores"]
++
++    def _select_tracks_for_ba(track_mask_by_view):
++        tracknum_perview_local = torch.zeros(N, dtype=torch.int32).to(device)
++        selected_local = torch.zeros(track_mask_by_view.shape[1], dtype=torch.bool).to(device)
++        assert track_mask_by_view.shape[1] == (N * ff_h * ff_w)
++        visible_ge_2 = track_mask_by_view.sum(axis=0) >= 2
++        for ni in tqdm(range(N), desc="Selecting tracks for BA"):
++            to_select_num = cfg.ba_config.mintrack_per_view - tracknum_perview_local[ni]
++            if to_select_num <= 0:
++                continue
++            candidate_tracks = track_mask_by_view[ni] & visible_ge_2 & (~selected_local)
++            candidate_ids = torch.where(candidate_tracks)[0]
++            if len(candidate_ids) == 0:
++                continue
++            candidate_sps = query_sp_scores[candidate_ids]
++            selected_ids = candidate_ids[torch.argsort(candidate_sps, descending=True)][:to_select_num]
++            selected_local[selected_ids] = True
++            tracknum_perview_local += track_mask_by_view[:, selected_ids].sum(axis=1).to(torch.int32)
++        return selected_local, tracknum_perview_local, visible_ge_2
++
++    selected, tracknum_perview, visible_ge_2 = _select_tracks_for_ba(M_ba)
+     Print(f"The number of tracks covering each view: {[nn.item() for nn in tracknum_perview]}")
+-    tracks_ba = match_results['pred_matches_lr'].view(N,-1,2)[:,selected]  #N, Ntracks_ba, 2
+-    tracks_mask_ba = M_ba[:,selected]  #Ntgt, Ntracks_ba
+-    assert tracks_mask_ba.sum(axis=0).min()>=2, "Each track should be visible in at least two views for BA."
+-    pts3d_ba = ff_outputs['points'].reshape(-1,3)[selected]  #Ntracks_ba, 3 (Takes the ff's prediction at query positions as initialization)
++    tracks_ba = bundle["tracks_xy"][:, selected]
++    tracks_mask_ba = M_ba[:, selected]
++    tracks_score_ba = pred_scores_flat[:, selected]
++    tracks_cycle_ba = pred_cycle_error_flat[:, selected]
++    if tracks_mask_ba.shape[1] == 0:
++        Print(
++            "No BA tracks survived score/cycle filtering; "
++            "retrying BA track selection from raw DLT visibility."
++        )
++        M_ba_fallback = M_dlt_dense_pre_epi.reshape(N, -1)
++        selected, tracknum_perview, visible_ge_2 = _select_tracks_for_ba(M_ba_fallback)
++        Print(f"Fallback BA track coverage per view: {[nn.item() for nn in tracknum_perview]}")
++        tracks_ba = bundle["tracks_xy"][:, selected]
++        tracks_mask_ba = M_ba_fallback[:, selected]
++        tracks_score_ba = pred_scores_flat[:, selected]
++        tracks_cycle_ba = pred_cycle_error_flat[:, selected]
++    if tracks_mask_ba.shape[1] == 0:
++        raise AssertionError(
++            "No BA tracks selected after score/cycle filtering or raw-visibility fallback; "
++            f"views={N}, ff_hw=({ff_h},{ff_w}), "
++            f"tracks_visible_ge_2={(visible_ge_2).sum().item()}, "
++            f"mintrack_per_view={cfg.ba_config.mintrack_per_view}"
++        )
++    assert tracks_mask_ba.sum(axis=0).min() >= 2, "Each track should be visible in at least two views for BA."
++    pts3d_ba = ff_outputs['points'].reshape(-1, 3)[selected]
+ 
+     if cfg.match_config.save_vis:
+-        from matching.vis_match import vis_matches, vis_matches_in_pairs
+-        from utils.tracks import extract_tracks_from_points
+-        vis_matches(images=images_ff.permute(0,3,1,2),  #N,3,H,W 
++        from matching.vis_match import vis_matches
++        vis_matches(
++            images=images_ff.permute(0, 3, 1, 2),
+             matches=tracks_ba,
+-            visibility=tracks_mask_ba, # visualize the matches with queries from image i
+-            filename=os.path.join(output_dir, f'matches_for_ba.png'), 
+-            vis_mask=tracks_mask_ba.sum(axis=0)>=2, # visualize len>=2 tracks (Ntgt,Num_tracks) (Actually it is all zero)
+-            vis_num_track=10)
++            visibility=tracks_mask_ba,
++            filename=os.path.join(output_dir, f'matches_for_ba.png'),
++            vis_mask=tracks_mask_ba.sum(axis=0) >= 2,
++            vis_num_track=10,
++        )
+ 
+     calibrated = cfg.ba_config.get('calibrated', False)
+-    ba_intrinsics = gt['intrinsics'][:,:3,:3].to(device).float() if calibrated else ff_outputs['intrinsics'][:,:3,:3]
+-    ba_intrinsics[:,:2,2] += 0.5
++    ba_intrinsics = gt['intrinsics'][:, :3, :3].to(device).float() if calibrated else ff_outputs['intrinsics'][
++        :, :3, :3]
++    assert_centered_principal_point(
++        ba_intrinsics,
++        ff_h,
++        ff_w,
++        tol_px=1e-3,
++        name="GGPT BA input intrinsics",
++    )
++    ba_intrinsics_colmap = ba_intrinsics.clone()
++    ba_intrinsics_colmap[:, 0, 2] += 0.5
++    ba_intrinsics_colmap[:, 1, 2] += 0.5
+     reconstruction = batch_torch_matrix_to_pycolmap(
+-        points3d = pts3d_ba,
+-        tracks = tracks_ba+0.5, masks = tracks_mask_ba,
+-        extrinsics = ff_outputs['extrinsics'][:,:3,:4],
+-        intrinsics = ba_intrinsics,
+-        image_size = [ff_w, ff_h],
+-        camera_type = cfg.ba_config.camera_type,
+-        shared_camera = cfg.ba_config.shared_camera,
++        points3d=pts3d_ba,
++        tracks=tracks_ba + 0.5,
++        masks=tracks_mask_ba,
++        extrinsics=ff_outputs['extrinsics'][:, :3, :4],
++        intrinsics=ba_intrinsics_colmap,
++        image_size=[ff_w, ff_h],
++        camera_type=cfg.ba_config.camera_type,
++        shared_camera=cfg.ba_config.shared_camera,
+     )
+-    xyz_before_ba = torch.from_numpy(np.stack([reconstruction.points3D[i].xyz for i in sorted(reconstruction.points3D.keys())])).to(device).float()
+     refine_focal = not calibrated and cfg.ba_config.get('refine_focal_length', True)
+-    # refine_pp = not calibrated
+     if cfg.ba_config.loss_function_type == 'cauchy':
+         loss_function_type = pycolmap.LossFunctionType.CAUCHY
+     else:
+         loss_function_type = pycolmap.LossFunctionType.TRIVIAL
+     ba_options = pycolmap.BundleAdjustmentOptions(
+-        loss_function_type=loss_function_type, loss_function_scale=cfg.ba_config.loss_function_scale,
+-        refine_focal_length=refine_focal)
++        loss_function_type=loss_function_type,
++        loss_function_scale=cfg.ba_config.loss_function_scale,
++        refine_focal_length=refine_focal,
++    )
++    ba_options.solver_options.minimizer_progress_to_stdout = bool(int(os.environ.get("GGPT_BA_PROGRESS", "0")))
+     ba_config = pycolmap.BundleAdjustmentConfig()
+     for img_id in reconstruction.images.keys():
+         ba_config.add_image(img_id)
+     bundle_adjuster = pycolmap.create_default_bundle_adjuster(ba_options, ba_config, reconstruction)
+-    bundle_adjuster.solve()
+-
+-
++    result = bundle_adjuster.solve()
++    reconstruction.update_point_3d_errors()
++    output_dict.update(
++        ba_termination_type=str(result.termination_type),
++        ba_is_solution_usable=bool(result.IsSolutionUsable()),
++        ba_initial_cost=float(result.initial_cost),
++        ba_final_cost=float(result.final_cost),
++        ba_num_successful_steps=int(result.num_successful_steps),
++    )
+ 
+     output_dict['intrinsics'] = torch.zeros_like(ff_outputs['intrinsics'])
+     output_dict['extrinsics'] = torch.zeros_like(ff_outputs['extrinsics'])
+-    for i in range(1,N+1): # Image ids in pycolmap start from 1
+-        if cfg.ba_config.camera_type == "PINHOLE":
+-            fx, fy, cx, cy = reconstruction.cameras[reconstruction.images[i].camera_id].params[:4]
++    exp_cx_colmap = ff_w / 2.0
++    exp_cy_colmap = ff_h / 2.0
++    colmap_pp_tol = 1e-3
++    for i in range(1, N + 1):  # Image ids in pycolmap start from 1
++        camera = reconstruction.cameras[reconstruction.images[i].camera_id]
++        cam_params = camera.params
++        if camera.model == pycolmap.CameraModelId.SIMPLE_PINHOLE:
++            fx = float(cam_params[0])
++            fy = fx
++            cx_colmap = float(cam_params[1])
++            cy_colmap = float(cam_params[2])
++        elif camera.model == pycolmap.CameraModelId.PINHOLE:
++            fx = float(cam_params[0])
++            fy = float(cam_params[1])
++            cx_colmap = float(cam_params[2])
++            cy_colmap = float(cam_params[3])
+         else:
+-            focal, cx, cy = reconstruction.cameras[reconstruction.images[i].camera_id].params[:3]
+-            fx = fy = focal
+-        output_dict['intrinsics'][i-1, 0, 0] = fx
+-        output_dict['intrinsics'][i-1, 1, 1] = fy
+-        output_dict['intrinsics'][i-1, 0, 2] = ff_w/2-0.5
+-        output_dict['intrinsics'][i-1, 1, 2] = ff_h/2-0.5 #Center principal point!
+-        output_dict['intrinsics'][i-1, 2, 2] = 1.0
+-        if True or pycolmap.__version__ == '3.13.0':
+-            rigid3d = reconstruction.images[i].cam_from_world().matrix() # (3,4)
+-            #or rigid3d=reconstruction.frames[i].rig_from_world.matrix()
+-        else:
+-            rigid3d = reconstruction.images[i].cam_from_world.matrix() # (3,4)
+-        output_dict['extrinsics'][i-1,:3,:] = torch.from_numpy(rigid3d).to(device).float()
++            raise AssertionError(f"Unsupported GGPT BA camera model: {camera.model}, params={cam_params}")
++        if abs(cx_colmap - exp_cx_colmap) > colmap_pp_tol or abs(cy_colmap - exp_cy_colmap) > colmap_pp_tol:
++            raise AssertionError(
++                "GGPT BA returned a non-centered principal point, but this export path assumes fixed centered PP. "
++                f"camera_params={cam_params}, expected_colmap_pp=({exp_cx_colmap:.6f},{exp_cy_colmap:.6f}), "
++                f"got=({cx_colmap:.6f},{cy_colmap:.6f})"
++            )
++        output_dict['intrinsics'][i - 1, 0, 0] = fx
++        output_dict['intrinsics'][i - 1, 1, 1] = fy
++        output_dict['intrinsics'][i - 1, 0, 2] = cx_colmap - 0.5
++        output_dict['intrinsics'][i - 1, 1, 2] = cy_colmap - 0.5
++        output_dict['intrinsics'][i - 1, 2, 2] = 1.0
++        pose = reconstruction.images[i].cam_from_world
++        if callable(pose):
++            pose = pose()
++        rigid3d = pose.matrix()
++        output_dict['extrinsics'][i - 1, :3, :] = torch.from_numpy(rigid3d).to(device).float()
+         if output_dict['extrinsics'].shape[1] == 4:
+-            output_dict['extrinsics'][i-1,3,3] = 1.0
++            output_dict['extrinsics'][i - 1, 3, 3] = 1.0
++    assert_centered_principal_point(
++        output_dict['intrinsics'][:, :3, :3],
++        ff_h,
++        ff_w,
++        tol_px=1e-3,
++        name="GGPT BA output intrinsics",
++    )
+     output_dict['camera_success'] = True
+ 
++    sfm_points_world = []
++    sfm_track_indices = []
++    sparse_score_variants = {"match_score_mean": [], "cycle_inv1p": [], "reproj_inv1p": [], "track_length_ratio": []}
++    sparse_intr = output_dict['intrinsics'][:, :3, :3].to(device).float()
++    sparse_extr = output_dict['extrinsics'][:, :3, :4].to(device).float()
++    tracks_ba_obs = tracks_ba.to(device).float() + 0.5
++    match_score_mean_ba = _visible_mean(tracks_score_ba, tracks_mask_ba)
++    cycle_score_ba = _inv1p_score(_visible_mean(tracks_cycle_ba, tracks_mask_ba))
++    for pid in sorted(reconstruction.points3D.keys()):
++        track_idx = int(pid) - 1
++        if track_idx < 0 or track_idx >= tracks_ba.shape[1]:
++            raise AssertionError(f"Unexpected BA point3D id={pid} for {tracks_ba.shape[1]} selected tracks.")
++        p3d = reconstruction.points3D[pid]
++        xyz = np.asarray(p3d.xyz, dtype=np.float32)
++        if np.isfinite(xyz).all() is False:
++            continue
++        xyz_t = torch.from_numpy(xyz).to(device=device, dtype=torch.float32)
++        xyz_h = torch.cat([xyz_t, xyz_t.new_tensor([1.0])], dim=0)
++        pts_cam = torch.einsum('nij,j->ni', sparse_extr, xyz_h)
++        uv_h = torch.einsum('nij,nj->ni', sparse_intr, pts_cam)
++        uv = uv_h[:, :2] / uv_h[:, 2:3].clamp_min(1e-8)
++        reproj_valid = tracks_mask_ba[:, track_idx] & torch.isfinite(uv).all(dim=1) & (pts_cam[:, 2] > 1e-8)
++        if bool(reproj_valid.any()):
++            reproj_err = torch.norm(uv[reproj_valid] - tracks_ba_obs[reproj_valid, track_idx], dim=-1).mean()
++            reproj_inv1p = float(_inv1p_score(reproj_err))
++        else:
++            reproj_inv1p = 0.0
++        match_score_mean = float(match_score_mean_ba[track_idx])
++        cycle_inv1p = float(cycle_score_ba[track_idx])
++        track_length_ratio = float(tracks_mask_ba[:, track_idx].float().mean())
++        sfm_points_world.append(xyz)
++        sfm_track_indices.append(track_idx)
++        sparse_score_variants["match_score_mean"].append(match_score_mean)
++        sparse_score_variants["cycle_inv1p"].append(cycle_inv1p)
++        sparse_score_variants["reproj_inv1p"].append(reproj_inv1p)
++        sparse_score_variants["track_length_ratio"].append(track_length_ratio)
++    if len(sfm_points_world) > 0:
++        output_dict["sfm_points_world"] = torch.from_numpy(np.asarray(sfm_points_world, dtype=np.float32)).to(device)
++        output_dict["sfm_points_score"] = torch.from_numpy(
++            np.asarray(sparse_score_variants["reproj_inv1p"], dtype=np.float32)).to(device)
++        output_dict["sfm_points_score_variants"] = {
++            key: torch.from_numpy(np.asarray(values, dtype=np.float32)).to(device)
++            for key, values in sparse_score_variants.items()
++        }
++    else:
++        output_dict["sfm_points_world"] = torch.zeros((0, 3), dtype=torch.float32, device=device)
++        output_dict["sfm_points_score"] = torch.zeros((0,), dtype=torch.float32, device=device)
++        output_dict["sfm_points_score_variants"] = {
++            "match_score_mean": torch.zeros((0,), dtype=torch.float32, device=device),
++            "cycle_inv1p": torch.zeros((0,), dtype=torch.float32, device=device),
++            "reproj_inv1p": torch.zeros((0,), dtype=torch.float32, device=device),
++            "track_length_ratio": torch.zeros((0,), dtype=torch.float32, device=device),
++        }
+ 
+-    """
+-    3. Direct linear Triangulation
+-    """
+-    intrinsic_dlt, extrinsic_dlt = output_dict['intrinsics'].to(device), output_dict['extrinsics'].to(device) 
+-    P = torch.einsum('nij,njk->nik', intrinsic_dlt, extrinsic_dlt[:,:3,:4]).float() #N,3,4
+-    camR, camT = extrinsic_dlt[:,:3,:3], extrinsic_dlt[:,:3,-1]
+-    camC = -torch.einsum('nij,nj->ni', camR.permute(0,2,1), camT) #(N,3)
+-    # filter matches with epipolar error (TODO to make it more efficient)
++    intrinsic_dlt, extrinsic_dlt = output_dict['intrinsics'].to(device), output_dict['extrinsics'].to(device)
++    P = torch.einsum('nij,njk->nik', intrinsic_dlt, extrinsic_dlt[:, :3, :4]).float()
++    camR, camT = extrinsic_dlt[:, :3, :3], extrinsic_dlt[:, :3, -1]
++    camC = -torch.einsum('nij,nj->ni', camR.permute(0, 2, 1), camT)
+     w2c_s, K_s = output_dict['extrinsics'].to(device), output_dict['intrinsics'].to(device)
+     M_dlt = M_dlt.to(device)
+-    dlt_num = (M_dlt.sum(axis=0)>=2).sum().item()
+-
+-    M_ba_debug = M_ba.reshape(N,N,-1).clone()
+-    for ni in range(N):
+-        w2c_0, K_0 = output_dict['extrinsics'][ni], output_dict['intrinsics'][ni]
+-        matches = match_results['pred_matches_lr'][:,ni].view(N,ff_h,ff_w,2) #(N, H,W, 2)
+-        dis_a, dis_b = compute_epipolar_errors(w2c_0, w2c_s, K_0, K_s, matches.view(N,ff_h,ff_w,2)) #(N,H,W)
+-        epipolar_errors_msk = (dis_a < cfg.dlt_config.max_epipolar_error) & (dis_b < cfg.dlt_config.max_epipolar_error) 
+-        epipolar_errors_msk[ni,:,:] = True  #self-view
+-        epipolar_errors_msk = epipolar_errors_msk.view(N, ff_h*ff_w) #(Ntgt, H*W)
+-        M_dlt[:,ni] = M_dlt[:,ni] & epipolar_errors_msk  #(Ntgt, H*W)
+-        M_ba_debug[:,ni] = M_ba_debug[:,ni] & epipolar_errors_msk  #(Ntgt, H*W)
+-    M_dlt = M_dlt.reshape(N,-1) #Ntgt, Nsrc*H*W
+-    remaining_tracks = (M_dlt.sum(axis=0)>=2)  #(Nsrc*H*W,)
+-    print(f"Number of tracks used for DLT triangulation: {remaining_tracks.sum().item()}")
+-    print("Epipolar error discard ratio: ", 1-(M_dlt.sum(axis=0)>=2).sum().item()/dlt_num)
+-    tracks_dlt = match_results['pred_matches_lr'].view(N,-1,2)[:,remaining_tracks].to(device)  #Nview, Ntracks_dlt, 2
+-    tracks_mask_dlt = M_dlt[:,remaining_tracks]  #Nview, Ntracks_dlt
++    dlt_num = (M_dlt.sum(axis=0) >= 2).sum().item()
++
++    M_ba_debug = M_ba.reshape(N, N, -1).clone()
++    query_xy = _dense_query_grid_xy(ff_h, ff_w, device)
++    hw = ff_h * ff_w
++    for src_view in range(N):
++        src_global_idx = torch.arange(src_view * hw, (src_view + 1) * hw, device=device, dtype=torch.long)
++        src_xy = query_xy
++        for tgt_view in range(N):
++            mask_obs = M_dlt[tgt_view, src_global_idx]
++            if tgt_view == src_view:
++                M_epi_dense[tgt_view, src_view] = True
++                continue
++            if not bool(mask_obs.any()):
++                continue
++            tgt_xy = bundle["tracks_xy"][tgt_view, src_global_idx][mask_obs]
++            src_xy_valid = src_xy[mask_obs]
++            dis_a, dis_b = _compute_sparse_epipolar_errors(
++                output_dict['extrinsics'][src_view],
++                w2c_s[tgt_view],
++                output_dict['intrinsics'][src_view],
++                K_s[tgt_view],
++                src_xy_valid,
++                tgt_xy,
++            )
++            keep = (dis_a < cfg.dlt_config.max_epipolar_error) & (dis_b < cfg.dlt_config.max_epipolar_error)
++            M_dlt[tgt_view, src_global_idx[mask_obs]] = keep
++            M_ba_debug[tgt_view, src_view, mask_obs] = M_ba_debug[tgt_view, src_view, mask_obs] & keep
++            M_epi_dense[tgt_view, src_view].view(-1)[mask_obs] = keep
++        M_epi_dense[src_view, src_view] = True
++    M_dlt_dense_post_epi = M_dlt.view(N, N, -1).clone()
++    remaining_tracks = (M_dlt.sum(axis=0) >= 2)
++    remaining_tracks_post_epi = int(remaining_tracks.sum().item())
++    print(f"Number of tracks used for DLT triangulation after epipolar filtering: {remaining_tracks_post_epi}")
++    if dlt_num > 0:
++        print("Epipolar error discard ratio: ", 1 - remaining_tracks_post_epi / dlt_num)
++    else:
++        print("Epipolar error discard ratio: N/A (no pre-epipolar DLT tracks)")
++    dlt_fallback_mode = None
++    # Two-view subsets can hit a brittle corner case where BA converges but the
++    # epipolar gate deletes every remaining DLT track. In that case the DLT
++    # stage has no geometric sample left to triangulate, even though the
++    # pre-epipolar track mask was non-empty. Fall back to the pre-epipolar mask
++    # for this scene instead of aborting the whole eval row.
++    if remaining_tracks_post_epi == 0 and dlt_num > 0:
++        print(f"All DLT tracks were discarded by epipolar filtering; falling back to pre-epipolar tracks ({dlt_num}).")
++        M_dlt = M_dlt_pre_epi.clone()
++        M_dlt_dense_post_epi = M_dlt.view(N, N, -1).clone()
++        remaining_tracks = (M_dlt.sum(axis=0) >= 2)
++        dlt_fallback_mode = "pre_epipolar_tracks"
++    tracks_dlt = bundle["tracks_xy"][:, remaining_tracks].to(device)
++    tracks_mask_dlt = M_dlt[:, remaining_tracks]
++    tracks_score_dlt = pred_scores_flat[:, remaining_tracks].to(device)
++    tracks_cycle_dlt = pred_cycle_error_flat[:, remaining_tracks].to(device)
++
++    # The GPU-heavy RoMa stage is already done once the sparse bundle exists.
++    # Drop the dense reconstructed track tensors before the long DLT/CPU-heavy tail.
++    del pred_matches_lr
++    del pred_scores
++    del pred_cycle_error
++    del pred_scores_flat
++    del pred_cycle_error_flat
++    del M_ba_dense
++    del M_dlt_dense_pre_epi
++    del M_epi_dense
++    del M_ba_debug
+ 
+     weights = tracks_mask_dlt.float()
+     max_pts_num = cfg.dlt_config.get('batch_size', 500000)
+-    num_chunk = (tracks_dlt.shape[1]+max_pts_num-1)//max_pts_num
+-    xyz_in_img, count_in_img = torch.zeros(N*ff_h*ff_w, 3).to(device), torch.zeros(N*ff_h*ff_w).to(device) # Our target
++    num_chunk = (tracks_dlt.shape[1] + max_pts_num - 1) // max_pts_num
++    xyz_in_img = torch.zeros(N * ff_h * ff_w, 3, device=device)
++    count_in_img = torch.zeros(N * ff_h * ff_w, device=device)
++    dlt_score_sum = {
++        "match_score_mean": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++        "cycle_inv1p": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++        "reproj_inv1p": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++        "track_length_ratio": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++    }
++    # Preserve ordered pre-raster tracks, including visibility and confidence.
++    track_batches = []
+     for chunk_id in tqdm(range(num_chunk), desc='DLT triangulation'):
+-        start_idx = chunk_id*max_pts_num
+-        end_idx = min((chunk_id+1)*max_pts_num, tracks_dlt.shape[1])
+-        tracks_dlt_chunk = tracks_dlt[:,start_idx:end_idx]  #(Nview, Ntracks_chunk, 2)
+-        tracks_mask_dlt_chunk = tracks_mask_dlt[:,start_idx:end_idx]  #(Nview, Ntracks_chunk)
+-        
+-        Ai_chunk = tracks_dlt_chunk[...,None] * P[:,None,2:3,:] - P[:,None,:2,:] #(Nview,Ntracks,2,4)
+-        weights_chunk = weights[:,start_idx:end_idx] #(Nview, Ntracks_chunk)
+-        AitAi = Ai_chunk.permute(0,1,3,2) @ Ai_chunk #(Nview,Ntracks_chunk,4,4) 
+-        AitAi = AitAi * weights_chunk[:,:,None,None] #(Nview,Ntracks_chunk,4,4)
+-        AitAi_sum = AitAi.sum(axis=0) #(Ntracks_chunk,4,4)
+-        _, eigenvectors_chunk = torch.linalg.eigh(AitAi_sum) #(Ntracks_chunk,4), (Ntracks_chunk,4,4)
+-        pt3d_chunk = eigenvectors_chunk[:,:,0] #(Ntracks_chunk,4) Ascending order, the first column vector
+-        
+-        # Filter points with invalid solutions
+-        xyz = pt3d_chunk[:,:3] / pt3d_chunk[:,3:4] #(Npts,3)
+-        filter1 = pt3d_chunk[:,3].abs()>1e-10  #valid solution
++        start_idx = chunk_id * max_pts_num
++        end_idx = min((chunk_id + 1) * max_pts_num, tracks_dlt.shape[1])
++        tracks_dlt_chunk = tracks_dlt[:, start_idx:end_idx]
++        tracks_mask_dlt_chunk = tracks_mask_dlt[:, start_idx:end_idx]
++        tracks_score_dlt_chunk = tracks_score_dlt[:, start_idx:end_idx]
++        tracks_cycle_dlt_chunk = tracks_cycle_dlt[:, start_idx:end_idx]
++
++        Ai_chunk = tracks_dlt_chunk[..., None] * P[:, None, 2:3, :] - P[:, None, :2, :]
++        weights_chunk = weights[:, start_idx:end_idx]
++        AitAi = Ai_chunk.permute(0, 1, 3, 2) @ Ai_chunk
++        AitAi = AitAi * weights_chunk[:, :, None, None]
++        AitAi_sum = AitAi.sum(axis=0)
++        _, eigenvectors_chunk = torch.linalg.eigh(AitAi_sum)
++        pt3d_chunk = eigenvectors_chunk[:, :, 0]
++
++        xyz = pt3d_chunk[:, :3] / pt3d_chunk[:, 3:4]
++        filter1 = pt3d_chunk[:, 3].abs() > 1e-10
+         xyz = xyz[filter1]
+-        tracks_dlt_chunk = tracks_dlt_chunk[:,filter1]
+-        tracks_mask_dlt_chunk = tracks_mask_dlt_chunk[:,filter1]
++        tracks_dlt_chunk = tracks_dlt_chunk[:, filter1]
++        tracks_mask_dlt_chunk = tracks_mask_dlt_chunk[:, filter1]
++        tracks_score_dlt_chunk = tracks_score_dlt_chunk[:, filter1]
++        tracks_cycle_dlt_chunk = tracks_cycle_dlt_chunk[:, filter1]
+ 
+-        # Filter points based on reprojection error
+         xy_reproj_chunk = torch.einsum('nij,mj->nmi', P, homo(xyz))
+-        xy_reproj_chunk = xy_reproj_chunk[:,:,:2]/xy_reproj_chunk[:,:,2:3]
+-        reproj_error_chunk = torch.norm(xy_reproj_chunk-tracks_dlt_chunk, dim=-1)
+-        reproj_error_mean_chunk = (reproj_error_chunk*tracks_mask_dlt_chunk).sum(0)/tracks_mask_dlt_chunk.sum(0)  
+-        filter_reproj = (reproj_error_mean_chunk < cfg.dlt_config.max_reproj_error)
++        xy_reproj_chunk = xy_reproj_chunk[:, :, :2] / xy_reproj_chunk[:, :, 2:3]
++        reproj_error_chunk = torch.norm(xy_reproj_chunk - tracks_dlt_chunk, dim=-1)
++        reproj_error_mean_chunk = (reproj_error_chunk * tracks_mask_dlt_chunk).sum(0) / tracks_mask_dlt_chunk.sum(0)
++        filter_reproj = reproj_error_mean_chunk < cfg.dlt_config.max_reproj_error
+         xyz = xyz[filter_reproj]
+-        tracks_dlt_chunk = tracks_dlt_chunk[:,filter_reproj]
+-        tracks_mask_dlt_chunk = tracks_mask_dlt_chunk[:,filter_reproj]
+-        if filter_reproj.sum()==0:
++        tracks_dlt_chunk = tracks_dlt_chunk[:, filter_reproj]
++        tracks_mask_dlt_chunk = tracks_mask_dlt_chunk[:, filter_reproj]
++        tracks_score_dlt_chunk = tracks_score_dlt_chunk[:, filter_reproj]
++        tracks_cycle_dlt_chunk = tracks_cycle_dlt_chunk[:, filter_reproj]
++        reproj_error_mean_chunk = reproj_error_mean_chunk[filter_reproj]
++        if filter_reproj.sum() == 0:
+             continue
+-        # Filter points based on triangulation angles
+-        # We need further batch operations here. quadratic to the number of views
+-        max_pts_num2 = int(min(max_pts_num//N, tracks_dlt_chunk.shape[1]))
+-        num_chunk2 = (tracks_dlt_chunk.shape[1]+max_pts_num2-1)//max_pts_num2
++
++        max_pts_num2 = int(min(max_pts_num // N, tracks_dlt_chunk.shape[1]))
++        num_chunk2 = (tracks_dlt_chunk.shape[1] + max_pts_num2 - 1) // max_pts_num2
+         for chunk_id2 in range(num_chunk2):
+-            start_idx2 = chunk_id2*max_pts_num2 
+-            end_idx2 = min((chunk_id2+1)*max_pts_num2, tracks_dlt_chunk.shape[1])
+-            rays_chunk = xyz[None,start_idx2:end_idx2,...] - camC[:,None,:] #(N,Ntracks_chunk,3)
+-            rays_chunk = rays_chunk / torch.linalg.norm(rays_chunk, axis=-1, keepdim=True) #(N,Ntracks_chunk,3)
+-            cos_angles = (rays_chunk[None,:,:,:]*rays_chunk[:,None,:,:]).sum(-1) #(N,N,Ntracks_chunk)-> (Nview1, Nview2, Ntracks_chunk)
++            start_idx2 = chunk_id2 * max_pts_num2
++            end_idx2 = min((chunk_id2 + 1) * max_pts_num2, tracks_dlt_chunk.shape[1])
++            rays_chunk = xyz[None, start_idx2:end_idx2, ...] - camC[:, None, :]
++            rays_chunk = rays_chunk / torch.linalg.norm(rays_chunk, axis=-1, keepdim=True)
++            cos_angles = (rays_chunk[None, :, :, :] * rays_chunk[:, None, :, :]).sum(-1)
+             angle_radians = torch.acos(torch.clamp(cos_angles, -0.9999, 0.9999))
+             angle_degs = torch.rad2deg(angle_radians)
+-            vismask_pairwise = tracks_mask_dlt_chunk[None,:, start_idx2:end_idx2] & tracks_mask_dlt_chunk[:,None,start_idx2:end_idx2]  #(Nview1, Nview2, Ntracks_chunk)
+-            angle_degs = angle_degs * vismask_pairwise.float() # Set invisible views to 0 angle 
+-            max_angle_degs_chunk = angle_degs.view(-1, end_idx2-start_idx2).max(0).values #(Ntracks_chunk,)
+-            if chunk_id2==0:
++            vismask_pairwise = (
++                    tracks_mask_dlt_chunk[None, :, start_idx2:end_idx2]
++                    & tracks_mask_dlt_chunk[:, None, start_idx2:end_idx2]
++            )
++            angle_degs = angle_degs * vismask_pairwise.float()
++            max_angle_degs_chunk = angle_degs.view(-1, end_idx2 - start_idx2).max(0).values
++            if chunk_id2 == 0:
+                 max_angle_degs = max_angle_degs_chunk
+             else:
+                 max_angle_degs = torch.cat([max_angle_degs, max_angle_degs_chunk], 0)
+-        filter_angle = (max_angle_degs > cfg.dlt_config.min_tri_angle)
++        filter_angle = max_angle_degs > cfg.dlt_config.min_tri_angle
+         xyz = xyz[filter_angle]
+-        tracks_dlt_chunk = tracks_dlt_chunk[:,filter_angle]
+-        tracks_mask_dlt_chunk = tracks_mask_dlt_chunk[:,filter_angle]
+-
+-        xyz_for_img_chunk = xyz.unsqueeze(0).tile(N,1,1)[tracks_mask_dlt_chunk] #(N,Npts_chunk,3) -> (Nobs_chunk, 3)
+-        view_index_chunk = torch.arange(N).to(device).unsqueeze(1).tile(1,xyz.shape[0])[tracks_mask_dlt_chunk]  #(N,Npts) -> (Nobs_chunk,)
+-        index2d_in_img_chunk = tracks_dlt_chunk[tracks_mask_dlt_chunk].round().long() # (Nobs_chunk,2-xy)
+-        index1d_in_scene_chunk = view_index_chunk*ff_w*ff_h + index2d_in_img_chunk[:,1].clamp(0,ff_h-1)*ff_w + index2d_in_img_chunk[:,0].clamp(0,ff_w-1)  #(Nobs_chunk,)
+-        xyz_in_img.scatter_reduce_(dim=0, index=index1d_in_scene_chunk.unsqueeze(1).expand(-1,3), src=xyz_for_img_chunk, reduce='sum', include_self=True)
+-        count_in_img.scatter_reduce_(dim=0, index=index1d_in_scene_chunk, src=torch.ones_like(index1d_in_scene_chunk).float(), reduce='sum', include_self=True)
+-    
+-    xyz_in_img = xyz_in_img / count_in_img.clamp(min=1)[:,None]
+-    dlt_xyz, count_in_img = xyz_in_img.view(N,ff_h,ff_w,3), count_in_img.view(N,ff_h,ff_w)
+-    dlt_mask = (count_in_img>0)  #(N,H,W)
+-
+-    if dlt_mask.sum()==0:
++        tracks_dlt_chunk = tracks_dlt_chunk[:, filter_angle]
++        tracks_mask_dlt_chunk = tracks_mask_dlt_chunk[:, filter_angle]
++        tracks_score_dlt_chunk = tracks_score_dlt_chunk[:, filter_angle]
++        tracks_cycle_dlt_chunk = tracks_cycle_dlt_chunk[:, filter_angle]
++        reproj_error_mean_chunk = reproj_error_mean_chunk[filter_angle]
++
++        match_score_mean_chunk = _visible_mean(tracks_score_dlt_chunk, tracks_mask_dlt_chunk)
++        cycle_score_chunk = _inv1p_score(_visible_mean(tracks_cycle_dlt_chunk, tracks_mask_dlt_chunk))
++        reproj_inv1p_chunk = _inv1p_score(reproj_error_mean_chunk)
++        track_length_ratio_chunk = tracks_mask_dlt_chunk.float().mean(0)
++
++        track_batches.append((xyz.detach(), tracks_dlt_chunk.detach(), tracks_mask_dlt_chunk.detach(),
++                              match_score_mean_chunk.detach(), cycle_score_chunk.detach(),
++                              reproj_inv1p_chunk.detach(), track_length_ratio_chunk.detach()))
++
++        xyz_for_img_chunk = xyz.unsqueeze(0).tile(N, 1, 1)[tracks_mask_dlt_chunk]
++        view_index_chunk = torch.arange(N, device=device).unsqueeze(1).tile(1, xyz.shape[0])[tracks_mask_dlt_chunk]
++        index2d_obs_chunk = tracks_dlt_chunk[tracks_mask_dlt_chunk]
++        index2d_in_img_chunk = index2d_obs_chunk.round().long()
++        valid_obs = torch.isfinite(index2d_obs_chunk).all(dim=1)
++        valid_obs = valid_obs & (index2d_in_img_chunk[:, 0] >= 0) & (index2d_in_img_chunk[:, 0] < ff_w)
++        valid_obs = valid_obs & (index2d_in_img_chunk[:, 1] >= 0) & (index2d_in_img_chunk[:, 1] < ff_h)
++        if valid_obs.sum() == 0:
++            continue
++        xyz_for_img_chunk = xyz_for_img_chunk[valid_obs]
++        view_index_chunk = view_index_chunk[valid_obs]
++        index2d_in_img_chunk = index2d_in_img_chunk[valid_obs]
++        index1d_in_scene_chunk = (
++                view_index_chunk * ff_w * ff_h
++                + index2d_in_img_chunk[:, 1] * ff_w
++                + index2d_in_img_chunk[:, 0]
++        )
++        xyz_in_img.scatter_reduce_(
++            dim=0,
++            index=index1d_in_scene_chunk.unsqueeze(1).expand(-1, 3),
++            src=xyz_for_img_chunk,
++            reduce='sum',
++            include_self=True,
++        )
++        count_in_img.scatter_reduce_(
++            dim=0,
++            index=index1d_in_scene_chunk,
++            src=torch.ones_like(index1d_in_scene_chunk).float(),
++            reduce='sum',
++            include_self=True,
++        )
++        track_scores_for_obs = {
++            "match_score_mean": match_score_mean_chunk.unsqueeze(0).expand(N, -1)[tracks_mask_dlt_chunk][valid_obs],
++            "cycle_inv1p": cycle_score_chunk.unsqueeze(0).expand(N, -1)[tracks_mask_dlt_chunk][valid_obs],
++            "reproj_inv1p": reproj_inv1p_chunk.unsqueeze(0).expand(N, -1)[tracks_mask_dlt_chunk][valid_obs],
++            "track_length_ratio": track_length_ratio_chunk.unsqueeze(0).expand(N, -1)[tracks_mask_dlt_chunk][valid_obs],
++        }
++        for key, obs_score in track_scores_for_obs.items():
++            dlt_score_sum[key].scatter_reduce_(
++                dim=0,
++                index=index1d_in_scene_chunk,
++                src=obs_score.float(),
++                reduce='sum',
++                include_self=True,
++            )
++
++    if track_batches:
++        xyz_parts, xy_parts, mask_parts, *score_parts = zip(*track_batches)
++        output_dict["dlt_tracks_xyz"] = torch.cat(xyz_parts).cpu().float()
++        output_dict["dlt_tracks_xy"] = torch.cat(xy_parts, dim=1).cpu().float()
++        output_dict["dlt_tracks_mask"] = torch.cat(mask_parts, dim=1).cpu().bool()
++        score_names = ("match_score_mean", "cycle_inv1p", "reproj_inv1p", "track_length_ratio")
++        output_dict["dlt_tracks_score_variants"] = {
++            name: torch.cat(parts).cpu().float() for name, parts in zip(score_names, score_parts)
++        }
++        output_dict["dlt_tracks_raster_hw"] = torch.tensor((ff_h, ff_w), dtype=torch.int64)
++
++    xyz_in_img = xyz_in_img / count_in_img.clamp(min=1)[:, None]
++    dlt_xyz = xyz_in_img.view(N, ff_h, ff_w, 3)
++    count_in_img = count_in_img.view(N, ff_h, ff_w)
++    dlt_mask = count_in_img > 0
++
++    if dlt_mask.sum() == 0:
+         print('No valid DLT points after assigning to image pixels')
++        if len(sfm_track_indices) > 0:
++            print(f"Falling back to rasterized BA sparse points ({len(sfm_track_indices)} sparse tracks).")
++            sparse_xyz_in_img = torch.zeros(N * ff_h * ff_w, 3, device=device)
++            sparse_count_in_img = torch.zeros(N * ff_h * ff_w, device=device)
++            sparse_score_sum = {
++                "match_score_mean": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++                "cycle_inv1p": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++                "reproj_inv1p": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++                "track_length_ratio": torch.zeros(N * ff_h * ff_w, dtype=torch.float32, device=device),
++            }
++            sparse_world = output_dict["sfm_points_world"]
++            sparse_score_variants_t = output_dict["sfm_points_score_variants"]
++            for point_idx, track_idx in enumerate(sfm_track_indices):
++                vis_mask = tracks_mask_ba[:, track_idx]
++                if not bool(vis_mask.any()):
++                    continue
++                obs_xy = tracks_ba[:, track_idx][vis_mask]
++                obs_xy_rounded = obs_xy.round().long()
++                valid_obs = torch.isfinite(obs_xy).all(dim=1)
++                valid_obs = valid_obs & (obs_xy_rounded[:, 0] >= 0) & (obs_xy_rounded[:, 0] < ff_w)
++                valid_obs = valid_obs & (obs_xy_rounded[:, 1] >= 0) & (obs_xy_rounded[:, 1] < ff_h)
++                if valid_obs.sum() == 0:
++                    continue
++                view_ids = torch.where(vis_mask)[0][valid_obs]
++                obs_xy_rounded = obs_xy_rounded[valid_obs]
++                index1d = view_ids * ff_w * ff_h + obs_xy_rounded[:, 1] * ff_w + obs_xy_rounded[:, 0]
++                xyz_src = sparse_world[point_idx].unsqueeze(0).expand(index1d.shape[0], 3)
++                sparse_xyz_in_img.scatter_reduce_(
++                    dim=0,
++                    index=index1d.unsqueeze(1).expand(-1, 3),
++                    src=xyz_src,
++                    reduce='sum',
++                    include_self=True,
++                )
++                sparse_count_in_img.scatter_reduce_(
++                    dim=0,
++                    index=index1d,
++                    src=torch.ones(index1d.shape[0], dtype=torch.float32, device=device),
++                    reduce='sum',
++                    include_self=True,
++                )
++                for key, score_map in sparse_score_variants_t.items():
++                    score_src = torch.full(
++                        (index1d.shape[0],),
++                        float(score_map[point_idx]),
++                        dtype=torch.float32,
++                        device=device,
++                    )
++                    sparse_score_sum[key].scatter_reduce_(
++                        dim=0,
++                        index=index1d,
++                        src=score_src,
++                        reduce='sum',
++                        include_self=True,
++                    )
++            sparse_count_hw = sparse_count_in_img.view(N, ff_h, ff_w)
++            sparse_mask_hw = sparse_count_hw > 0
++            if sparse_mask_hw.sum() > 0:
++                dlt_fallback_mode = (
++                    "rasterized_sparse_ba_points"
++                    if dlt_fallback_mode is None
++                    else f"{dlt_fallback_mode}+rasterized_sparse_ba_points"
++                )
++                output_dict['points'] = (
++                    sparse_xyz_in_img / sparse_count_in_img.clamp(min=1.0)[:, None]
++                ).view(N, ff_h, ff_w, 3)
++                output_dict['point_masks'] = sparse_mask_hw
++                output_dict['point_scores'] = (
++                    sparse_score_sum["reproj_inv1p"] / sparse_count_in_img.clamp(min=1.0)
++                ).view(N, ff_h, ff_w)
++                output_dict['point_score_variants'] = {
++                    key: (value / sparse_count_in_img.clamp(min=1.0)).view(N, ff_h, ff_w)
++                    for key, value in sparse_score_sum.items()
++                }
++                output_dict['points_success'] = True
++                output_dict['dlt_fallback_mode'] = dlt_fallback_mode
++                return output_dict
+         output_dict['points_success'] = False
++        output_dict['dlt_fallback_mode'] = dlt_fallback_mode
+         return output_dict
+ 
+     output_dict['points'] = dlt_xyz
+     output_dict['point_masks'] = dlt_mask
++    output_dict['point_scores'] = (dlt_score_sum["reproj_inv1p"] / count_in_img.view(-1).clamp(min=1.0)).view(N, ff_h,
++                                                                                                              ff_w)
++    output_dict['point_score_variants'] = {
++        key: (value / count_in_img.view(-1).clamp(min=1.0)).view(N, ff_h, ff_w)
++        for key, value in dlt_score_sum.items()
++    }
+     output_dict['points_success'] = True
++    output_dict['dlt_fallback_mode'] = dlt_fallback_mode
+ 
+     return output_dict
+-    
+-
+ 
+ 
++def run_sfm(
++        images,
++        ff_outputs,
++        match_models,
++        cfg,
++        gt=None,
++        output_dir=None,
++):
++    match_bundle = build_sparse_match_bundle(images, ff_outputs, match_models, cfg)
++    return run_sfm_from_match_bundle(
++        ff_outputs=ff_outputs,
++        match_bundle=match_bundle,
++        cfg=cfg,
++        gt=gt,
++        output_dir=output_dir,
++    )
+diff --git a/utils/__init__.py b/utils/__init__.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..93a289047239d5bc639a11e18a725fd889fc8477
+--- /dev/null
++++ b/utils/__init__.py
+@@ -0,0 +1 @@
++"""GGPT utility package."""
+diff --git a/utils/geometry.py b/utils/geometry.py
+index 7bccfc8546008a1ac8f995ac4c506a5663d753a9..63c6345e001ef23f7e29db03de58d2d475056bb6 100644
+--- a/utils/geometry.py
++++ b/utils/geometry.py
+@@ -1,12 +1,91 @@
+ import torch
+ import numpy as np
+ 
++def centered_principal_point(height, width, convention="opencv"):
++    if convention == "opencv":
++        return 0.5 * float(width - 1), 0.5 * float(height - 1)
++    if convention == "colmap":
++        return 0.5 * float(width), 0.5 * float(height)
++    raise ValueError(f"unsupported intrinsics convention: {convention!r}")
++
++
++def normalize_centered_intrinsics_to_opencv(K, height, width, tol_px=1e-3, snap_tol_px=None):
++    if snap_tol_px is None:
++        snap_tol_px = tol_px
++    exp_ox, exp_oy = centered_principal_point(height, width, convention="opencv")
++    exp_cx, exp_cy = centered_principal_point(height, width, convention="colmap")
++
++    if isinstance(K, np.ndarray):
++        out = np.array(K, copy=True)
++        abs_fn = np.abs
++        max_fn = np.maximum
++        where_fn = np.where
++    elif isinstance(K, torch.Tensor):
++        out = K.clone()
++        abs_fn = torch.abs
++        max_fn = torch.maximum
++        where_fn = torch.where
++    else:
++        raise TypeError(f"unsupported intrinsics type: {type(K)!r}")
++
++    if out.shape[-2:] != (3, 3):
++        raise ValueError(f"intrinsics must end with (3,3), got {out.shape}")
++
++    cx = out[..., 0, 2]
++    cy = out[..., 1, 2]
++    err_open = max_fn(abs_fn(cx - exp_ox), abs_fn(cy - exp_oy))
++    err_colmap = max_fn(abs_fn(cx - exp_cx), abs_fn(cy - exp_cy))
++
++    use_colmap = (err_colmap <= float(tol_px)) & (err_colmap + 1e-6 < err_open)
++    out[..., 0, 2] = where_fn(use_colmap, out[..., 0, 2] - 0.5, out[..., 0, 2])
++    out[..., 1, 2] = where_fn(use_colmap, out[..., 1, 2] - 0.5, out[..., 1, 2])
++
++    err_centered = max_fn(abs_fn(out[..., 0, 2] - exp_ox), abs_fn(out[..., 1, 2] - exp_oy))
++    snap = err_centered <= float(snap_tol_px)
++    out[..., 0, 2] = where_fn(snap, out[..., 0, 2] * 0 + exp_ox, out[..., 0, 2])
++    out[..., 1, 2] = where_fn(snap, out[..., 1, 2] * 0 + exp_oy, out[..., 1, 2])
++    return out
++
++
++def assert_centered_principal_point(K, height, width, convention="opencv", tol_px=1e-3, name="camera_intrinsics"):
++    exp_cx, exp_cy = centered_principal_point(height, width, convention=convention)
++    if isinstance(K, np.ndarray):
++        arr = np.asarray(K, dtype=np.float64)
++        if arr.shape[-2:] != (3, 3):
++            raise ValueError(f"{name} must end with (3,3), got {arr.shape}")
++        cx = arr[..., 0, 2]
++        cy = arr[..., 1, 2]
++        err = np.maximum(np.abs(cx - exp_cx), np.abs(cy - exp_cy))
++        max_err = float(np.max(err)) if err.size else 0.0
++        if max_err > float(tol_px):
++            bad_idx = tuple(int(i) for i in np.argwhere(err > float(tol_px))[0]) if err.ndim > 0 else ()
++            raise AssertionError(
++                f"{name} principal point mismatch at index {bad_idx}: "
++                f"max_err={max_err:.6f}px expected centered ({exp_cx:.6f},{exp_cy:.6f})"
++            )
++        return
++
++    arr = torch.as_tensor(K, dtype=torch.float32)
++    if arr.shape[-2:] != (3, 3):
++        raise ValueError(f"{name} must end with (3,3), got {tuple(arr.shape)}")
++    cx = arr[..., 0, 2]
++    cy = arr[..., 1, 2]
++    err = torch.maximum(torch.abs(cx - exp_cx), torch.abs(cy - exp_cy))
++    max_err = float(err.max().item()) if err.numel() else 0.0
++    if max_err > float(tol_px):
++        bad_idx = tuple(int(i) for i in torch.nonzero(err > float(tol_px), as_tuple=False)[0].tolist()) if err.ndim > 0 else ()
++        raise AssertionError(
++            f"{name} principal point mismatch at index {bad_idx}: "
++            f"max_err={max_err:.6f}px expected centered ({exp_cx:.6f},{exp_cy:.6f})"
++        )
++
+ 
+ def homo(x):
+     ones = torch.ones_like(x[...,-1:])
+     homo_x = torch.cat([x,ones],axis=-1)
+     return homo_x
+ 
++
+ def project_point_map_to_depth_map_torch(point_map, extrinsics_cam, intrinsics_cam):
+     if point_map.ndim == 3:
+         point_map, extrinsics_cam, intrinsics_cam = point_map[None,...], extrinsics_cam[None,...], intrinsics_cam[None,...]
+@@ -282,6 +361,3 @@ def compute_infrustum(extrinsics, intrinsics, points=None, depths=None, downsamp
+ 
+ 
+     
+-
+-
+-
+diff --git a/utils/points.py b/utils/points.py
+index da417517593bec357c2288c2f977917d56f63723..25e050cf361256eb6281f784e88a9d4d46ab3771 100644
+--- a/utils/points.py
++++ b/utils/points.py
+@@ -4,6 +4,18 @@ import numpy as np
+ # import pycolmap
+ 
+ 
++def _sim3d_to_matrix(sim3d):
++    if sim3d is None:
++        return None
++    if hasattr(sim3d, "matrix"):
++        return sim3d.matrix()
++    if isinstance(sim3d, dict):
++        candidate = sim3d.get("tgt_from_src")
++        if candidate is not None and hasattr(candidate, "matrix"):
++            return candidate.matrix()
++    raise TypeError(f"Unsupported pycolmap Sim3d return type: {type(sim3d)!r}")
++
++
+ 
+ 
+ 
+@@ -96,7 +108,7 @@ def umeyama_alignment(B, A, mask=None, max_error=0.03):
+         sim3d_mat = torch.eye(4, device=A.device).float()[:3,:]
+     else:
+         A_homo = torch.cat([A, torch.ones_like(A[:,-1:])], axis=1)
+-        sim3d_mat = torch.from_numpy(sim3d['tgt_from_src'].matrix()).to(A_homo.device).float()
++        sim3d_mat = torch.from_numpy(_sim3d_to_matrix(sim3d)).to(A_homo.device).float()
+         A_aligned = torch.einsum('ij,nj->ni', sim3d_mat, A_homo)
+     A_aligned = A_aligned.reshape(Ashape0)
+     return A_aligned, sim3d_mat
+diff --git a/utils/to_pycolmap.py b/utils/to_pycolmap.py
+index 8aa894a02ac411ba06e736958eeb2a0388a35f43..9e65282b634c0f8c636afdda60fe1075b6ca102e 100644
+--- a/utils/to_pycolmap.py
++++ b/utils/to_pycolmap.py
+@@ -1,6 +1,7 @@
+ # import pycolmap 
+ import numpy as np
+ 
++
+ def _build_pycolmap_intri(fidx, intrinsics, camera_type, extra_params=None):
+     """
+     Helper function to get camera parameters based on camera type.
+@@ -30,19 +31,20 @@ def _build_pycolmap_intri(fidx, intrinsics, camera_type, extra_params=None):
+ 
+     return pycolmap_intri
+ 
++
+ def batch_torch_matrix_to_pycolmap(
+-    points3d,
+-    extrinsics,
+-    intrinsics,
+-    tracks,
+-    image_size,
+-    masks,
+-    max_points3D_val=3000,
+-    shared_camera=False,
+-    camera_type="SIMPLE_PINHOLE",
+-    extra_params=None,
+-    min_inlier_per_frame=64,
+-    points_rgb=None,
++        points3d,
++        extrinsics,
++        intrinsics,
++        tracks,
++        image_size,
++        masks,
++        max_points3D_val=3000,
++        shared_camera=False,
++        camera_type="SIMPLE_PINHOLE",
++        extra_params=None,
++        min_inlier_per_frame=64,
++        points_rgb=None,
+ ):
+     import pycolmap
+     """
+@@ -69,11 +71,11 @@ def batch_torch_matrix_to_pycolmap(
+     assert len(intrinsics) == N
+     # Reconstruction object, following the format of PyCOLMAP/COLMAP
+     reconstruction = pycolmap.Reconstruction()
+-    points2d_negconfs = [] #[(N_pts,)] # For query points in that frame, the conf is 
++    points2d_negconfs = []  # [(N_pts,)] # For query points in that frame, the conf is
+ 
+     if points3d is not None:
+         assert len(points3d) == P
+-        inlier_num = masks.sum(0) #N_track
++        inlier_num = masks.sum(0)  # N_track
+         valid_mask = inlier_num >= 2  # a track is invalid if without two inliers
+         valid_idx = np.nonzero(valid_mask)[0]
+         # Only add 3D points that have sufficient 2D points
+@@ -83,7 +85,7 @@ def batch_torch_matrix_to_pycolmap(
+             reconstruction.add_point3D(points3d[vidx], pycolmap.Track(), rgb)
+         num_points3D = len(valid_idx)
+     else:
+-        valid_mask = None #We do not filter any tracks at this stage, only output reconstruction
++        valid_mask = None  # We do not filter any tracks at this stage, only output reconstruction
+     camera = None
+ 
+     # frame idx
+@@ -96,27 +98,27 @@ def batch_torch_matrix_to_pycolmap(
+ 
+             # add camera
+             reconstruction.add_camera(camera)
+-            if True or pycolmap.__version__ == '3.13.0': #To check the version
+-                rig = pycolmap.Rig(rig_id=fidx+1)
+-                rig.add_ref_sensor(camera.sensor_id)
+-                reconstruction.add_rig(rig)
+-
+ 
+         # set image
+         cam_from_world = pycolmap.Rigid3d(
+             pycolmap.Rotation3d(extrinsics[fidx][:3, :3]), extrinsics[fidx][:3, 3]
+         )  # Rot and Trans
+-        if True or pycolmap.__version__ == '3.13.0':
+-            image = pycolmap.Image(frame_id=fidx+1, image_id=fidx+1, camera_id=camera.camera_id, name=f"image_{fidx + 1}.png")
+-            frame = pycolmap.Frame(frame_id=fidx+1, rig_id=rig.rig_id, rig_from_world=cam_from_world)
+-            frame.add_data_id(image.data_id)
+-            
++        image_fields = dict(image_id=fidx + 1, camera_id=camera.camera_id, name=f"image_{fidx + 1}.png")
++        if callable(pycolmap.Image.cam_from_world):
++            # Frame-based COLMAP: each exposure is a frame of the camera's one-sensor rig.
++            image = pycolmap.Image(**image_fields)
++            rid = camera.camera_id
++            if rid not in reconstruction.rigs:
++                rig = pycolmap.Rig(rig_id=rid)
++                rig.add_ref_sensor(camera.sensor_id)
++                reconstruction.add_rig(rig)
++            exposure = pycolmap.Frame(frame_id=image.image_id, rig_id=rid)
++            exposure.add_data_id(image.data_id)
++            exposure.rig_from_world = cam_from_world
++            reconstruction.add_frame(exposure)
++            image.frame_id = exposure.frame_id
+         else:
+-            image = pycolmap.Image(
+-                image_id=fidx + 1, name=f"image_{fidx + 1}.png", camera_id=camera.camera_id, cam_from_world=cam_from_world)
+-
+-
+-
++            image = pycolmap.Image(cam_from_world=cam_from_world, **image_fields)
+ 
+         if points3d is not None:
+             points2D_list = []
+@@ -140,11 +142,11 @@ def batch_torch_matrix_to_pycolmap(
+             assert point2D_idx == len(points2D_list)
+             if point2D_idx == 0:
+                 print(f"frame {fidx + 1} does not have any points.")
+-                #return None, valid_mask, points2d_negconfs
++                # return None, valid_mask, points2d_negconfs
+ 
+-            #image.points2D = pycolmap.ListPoint2D(points2D_list) (colmap 3.9)
++            # image.points2D = pycolmap.ListPoint2D(points2D_list) (colmap 3.9)
+             image.points2D = pycolmap.Point2DList(points2D_list)  # colmap 3.12
+-        #image.registered = True #colmap 3.9 Comment this for colmap 3.12
++        # image.registered = True #colmap 3.9 Comment this for colmap 3.12
+         '''
+         try:
+             print(f"frame {fidx + 1} ", len(points2D_list))
+@@ -154,12 +156,8 @@ def batch_torch_matrix_to_pycolmap(
+             print(f"frame {fidx + 1} is out of BA")
+             #image.registered = False
+         '''
+-        
++
+         # add image
+-        if True or pycolmap.__version__ == '3.13.0': #To check the version
+-            reconstruction.add_frame(frame)
+-            reconstruction.add_image(image)
+-        else:
+-            reconstruction.add_image(image)
++        reconstruction.add_image(image)
+ 
+     return reconstruction

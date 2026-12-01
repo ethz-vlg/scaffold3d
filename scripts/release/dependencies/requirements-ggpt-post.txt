@@ -1,0 +1,8 @@
+# Optional additions to requirements.txt for native GGPT point propagation.
+# Linux x86-64, CPython 3.12, PyTorch 2.5.1+cu124 (CXX11 ABI false).
+addict==2.4.0
+cumm-cu126==0.7.11
+spconv-cu126==2.3.8
+torch-geometric==2.8.0.post1
+torch-scatter @ https://data.pyg.org/whl/torch-2.5.0%2Bcu124/torch_scatter-2.1.2%2Bpt25cu124-cp312-cp312-linux_x86_64.whl#sha256=47887eb05578ffefee4eac15fb1d16f53e2601f4300f9c459bca4a74b7c6d4d3
+flash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post1/flash_attn-2.8.3.post1%2Bcu12torch2.5cxx11abiFALSE-cp312-cp312-linux_x86_64.whl#sha256=c35f2b3039c000e1dce37739f6edc21f28eb67773b74b3d13b81bab974f59bf6

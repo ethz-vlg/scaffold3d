@@ -1,0 +1,60 @@
+diff --git a/ggpt/dataloader/base_dataset.py b/ggpt/dataloader/base_dataset.py
+index b9da68fd177ede46dee2856fe211316a8de210e0..2d74bdfb809631f9808ac8f11d2028fd5683bcea 100644
+--- a/ggpt/dataloader/base_dataset.py
++++ b/ggpt/dataloader/base_dataset.py
+@@ -2,18 +2,27 @@ import torch
+ import torch.nn as nn
+ import numpy as np
+ import os, random, cv2, math
++import zlib
+ from torch.utils.data import  DataLoader
+ from tqdm import tqdm
+ # import pycolmap 
+ from utils.points import umeyama_alignment
+ from ggpt.dataloader import points_utils
+ 
++def _env_flag(name, default=False):
++    value = os.environ.get(name)
++    if value is None:
++        return default
++    value = value.strip().lower()
++    return value in {"1", "true", "yes", "y", "on"}
++
+ class BaseDataset(torch.utils.data.Dataset):
+     def __init__(self, 
+             chunk_sample='random', # or octree or tile
+             chunk_size=0.2, max_ff_pts_perchunk=400000, clip_method='shrink',
+             min_geo_pts_perchunk=100, min_ff_pts_perchunk=10000, 
+             max_num_chunks_after_converge = 100, pca_transform=False, overlap_ratio=0.02,
++            disable_gt_input_filters=False,
+         ):
+         """
+         A Base Dataset consists of multiple scenes.
+@@ -26,6 +35,17 @@ class BaseDataset(torch.utils.data.Dataset):
+         self.max_num_chunks_after_converge = max_num_chunks_after_converge
+         self.pca_transform = pca_transform
+         self.overlap_ratio = overlap_ratio
++        self._single_scene_cache = None
++        self.disable_gt_input_filters = bool(disable_gt_input_filters) or _env_flag("GGPT_DISABLE_GT_INPUT_FILTERS", False)
++
++    def _clone_scene(self, scene):
++        cloned = {}
++        for key, value in scene.items():
++            if torch.is_tensor(value):
++                cloned[key] = value.clone()
++            else:
++                cloned[key] = value
++        return cloned
+     
+     def load_scene_(self, idx):
+         scene = self.load_scene(idx)
+@@ -128,7 +148,8 @@ class BaseDataset(torch.utils.data.Dataset):
+     def split_scenes_random(self, scene):
+         scene_chunks = []
+         tosample_geo_msk = scene['geo_msks'].clone()
+-        generator = np.random.default_rng(hash(scene['scene_name'])% (2**32)) # Deteministic sampling for each scene 
++        # Use a process-stable scene seed; Python's built-in hash is salted per process.
++        generator = np.random.default_rng(zlib.crc32(scene['scene_name'].encode('utf-8')) % (2**32))
+         min_geo_pts_perchunk, min_ff_pts_perchunk = self.min_geo_pts_perchunk, self.min_ff_pts_perchunk
+             
+         fail_count = 0

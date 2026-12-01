@@ -1,0 +1,202 @@
+{
+  "metrics": ["AUC@1", "AUC@5", "AUC@10", "AUC@M"],
+  "upstream_revision": "b947b657f277b68141631d724983d933ad579ddb",
+  "input_trees": {
+    "scannetpp_4": [290, "1ad2add8a73e58f74013f20c0924269be8724f5b199f43da63bfa090306c39d2"],
+    "eth3d_4": [260, "a6589639acc915e6886f701b3083aff9b2314e2336699dd105afe698d6b58f95"],
+    "tandt_4": [320, "a6a8ee72333a3310c873e1967aa75cd96895f233a01accec9ed094b0443fc8ac"],
+    "4ddress": [406, "4da1f4fe15fbea62492f942f5bec95be33d04649a90976912ab399abf3beee51"],
+    "mvdvrk": [390, "e27ba9cebea399b9d42ab935fb9d60f1847e76a7535d96cabd55af82db5b6c8a"]
+  },
+  "splits": {
+    "scannetpp_4": {"065d1b6122ccfc1e": [765345, true], "066c2447f87645f1": [760439, true], "08bed12beac3e1da": [767140, true], "0df22f70e10f355a": [736362, true], "28ca163d3111adbf": [776591, true], "2e5641205711a232": [734352, true], "30577317fd7e55f3": [743747, true], "432555e1a1a4c85b": [780884, true], "499cac8a1056cd3a": [775353, true], "587eaca9b0328a30": [761153, true], "59004dc33298563e": [766356, true], "5aa8b379ee820a41": [749016, true], "72a633dcd0c36ed1": [730201, true], "730976b9f95419e5": [779469, true], "85366f89d6650564": [782528, true], "894e68043e83b655": [758639, true], "9d9f7e05d1f5b2c1": [766573, true], "a73cad9532755ee6": [765611, true], "b627c94af52583e7": [699892, true], "ca49c94e887ab981": [770424, true], "cefd29f475da1dd9": [763808, true], "d1c8bb26611d4555": [776055, true], "d6d5f80d86be6dfa": [779382, true], "dd6c06dac0c6cce7": [767863, true], "e564aa63c4287445": [687481, true], "e8a7f6d7fd065011": [782168, true], "f27ec4bdb47e1161": [785557, true], "f531dd746c1764b0": [765183, true], "f7a0db609d94ad40": [755182, true]},
+    "eth3d_4": {"13c51268b26dcb4c": [271193, true], "1ae4a4e6927c0ce1": [71997, true], "25efaa2a2c9bf3c8": [95876, true], "2ec34653b9fc8cff": [103751, true], "3550ee22693dc5e0": [294570, true], "3847da2a8058b76c": [67611, true], "4121f4ac60b74339": [202631, true], "5b92e8b37b32af6f": [167857, true], "661abb7551110f67": [279847, true], "6a8ae46bab5e9733": [105784, true], "6fcdfbe6a2b1d09d": [291304, true], "7d5cd7405cd288b9": [269367, true], "8098df53775ce6d2": [80014, true], "82ac7b3cfb3ed352": [99552, true], "912914174d1a2c94": [90900, true], "a21e09bc6794cbde": [144904, true], "a3efb836ab0f4910": [210907, true], "aa1f76691dc92516": [234382, true], "b0736eb6cafeb477": [243745, true], "bae4db49a89afb30": [142722, true], "bdc5e6fed509f776": [116233, true], "c91e1950063b2e5a": [205185, true], "cffb26cc56a11d89": [134480, true], "df621236c6cc153f": [258747, true], "e39c6a31d5bf58f8": [161928, true], "e9d1de216aeb1a69": [272163, true]},
+    "tandt_4": {"15e9030f0fbb1f4f": [201355, true], "1c469a7dd5ef9a20": [188054, true], "1f17870fab0d1eb7": [203400, true], "346533d1f7260f9a": [254025, true], "348b3c1246ecc184": [507376, true], "39e58c832e0e76fc": [161803, true], "3d7cd060cd0a3705": [161803, true], "4d91fed204d64198": [212458, true], "53cdb77d6e5a4b6e": [210425, true], "5dc3c54cd5e94295": [487560, true], "64ef0239648641d6": [147650, true], "67465f0dec9f688d": [226281, true], "68f3563af368d3e0": [164102, true], "6b9a224e848267d2": [250886, true], "7013131efc1a1453": [517743, true], "80bc11230e1baa0a": [238022, true], "863ca0232dca4790": [291839, true], "86bd706fce871e8f": [198330, true], "8ab5dea402bbd97a": [525419, true], "988640aa59a8ae4b": [196189, true], "9989dfa41168f033": [265843, true], "b298bdafb2297fb5": [242008, true], "b349247d860bfc8a": [394464, true], "b68da4cf5e7483d4": [230021, true], "c6bcd770c5cc363f": [216708, true], "d373ddc6d29ec660": [212768, true], "d57809335312d038": [354349, true], "dbe5f2b602aab815": [380710, true], "e37530ff3b85aae7": [173264, true], "e885bc04d485cb4f": [312314, true], "f718b0709f5e1636": [217715, true], "f8eb5bb628d14cd8": [374993, true]},
+    "4ddress": {"06c3a579643e2df6": [195420, true], "0cc894d35531d798": [122372, true], "0fcc91858a11a656": [310800, false], "44fd876e6f93f36e": [114986, true], "4d0eaba111aac438": [282114, false], "5c9ad1a7d29a7188": [365609, true], "69d354efb3dd9292": [442948, true], "6a5297f35226c575": [286252, true], "6ff7fc762059d037": [239770, true], "85b040f6d4664eae": [346799, true], "898eb5b758a0c36e": [119937, true], "8b621f45ad8c7cf9": [417878, true], "9ce998f86ebb2b62": [190798, true], "a3b311fbf150ead3": [168152, true], "b466f23ca8d05a93": [237533, true], "b54a16b275193422": [379364, true], "b5da77e1419940fb": [316692, true], "bd5d4b8beb1165ce": [156334, true], "cfa3ded1dfc52b4f": [312909, true], "d669a1d653c5c43e": [332673, true], "da5a70b44088df53": [262492, true], "e24c0822f845397c": [157403, true], "ec171c39365be87a": [192556, true], "f212b6e2dee9d021": [157754, true]},
+    "mvdvrk": {"0a88267021574c02": [718688, true], "184fd07fd8c2dfe4": [1631437, true], "2305b369f80f7e60": [834284, true], "28fb36890a3cb467": [571109, true], "2cead5f7b1c76daa": [585400, true], "49e703079494b0e9": [901721, true], "605ebc2b0e08850a": [1744444, true], "687945e485301b31": [1391987, true], "6ecf685ce16fbc8b": [2170884, true], "9380b9bd0d4c8feb": [1245326, true], "9dfa1b476822bec1": [798113, true], "a7350b1d844d6045": [1631437, true], "a9f7552c1b77fbb5": [1009706, true], "aef2aaf10ef3aa6f": [576015, true], "be810abdbfc55767": [725545, true], "c2d0d7ee401528a5": [1744444, true], "c90c7419849dc26e": [1631437, true], "c9fd14599b405abc": [1306700, true], "cdba76e5dca0ef32": [1744444, true], "d0e93b4face18652": [1732938, true], "d89fd9b71ff6ea01": [2103500, true], "d9686211c50255c5": [901857, true], "ee1bc3c48b997c21": [549252, true]}
+  },
+  "rows": {
+    "vggt-omega": {
+      "scannetpp_4": ["ggpt_init_vggtomega__SC_SP", [3.2, 21.9, 38.8, 26.6]],
+      "eth3d_4": ["ggpt_init_vggtomega__SC_SP", [7.0, 35.4, 51.8, 43.1]],
+      "tandt_4": ["ggpt_init_vggtomega__SC_SP", [7.5, 30.9, 45.7, 23.1]],
+      "4ddress": ["ggpt_init_vggtomega__SC_SP", [34.0, 77.5, 88.2, 71.1]],
+      "mvdvrk": ["ggpt_init_vggtomega__SC_SP", [16.1, 51.6, 68.1, 29.1]]
+    },
+    "mast3r-sfm": {
+      "scannetpp_4": ["ggpt_init_mast3rsfm__SC_SP", [12.3, 32.8, 43.9, 12.1]],
+      "eth3d_4": ["ggpt_init_mast3rsfm__SC_SP", [13.9, 36.8, 49.3, 24.4]],
+      "tandt_4": ["ggpt_init_mast3rsfm__SC_SP", [19.6, 41.0, 52.9, 13.4]],
+      "4ddress": ["ggpt_init_mast3rsfm__SC_SP", [56.6, 72.0, 76.9, 27.7]],
+      "mvdvrk": ["ggpt_init_mast3rsfm__SC_SP", [51.4, 68.7, 75.8, 24.7]]
+    },
+    "mast3r": {
+      "scannetpp_4": ["ggpt_init_mast3r__SC_SP", [8.0, 33.6, 49.8, 37.9]],
+      "eth3d_4": ["ggpt_init_mast3r__SC_SP", [6.7, 24.5, 36.7, 23.5]],
+      "tandt_4": ["ggpt_init_mast3r__SC_SP", [8.5, 31.0, 45.0, 18.3]],
+      "4ddress": ["ggpt_init_mast3r__SC_SP", [22.2, 52.4, 64.7, 32.1]],
+      "mvdvrk": ["ggpt_init_mast3r__SC_SP", [10.0, 33.1, 47.4, 13.4]]
+    },
+    "dust3r": {
+      "scannetpp_4": ["ggpt_init_dust3r__SC_SP", [9.4, 34.9, 50.4, 39.6]],
+      "eth3d_4": ["ggpt_init_dust3r__SC_SP", [5.1, 21.1, 33.3, 21.7]],
+      "tandt_4": ["ggpt_init_dust3r__SC_SP", [5.8, 24.3, 37.5, 14.2]],
+      "4ddress": ["ggpt_init_dust3r__SC_SP", [7.8, 31.6, 46.1, 19.1]],
+      "mvdvrk": ["ggpt_init_dust3r__SC_SP", [14.0, 41.6, 56.4, 19.1]]
+    },
+    "pow3r": {
+      "scannetpp_4": ["ggpt_init_pow3r__SC_SP", [10.2, 36.7, 52.4, 42.9]],
+      "eth3d_4": ["ggpt_init_pow3r__SC_SP", [6.3, 20.4, 31.8, 18.4]],
+      "tandt_4": ["ggpt_init_pow3r__SC_SP", [5.2, 22.1, 34.8, 12.1]],
+      "4ddress": ["ggpt_init_pow3r__SC_SP", [7.6, 32.2, 45.9, 20.6]],
+      "mvdvrk": ["ggpt_init_pow3r__SC_SP", [9.8, 32.4, 47.1, 15.5]]
+    },
+    "vggt": {
+      "scannetpp_4": ["ggpt_init__SC_SP", [8.2, 38.5, 55.6, 44.7]],
+      "eth3d_4": ["ggpt_init__SC_SP", [6.4, 26.3, 41.4, 28.5]],
+      "tandt_4": ["ggpt_init__SC_SP", [6.6, 29.8, 43.3, 20.3]],
+      "4ddress": ["ggpt_init__SC_SP", [13.1, 54.2, 73.3, 45.9]],
+      "mvdvrk": ["ggpt_init__SC_SP", [9.7, 33.7, 49.1, 15.0]]
+    },
+    "mapanything": {
+      "scannetpp_4": ["ggpt_init_mapanything__SC_SP", [11.7, 45.2, 61.0, 53.2]],
+      "eth3d_4": ["ggpt_init_mapanything__SC_SP", [1.7, 11.2, 21.2, 17.1]],
+      "tandt_4": ["ggpt_init_mapanything__SC_SP", [2.9, 17.2, 30.2, 11.8]],
+      "4ddress": ["ggpt_init_mapanything__SC_SP", [3.7, 22.3, 40.2, 25.8]],
+      "mvdvrk": ["ggpt_init_mapanything__SC_SP", [2.6, 16.5, 30.8, 5.1]]
+    },
+    "mast3r-unconditioned": {
+      "scannetpp_4": ["ggpt_init_h10dga_11__SC_SP", [17.1, 50.2, 65.6, 54.9]],
+      "eth3d_4": ["ggpt_init_h10dga_11__SC_SP", [6.2, 26.4, 40.6, 28.1]],
+      "tandt_4": ["ggpt_init_h10dga_11__SC_SP", [9.2, 30.8, 44.4, 19.5]],
+      "4ddress": ["ggpt_init_h10dga_11__SC_SP", [3.0, 15.0, 26.5, 7.8]],
+      "mvdvrk": ["ggpt_init_h10dga_11__SC_SP", [26.0, 56.5, 70.1, 28.7]]
+    },
+    "pi3x": {
+      "scannetpp_4": ["ggpt_init_pi3x__SC_SP", [15.0, 50.8, 66.5, 56.6]],
+      "eth3d_4": ["ggpt_init_pi3x__SC_SP", [9.5, 33.3, 47.3, 35.6]],
+      "tandt_4": ["ggpt_init_pi3x__SC_SP", [5.4, 28.9, 44.8, 22.3]],
+      "4ddress": ["ggpt_init_pi3x__SC_SP", [3.7, 15.4, 26.5, 17.5]],
+      "mvdvrk": ["ggpt_init_pi3x__SC_SP", [4.4, 21.0, 35.3, 8.3]]
+    },
+    "pi3": {
+      "scannetpp_4": ["ggpt_init_pi3__SC_SP", [16.7, 52.0, 68.0, 57.8]],
+      "eth3d_4": ["ggpt_init_pi3__SC_SP", [6.2, 29.2, 44.1, 31.5]],
+      "tandt_4": ["ggpt_init_pi3__SC_SP", [5.6, 31.0, 46.6, 24.0]],
+      "4ddress": ["ggpt_init_pi3__SC_SP", [10.5, 50.4, 71.4, 49.4]],
+      "mvdvrk": ["ggpt_init_pi3__SC_SP", [18.3, 51.9, 67.0, 27.2]]
+    },
+    "omnidc": {
+      "scannetpp_4": ["omnidc__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [19.3, 41.6, 54.2, 20.1]],
+      "eth3d_4": ["omnidc__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [17.0, 36.8, 48.6, 12.6]],
+      "tandt_4": ["omnidc__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [16.3, 37.3, 49.4, 10.9]],
+      "4ddress": ["omnidc__ggpt_dlt_pi3__SC_SP", [50.0, 78.8, 87.7, 44.7]],
+      "mvdvrk": ["omnidc__ggpt_dlt_h10dga_11__SC_SP", [50.2, 75.0, 83.5, 32.7]]
+    },
+    "omnidc-overwrite": {
+      "scannetpp_4": ["omnidc_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [22.5, 44.5, 56.1, 20.0]],
+      "eth3d_4": ["omnidc_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.6, 47.0, 57.1, 12.7]],
+      "tandt_4": ["omnidc_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [26.1, 48.8, 59.5, 11.0]],
+      "4ddress": ["omnidc_pp__ggpt_dlt_pi3__SC_SP", [74.8, 88.4, 92.7, 45.5]],
+      "mvdvrk": ["omnidc_pp__ggpt_dlt_h10dga_11__SC_SP", [66.1, 82.9, 88.0, 32.9]]
+    },
+    "marigold-dc": {
+      "scannetpp_4": ["marigolddc__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [19.7, 42.9, 55.3, 27.8]],
+      "eth3d_4": ["marigolddc__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [17.4, 39.1, 52.2, 20.9]],
+      "tandt_4": ["marigolddc__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [8.7, 28.1, 43.4, 15.7]],
+      "4ddress": ["marigolddc__ggpt_dlt_pi3__SC_SP", [69.8, 87.8, 92.6, 51.5]],
+      "mvdvrk": ["marigolddc__ggpt_dlt_h10dga_11__SC_SP", [64.3, 83.2, 88.9, 40.7]]
+    },
+    "marigold-dc-overwrite": {
+      "scannetpp_4": ["marigolddc_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [21.8, 44.4, 56.3, 27.7]],
+      "eth3d_4": ["marigolddc_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.6, 48.5, 59.6, 20.8]],
+      "tandt_4": ["marigolddc_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.2, 47.1, 58.1, 15.3]],
+      "4ddress": ["marigolddc_pp__ggpt_dlt_pi3__SC_SP", [76.2, 89.1, 93.1, 50.4]],
+      "mvdvrk": ["marigolddc_pp__ggpt_dlt_h10dga_11__SC_SP", [68.6, 84.7, 89.7, 40.4]]
+    },
+    "capa-vggt": {
+      "scannetpp_4": ["capa_vggt_lora__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [22.6, 52.1, 66.4, 55.0]],
+      "eth3d_4": ["capa_vggt_lora__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [20.0, 46.3, 60.0, 41.1]],
+      "tandt_4": ["capa_vggt_lora__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [13.2, 38.0, 52.7, 27.9]],
+      "4ddress": ["capa_vggt_lora__ggpt_dlt_pi3__SC_SP", [38.7, 68.1, 79.8, 55.9]],
+      "mvdvrk": ["capa_vggt_lora__ggpt_dlt_h10dga_11__SC_SP", [45.5, 72.6, 82.9, 39.8]]
+    },
+    "capa-vggt-overwrite": {
+      "scannetpp_4": ["capa_vggt_lora_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.1, 54.2, 67.9, 56.3]],
+      "eth3d_4": ["capa_vggt_lora_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [27.3, 54.0, 66.0, 41.3]],
+      "tandt_4": ["capa_vggt_lora_pp__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [27.6, 49.3, 60.9, 27.6]],
+      "4ddress": ["capa_vggt_lora_pp__ggpt_dlt_pi3__SC_SP", [75.3, 88.0, 92.4, 55.4]],
+      "mvdvrk": ["capa_vggt_lora_pp__ggpt_dlt_h10dga_11__SC_SP", [68.8, 84.5, 89.8, 41.8]]
+    },
+    "ggpt-vggt": {
+      "scannetpp_4": ["ggpt_post", [16.2, 48.0, 63.2, 44.4]],
+      "eth3d_4": ["ggpt_post", [14.0, 42.2, 56.6, 26.7]],
+      "tandt_4": ["ggpt_post", [14.8, 42.6, 55.1, 17.2]],
+      "4ddress": ["ggpt_post", [69.3, 86.4, 91.9, 49.7]],
+      "mvdvrk": ["ggpt_post", [56.6, 76.3, 83.0, 27.5]]
+    },
+    "ggpt-pi3x": {
+      "scannetpp_4": ["ggpt_post_pi3x__SC_SP", [16.9, 50.0, 65.3, 51.0]],
+      "eth3d_4": ["ggpt_post_pi3x__SC_SP", [15.5, 45.4, 60.0, 29.0]],
+      "tandt_4": ["ggpt_post_pi3x__SC_SP", [17.0, 43.7, 56.1, 20.8]],
+      "4ddress": ["ggpt_post_pi3x__SC_SP", [63.7, 82.6, 87.6, 21.8]],
+      "mvdvrk": ["ggpt_post_pi3x__SC_SP", [55.7, 74.3, 81.0, 23.0]]
+    },
+    "ggpt-pi3": {
+      "scannetpp_4": ["ggpt_post_pi3__SC_SP", [14.0, 50.2, 66.1, 54.9]],
+      "eth3d_4": ["ggpt_post_pi3__SC_SP", [7.4, 33.3, 50.0, 27.3]],
+      "tandt_4": ["ggpt_post_pi3__SC_SP", [10.4, 36.6, 51.9, 23.4]],
+      "4ddress": ["ggpt_post_pi3__SC_SP", [72.4, 87.8, 92.7, 53.4]],
+      "mvdvrk": ["ggpt_post_pi3__SC_SP", [61.7, 81.4, 87.9, 35.8]]
+    },
+    "ggpt-mast3r": {
+      "scannetpp_4": ["ggpt_post_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.0, 55.8, 69.4, 53.5]],
+      "eth3d_4": ["ggpt_post_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [15.6, 44.6, 58.6, 21.6]],
+      "tandt_4": ["ggpt_post_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [21.6, 47.9, 60.1, 17.3]],
+      "4ddress": ["ggpt_post_h10dga_11__SC_SP", [49.0, 59.9, 64.4, 11.2]],
+      "mvdvrk": ["ggpt_post_h10dga_11__SC_SP", [68.8, 84.1, 89.1, 38.8]]
+    },
+    "mvsanywhere": {
+      "scannetpp_4": ["mvsanywhere__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [10.2, 27.5, 40.1, 23.6]],
+      "eth3d_4": ["mvsanywhere__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [11.3, 30.3, 41.8, 21.5]],
+      "tandt_4": ["mvsanywhere__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [9.9, 29.8, 42.9, 16.4]],
+      "4ddress": ["mvsanywhere__ggpt_dlt_pi3__SC_SP", [30.2, 63.1, 77.4, 57.9]],
+      "mvdvrk": ["mvsanywhere__ggpt_dlt_h10dga_11__SC_SP", [48.9, 71.0, 79.8, 31.2]]
+    },
+    "mapanything-conditioned": {
+      "scannetpp_4": ["mapanything__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [12.4, 37.9, 50.4, 30.9]],
+      "eth3d_4": ["mapanything__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [6.7, 26.3, 39.5, 21.4]],
+      "tandt_4": ["mapanything__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [9.3, 31.1, 44.8, 15.5]],
+      "4ddress": ["mapanything__ggpt_dlt_pi3__cams_and_points__SC_SP", [39.0, 74.5, 82.9, 37.3]],
+      "mvdvrk": ["mapanything__ggpt_dlt_h10dga_11__cams_and_points__SC_SP", [49.8, 72.9, 79.2, 17.6]]
+    },
+    "pow3r-anchored": {
+      "scannetpp_4": ["pow3r_anchored_dga__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [23.4, 49.4, 61.7, 42.1]],
+      "eth3d_4": ["pow3r_anchored_dga__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.7, 50.9, 62.3, 27.2]],
+      "tandt_4": ["pow3r_anchored_dga__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [26.1, 48.1, 59.3, 21.0]],
+      "4ddress": ["pow3r_anchored_dga__ggpt_dlt_pi3__cams_and_points__SC_SP", [76.9, 89.2, 93.2, 41.2]],
+      "mvdvrk": ["pow3r_anchored_dga__ggpt_dlt_h10dga_11__cams_and_points__SC_SP", [65.2, 83.5, 88.6, 36.5]]
+    },
+    "pow3r-conditioned": {
+      "scannetpp_4": ["pow3r__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [20.0, 49.1, 62.2, 42.5]],
+      "eth3d_4": ["pow3r__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [18.7, 45.3, 58.4, 25.7]],
+      "tandt_4": ["pow3r__ggpt_dlt_h10dga_11__cams_and_points__SC_SP__dltreproj6__matchcycle7__matchscore7", [18.9, 43.0, 56.0, 20.8]],
+      "4ddress": ["pow3r__ggpt_dlt_pi3__cams_and_points__SC_SP", [59.2, 84.6, 90.9, 39.5]],
+      "mvdvrk": ["pow3r__ggpt_dlt_h10dga_11__cams_and_points__SC_SP", [67.6, 83.4, 88.3, 36.7]]
+    },
+    "pi3x-conditioned": {
+      "scannetpp_4": ["pi3x__ggpt_dlt_h10dga_11__cams_and_points_frozencams__SC_SP__dltreproj6__matchcycle7__matchscore7", [20.4, 54.5, 68.5, 55.9]],
+      "eth3d_4": ["pi3x__ggpt_dlt_h10dga_11__cams_and_points_frozencams__SC_SP__dltreproj6__matchcycle7__matchscore7", [12.4, 42.1, 57.8, 40.9]],
+      "tandt_4": ["pi3x__ggpt_dlt_h10dga_11__cams_and_points_frozencams__SC_SP__dltreproj6__matchcycle7__matchscore7", [11.6, 37.7, 52.7, 23.6]],
+      "4ddress": ["pi3x__ggpt_dlt_pi3__cams_and_points_frozencams__SC_SP", [64.7, 86.4, 91.9, 57.6]],
+      "mvdvrk": ["pi3x__ggpt_dlt_h10dga_11__cams_and_points_frozencams__SC_SP", [66.7, 84.2, 89.5, 42.9]]
+    },
+    "scaffold3d": {
+      "scannetpp_4": ["ours_h10dga_11__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.7, 56.5, 69.6, 56.3]],
+      "eth3d_4": ["ours_h10dga_11__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [25.6, 53.6, 66.4, 40.3]],
+      "tandt_4": ["ours_h10dga_11__ggpt_dlt_h10dga_11__SC_SP__dltreproj6__matchcycle7__matchscore7", [26.4, 49.2, 60.9, 26.3]],
+      "4ddress": ["ours_h10dga_11__ggpt_dlt_pi3__SC_SP", [74.4, 88.6, 92.9, 51.2]],
+      "mvdvrk": ["ours_h10dga_11__ggpt_dlt_h10dga_11__SC_SP", [68.4, 85.4, 90.4, 44.0]]
+    }
+  }
+}
