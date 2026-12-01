@@ -1,7 +1,7 @@
 <div align="center" style="line-height:1.2; margin:0; padding:0;">
 <h1 style="margin-bottom:0em;">Scaffold3D: SfM-Conditioned Pointmap<br>Prediction for Multi-View 3D Reconstruction</h1>
 
-<a href="https://ethz-vlg.github.io/scaffold3d/paper.pdf"><img src="https://img.shields.io/badge/Paper-PDF-0072b2?logo=adobeacrobatreader&logoColor=white" alt="Paper"></a>
+<a href="https://arxiv.org/abs/2611.41905"><img src="https://img.shields.io/badge/Paper-PDF-0072b2?logo=adobeacrobatreader&logoColor=white" alt="Paper"></a>
 <a href="https://ethz-vlg.github.io/scaffold3d/"><img src="https://img.shields.io/badge/Project%20Page-009e73?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8%2BPHBhdGggZD0iTTEyIDJhMTQuNSAxNC41IDAgMCAwIDAgMjAgMTQuNSAxNC41IDAgMCAwIDAtMjAiLz48cGF0aCBkPSJNMiAxMmgyMCIvPjwvc3ZnPg%3D%3D" alt="Project Page"></a>
 <a href="https://youtu.be/2Dl5fvxB7-s"><img src="https://img.shields.io/badge/Video-ff0000?logo=youtube&logoColor=white" alt="Video"></a>
 <a href="https://ethz-vlg.github.io/scaffold3d/#qualitative"><img src="https://img.shields.io/badge/Interactive%203D%20Results-cc79a7?logo=threedotjs&logoColor=white" alt="Interactive 3D Results"></a>
