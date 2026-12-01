@@ -1,0 +1,78 @@
+{
+  "title": "Tanks&Temples qualitative scene",
+  "dataset": "tandt_4",
+  "sequence": "f8eb5bb628d14cd8",
+  "errorMax": 10,
+  "errorUnit": "cm",
+  "errorScaleLabel": "3D error: 0-10 cm",
+  "maxPointsPerCloud": 25000,
+  "pixelStride": 4,
+  "pointSize": 2.0,
+  "gtPointSize": 1.5,
+  "gtOpacity": 0.32,
+  "gtOverlapPointSize": 1.8,
+  "gtOverlapOpacity": 0.5,
+  "camera": {
+    "near": 0.001,
+    "far": 1000.0,
+    "target": [
+      -8.42129,
+      -1.77598,
+      -3.95805
+    ],
+    "position": [
+      -8.42129,
+      -44.80144,
+      11.68757
+    ],
+    "navigationSpeed": 10.5608
+  },
+  "methods": [
+    {
+      "id": "vggt",
+      "label": "VGGT",
+      "subtitle": "(feed-forward)",
+      "errorPly": "vggt_error_10cm.ply",
+      "score": "auc@10cm=12.6"
+    },
+    {
+      "id": "pi3x",
+      "label": "Pi3X",
+      "subtitle": "(feed-forward)",
+      "errorPly": "pi3x_error_10cm.ply",
+      "score": "auc@10cm=23.9"
+    },
+    {
+      "id": "pi3x_cond",
+      "label": "Pi3X + SfM",
+      "subtitle": "",
+      "errorPly": "pi3x_cond_error_10cm.ply",
+      "score": "auc@10cm=32.3"
+    },
+    {
+      "id": "ggpt_pi3x",
+      "label": "GGPT (Pi3X)",
+      "subtitle": "",
+      "errorPly": "ggpt_pi3x_error_10cm.ply",
+      "score": "auc@10cm=32.0"
+    },
+    {
+      "id": "pow3r_cond",
+      "label": "Pow3R + SfM",
+      "subtitle": "",
+      "errorPly": "pow3r_cond_error_10cm.ply",
+      "score": "auc@10cm=36.6"
+    },
+    {
+      "id": "scaffold3d",
+      "label": "Scaffold3D",
+      "subtitle": "",
+      "errorPly": "scaffold3d_error_10cm.ply",
+      "score": "auc@10cm=35.7"
+    }
+  ],
+  "overlays": {
+    "gtRgbPly": "gt_rgb.ply",
+    "gtOverlapPly": "gt_overlap.ply"
+  }
+}

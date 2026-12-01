@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description"
+          content="Scaffold3D is an SfM-conditioned pointmap predictor that injects SfM point tokens into the image-token decoder for more accurate multi-view 3D reconstruction.">
+    <meta name="keywords" content="Scaffold3D, Structure from Motion, Multi-view 3D Reconstruction, Pointmaps, Computer Vision">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scaffold3D: SfM-Conditioned Pointmap Prediction</title>
+    <link rel="canonical" href="https://ethz-vlg.github.io/scaffold3d/"/>
+
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Scaffold3D"/>
+    <meta property="og:title" content="Scaffold3D: SfM-Conditioned Pointmap Prediction"/>
+    <meta property="og:description"
+          content="Scaffold3D injects SfM point tokens into the image-token decoder for more accurate multi-view 3D reconstruction."/>
+    <meta property="og:url" content="https://ethz-vlg.github.io/scaffold3d/"/>
+    <meta property="og:image" content="https://ethz-vlg.github.io/scaffold3d/assets/share/social-preview-1200x630.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="Scaffold3D title beside a 3D reconstruction of an ETH3D scene coloured by 3D error"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Scaffold3D: SfM-Conditioned Pointmap Prediction"/>
+    <meta name="twitter:description"
+          content="SfM-conditioned pointmap prediction for accurate multi-view 3D reconstruction."/>
+    <meta name="twitter:image" content="https://ethz-vlg.github.io/scaffold3d/assets/share/social-preview-1200x630.jpg"/>
+    <meta name="twitter:image:alt" content="Scaffold3D title beside a 3D reconstruction of an ETH3D scene coloured by 3D error"/>
+
+    <link rel="icon" type="image/png" href="./static/images/favicon-96x96.png" sizes="96x96"/>
+    <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg"/>
+    <link rel="shortcut icon" href="./static/images/favicon.ico"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="./static/images/apple-touch-icon.png"/>
+    <meta name="apple-mobile-web-app-title" content="Scaffold3D"/>
+    <link rel="manifest" href="./static/images/site.webmanifest"/>
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/js/all.min.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --scaffold-ink: #13221d;
+            --scaffold-muted: #59645f;
+            --scaffold-green: #1f7a5a;
+            --scaffold-line: rgba(31, 122, 90, 0.16);
+        }
+
+        body {
+            color: var(--scaffold-ink);
+            background:
+                radial-gradient(circle at 12% 0%, rgba(191, 232, 212, 0.55), transparent 32rem),
+                linear-gradient(180deg, #fbf7ee 0%, #ffffff 36rem);
+        }
+
+        .hero-body {
+            padding-bottom: 1.25rem;
+        }
+
+        .publication-title {
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+        }
+
+        .title-lockup {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .title-icon {
+            width: 3.55rem;
+            height: 3.55rem;
+            border-radius: 0.82rem;
+            box-shadow: 0 14px 34px rgba(19, 34, 29, 0.20);
+            flex: 0 0 auto;
+        }
+
+        .subtitle-copy {
+            margin: 0;
+            color: var(--scaffold-muted);
+            font-size: 1.18rem;
+            line-height: 1.48;
+        }
+
+        .hero-summary {
+            max-width: 885px;
+            margin: 1.15rem auto 0;
+            padding: 1rem 1.1rem 1.05rem;
+            border: 1px solid var(--scaffold-line);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.66);
+            box-shadow: 0 18px 45px rgba(19, 34, 29, 0.055);
+        }
+
+        .hero-summary .publication-links {
+            margin-top: 0.95rem;
+        }
+
+        .button.is-dark {
+            background: var(--scaffold-ink);
+        }
+
+        .button.is-dark:hover {
+            background: var(--scaffold-green);
+        }
+
+        .hero-figure {
+            width: min(100%, 900px);
+            margin: 0 auto;
+            border-radius: 22px;
+            box-shadow: none;
+            border: 0;
+            background: transparent;
+            display: block;
+        }
+
+        .teaser-interactive {
+            margin-top: 1.1rem;
+            width: min(100%, 960px);
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0.65rem;
+        }
+
+        .figure-card {
+            width: 100%;
+            border-radius: 18px;
+            background: transparent;
+            box-shadow: none;
+            border: 0;
+            overflow: hidden;
+            margin: 1rem auto 0;
+        }
+
+        .figure-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .limitations-section .columns,
+        .limitations-section .content {
+            margin-bottom: 0;
+        }
+
+        .limitations-section .figure-card {
+            margin-top: 0.35rem;
+        }
+
+        .limitations-interactive {
+            margin: 0.75rem auto 1rem;
+            padding: 0.65rem;
+        }
+
+        .pill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+            gap: 1rem;
+            margin: 1.4rem 0 0;
+        }
+
+        .baseline-contrast {
+            margin: 1.45rem auto 0;
+            padding: 1rem 1.05rem 1.05rem;
+            border: 1px solid var(--scaffold-line);
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(247,242,232,0.68));
+            text-align: left;
+        }
+
+        .baseline-contrast h2 {
+            margin: 0 0 0.75rem;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--scaffold-ink);
+        }
+
+        .baseline-contrast-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+
+        .baseline-contrast-item {
+            padding: 0.75rem 0.8rem;
+            border-radius: 14px;
+            border: 1px solid rgba(31, 122, 90, 0.12);
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        .baseline-contrast-item strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: var(--scaffold-green);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.96rem;
+        }
+
+        .baseline-contrast-item span {
+            color: var(--scaffold-muted);
+            line-height: 1.45;
+        }
+
+        .baseline-contrast-item a {
+            color: #3273dc;
+            font-weight: 600;
+        }
+
+        @media screen and (max-width: 768px) {
+            .baseline-contrast-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .baseline-contrast-item.is-wide {
+            grid-column: 1 / -1;
+        }
+
+        .baseline-contrast-item .baseline-key {
+            color: var(--scaffold-ink);
+            font-weight: 800;
+        }
+
+        .baseline-evidence {
+            display: block;
+            margin-top: 0.5rem;
+            padding-top: 0.45rem;
+            border-top: 1px solid rgba(31, 122, 90, 0.10);
+            color: #476157;
+            font-size: 0.82rem;
+            line-height: 1.35;
+        }
+
+        .insight-pill {
+            padding: 1.05rem 1.1rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(246,241,231,0.72));
+            border: 1px solid var(--scaffold-line);
+            border-radius: 16px;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .insight-pill strong {
+            display: block;
+            color: var(--scaffold-green);
+            font-family: 'Google Sans', sans-serif;
+            margin-bottom: 0.45rem;
+        }
+
+        .insight-pill span {
+            color: var(--scaffold-muted);
+            line-height: 1.45;
+        }
+
+        .interactive-card {
+            padding: 1.1rem;
+            border: 1px solid var(--scaffold-line);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 18px 44px rgba(19, 34, 29, 0.10);
+        }
+
+        .method-step-card {
+            margin-top: 1.25rem;
+            padding: 1rem;
+            text-align: left;
+            border-radius: 22px;
+            border: 1px solid rgba(19, 34, 29, 0.12);
+            box-shadow: 0 18px 44px rgba(19, 34, 29, 0.10);
+        }
+
+        .method-step-card.is-sfm {
+            background:
+                linear-gradient(180deg, rgba(187, 230, 255, 0.56), rgba(244, 251, 255, 0.94)),
+                rgba(255, 255, 255, 0.86);
+        }
+
+        .method-step-header {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.45rem;
+        }
+
+        .method-step-title {
+            font-family: 'Google Sans', sans-serif;
+            color: var(--scaffold-ink);
+            font-size: 1.08rem;
+            font-weight: 800;
+        }
+
+        .method-step-copy {
+            margin: 0.3rem 0 0;
+            color: var(--scaffold-muted);
+            font-size: 0.94rem;
+            line-height: 1.5;
+        }
+
+        .method-sfm-flow {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+        }
+
+        .method-sfm-panel {
+            box-sizing: border-box;
+            display: flex;
+            min-height: 0;
+            flex-direction: column;
+            margin: 0;
+            padding: 0.58rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.64);
+            border: 1px solid rgba(39, 99, 135, 0.18);
+        }
+
+        .method-sfm-panel figcaption {
+            display: flex;
+            align-items: center;
+            gap: 0.42rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.42rem;
+            color: #17384d;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            line-height: 1.12;
+        }
+
+        .method-stage-index {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.14rem 0.38rem;
+            border-radius: 999px;
+            background: rgba(47, 141, 192, 0.14);
+            color: #276387;
+            font-size: 0.68rem;
+            line-height: 1;
+            transform: translateY(-0.02rem);
+        }
+
+        .method-sfm-panel img,
+        .method-sfm-panel video {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .method-sfm-input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.35rem;
+        }
+
+        .method-sfm-input-grid img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            border-radius: 7px;
+            object-fit: cover;
+        }
+
+        .method-sfm-pair-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.42rem;
+        }
+
+        .method-sfm-pair-card {
+            margin: 0;
+            overflow: hidden;
+            padding: 0.22rem;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid rgba(39, 99, 135, 0.13);
+        }
+
+        .method-sfm-pair-card figcaption {
+            margin: 0 0 0.2rem;
+            color: rgba(23, 56, 77, 0.74);
+            font-size: 0.66rem;
+            line-height: 1;
+        }
+
+        .method-sfm-pair-images {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.22rem;
+        }
+
+        .method-sfm-pair-images img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .video-embed {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            margin: 0.75rem auto 0;
+            border: 0;
+        }
+
+        .video-embed-card {
+            position: relative;
+            width: 100%;
+            margin: 0.75rem auto 0;
+            overflow: hidden;
+            border: 1px solid var(--scaffold-line);
+            border-radius: 20px;
+            clip-path: inset(0 round 20px); /* keeps the rounded clip during fullscreen exit repaint */
+            background: #0b1512;
+            box-shadow: 0 18px 44px rgba(19, 34, 29, 0.12);
+        }
+
+        .video-embed-card::before {
+            content: "";
+            display: block;
+            padding-bottom: 56.25%;
+        }
+
+        .video-embed-card video,
+        .video-embed-card iframe,
+        .video-load-button {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-coming-soon {
+            cursor: default;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.85;
+        }
+
+        .video-load-button {
+            cursor: pointer;
+            color: #f6fbf8;
+            font: inherit;
+            border: 0;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.16), transparent 28%),
+                linear-gradient(135deg, rgba(9, 27, 24, 0.95), rgba(23, 45, 38, 0.98));
+        }
+
+        .video-load-button span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.85rem 1.15rem;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.11);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+        }
+
+        .video-title {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 700;
+        }
+
+        .video-title-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(0.14rem);
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 999px;
+            background: rgba(31, 122, 90, 0.12);
+            color: var(--scaffold-green);
+            font-size: 0.78rem;
+        }
+
+        .qualitative-interactive-wide {
+            width: 100%;
+            margin: 1.35rem auto 0;
+        }
+
+        .narrative-copy {
+            max-width: 940px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .qualitative-interactive-card {
+            margin-top: 1rem;
+            padding: 0.65rem;
+        }
+
+        .method-predictor-card {
+            margin-top: 1.35rem;
+            padding: 0.65rem;
+            border: 1px solid rgba(245, 118, 108, 0.42);
+            box-shadow: 0 22px 52px rgba(116, 54, 49, 0.14);
+            background:
+                linear-gradient(180deg, rgba(255, 213, 209, 0.48), rgba(255, 245, 242, 0.92)),
+                rgba(255, 255, 255, 0.86);
+        }
+
+        .qualitative-interactive-card.method-predictor-card .synced-viewer-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.45rem;
+        }
+
+        .method-predictor-card .synced-viewer-panel {
+            min-height: 12.5rem;
+            border-radius: 12px;
+        }
+
+        .method-predictor-card .synced-viewer-canvas {
+            aspect-ratio: 1.08 / 1;
+            height: auto;
+            min-height: 10.5rem;
+            max-height: 16rem;
+        }
+
+        .method-dga-card {
+            margin-top: 1.35rem;
+            max-width: 980px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1rem;
+            border: 1px solid rgba(202, 132, 32, 0.42);
+            box-shadow: 0 22px 52px rgba(116, 75, 18, 0.13);
+            background:
+                linear-gradient(180deg, rgba(254, 222, 153, 0.56), rgba(255, 248, 232, 0.94)),
+                rgba(255, 255, 255, 0.86);
+        }
+
+        .method-dga-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .method-dga-rerun-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.38rem 0.66rem;
+            border-radius: 999px;
+            border: 1px solid rgba(202, 132, 32, 0.34);
+            background: rgba(255, 248, 232, 0.92);
+            color: #5c3a0e;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 9px 20px rgba(116, 75, 18, 0.12);
+        }
+
+        .method-dga-rerun-button:hover {
+            color: #2f210f;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(116, 75, 18, 0.18);
+        }
+
+        .method-dga-card p {
+            margin: 0.45rem 0 0;
+            color: var(--scaffold-muted);
+            font-size: 0.94rem;
+            line-height: 1.5;
+        }
+
+        .method-dga-video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.55rem;
+            margin-top: 0.9rem;
+        }
+
+        .method-dga-video-panel {
+            margin: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid rgba(202, 132, 32, 0.30);
+            background: #fff;
+            box-shadow: 0 12px 30px rgba(103, 70, 19, 0.14);
+        }
+
+        .method-dga-video-panel figcaption {
+            padding: 0.48rem 0.55rem 0.4rem;
+            background: rgba(255, 248, 232, 0.94);
+            color: #312719;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            text-align: center;
+        }
+
+        .method-dga-video-panel video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 960 / 624;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 0;
+        }
+
+        .method-dga-progress {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+            padding: 0.58rem 0.72rem;
+            border-radius: 999px;
+            background: rgba(255, 248, 232, 0.90);
+            border: 1px solid rgba(202, 132, 32, 0.24);
+            color: #312719;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        .method-dga-progress input[type="range"] {
+            width: 100%;
+            accent-color: #ca8420;
+            cursor: pointer;
+        }
+
+        .method-dga-progress input[type="range"]:disabled {
+            cursor: wait;
+            opacity: 0.58;
+        }
+
+        .method-dga-progress-value {
+            min-width: 3.2rem;
+            text-align: right;
+            color: var(--scaffold-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .method-dga-load-status {
+            grid-column: 1 / -1;
+            margin-top: -0.18rem;
+            color: #7c5c28;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .method-dga-progress.is-ready .method-dga-load-status {
+            display: none;
+        }
+
+        @media (max-width: 980px) {
+            .method-dga-video-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .method-sfm-flow {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .method-dga-header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .method-dga-video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .method-dga-progress {
+                grid-template-columns: 1fr auto;
+                border-radius: 18px;
+            }
+
+            .method-dga-progress label {
+                grid-column: 1 / -1;
+            }
+
+            .method-sfm-pair-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .method-sfm-panel {
+                padding: 0.48rem;
+            }
+        }
+
+        .qualitative-carousel-picker {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: nowrap;
+            grid-area: picker;
+            justify-content: flex-end;
+            min-width: 0;
+        }
+
+        .qualitative-carousel-button,
+        .qualitative-carousel-select,
+        .qualitative-carousel-counter {
+            min-height: 2rem;
+            border: 1px solid var(--scaffold-line);
+            border-radius: 999px;
+            background: rgba(246, 241, 231, 0.72);
+            color: var(--scaffold-ink);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .qualitative-carousel-button {
+            position: relative;
+            overflow: hidden;
+            padding: 0.35rem 0.64rem;
+            border: 0;
+            background: linear-gradient(135deg, #10231d 0%, #1f7a5a 48%, #85e7b6 100%);
+            color: white;
+            box-shadow: 0 10px 24px rgba(31, 122, 90, 0.24);
+            cursor: pointer;
+        }
+
+        .qualitative-carousel-button::after {
+            content: "";
+            position: absolute;
+            inset: -60% auto -60% -85%;
+            width: 3.1rem;
+            transform: rotate(22deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+            animation: carousel-button-shine 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .qualitative-carousel-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(31, 122, 90, 0.30);
+        }
+
+        @keyframes carousel-button-shine {
+            0%, 44% {
+                left: -85%;
+            }
+            78%, 100% {
+                left: 135%;
+            }
+        }
+
+        .qualitative-carousel-select {
+            width: min(22rem, 36vw);
+            max-width: 22rem;
+            padding: 0.34rem 0.72rem;
+        }
+
+        .qualitative-interactive-card[data-carousel-group-by-dataset] .interactive-row-header {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "title"
+                "picker"
+                "controls";
+            justify-items: center;
+        }
+
+        .qualitative-interactive-card[data-carousel-group-by-dataset] .interactive-row-title {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .qualitative-interactive-card[data-carousel-group-by-dataset] .qualitative-carousel-picker {
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: min(100%, 760px);
+        }
+
+        .qualitative-interactive-card[data-carousel-group-by-dataset] [data-carousel-dataset-select] {
+            width: min(11.5rem, 40vw);
+            max-width: 11.5rem;
+        }
+
+        .qualitative-interactive-card[data-carousel-group-by-dataset] [data-carousel-select] {
+            width: min(18rem, 58vw);
+            max-width: 18rem;
+        }
+
+        .qualitative-carousel-counter {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.64rem;
+            color: var(--scaffold-muted);
+        }
+
+        .interactive-row-header {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-areas:
+                "title picker"
+                "controls controls";
+            align-items: center;
+            gap: 0.45rem 0.85rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .interactive-row-title {
+            grid-area: title;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .interactive-row-title strong {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 1.02rem;
+            color: var(--scaffold-ink);
+        }
+
+        .interactive-row-title [data-carousel-title] {
+            display: inline;
+            margin: 0;
+            color: inherit;
+            font-size: inherit;
+        }
+
+        .dataset-tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 1.18rem;
+            padding: 0.08rem 0.38rem;
+            border-radius: 0.32rem;
+            border: 1px solid rgba(19, 34, 29, 0.10);
+            color: rgba(19, 34, 29, 0.82);
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            line-height: 1;
+            text-transform: none;
+            vertical-align: middle;
+        }
+
+        .dataset-tag.is-id {
+            background: rgb(255, 245, 180);
+        }
+
+        .dataset-tag.is-cd {
+            background: rgb(180, 220, 255);
+        }
+
+        .dataset-tag.is-od {
+            background: rgb(255, 200, 200);
+        }
+
+        .dataset-tag.is-method {
+            background: rgb(255, 213, 209);
+        }
+
+        .interactive-row-title [data-carousel-subtitle] {
+            display: inline;
+            margin-top: 0;
+            color: var(--scaffold-muted);
+            font-size: 0.82rem;
+        }
+
+        .interactive-controls {
+            grid-area: controls;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 0.34rem 0.42rem;
+            border: 1px solid rgba(31, 122, 90, 0.10);
+            border-radius: 16px;
+            background: rgba(246, 241, 231, 0.46);
+        }
+
+        .interactive-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.28rem 0.48rem;
+            border: 1px solid var(--scaffold-line);
+            border-radius: 999px;
+            background: rgba(246, 241, 231, 0.58);
+            color: var(--scaffold-ink);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .interactive-control input {
+            accent-color: var(--scaffold-green);
+        }
+
+        .interactive-control.button-reset {
+            border: 0;
+            color: white;
+            background: var(--scaffold-green);
+        }
+
+        .synced-viewer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.8rem;
+        }
+
+        .method-predictor-card .synced-viewer-grid:empty {
+            min-height: 13rem;
+        }
+
+        .limitations-interactive .synced-viewer-grid:empty {
+            min-height: 21rem;
+        }
+
+        .qualitative-interactive-card:not(.method-predictor-card):not(.limitations-interactive) .synced-viewer-grid:empty {
+            min-height: 42rem;
+        }
+
+        .interactive-card.is-waiting-for-load .synced-viewer-grid {
+            display: none;
+        }
+
+        .viewer-load-preview {
+            position: relative;
+            display: none;
+            overflow: hidden;
+            width: 100%;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            aspect-ratio: auto !important;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            cursor: pointer;
+            line-height: 0;
+        }
+
+        .interactive-card.is-waiting-for-load .viewer-load-preview {
+            display: block;
+        }
+
+        .viewer-load-preview > img,
+        .interactive-card .viewer-load-preview > img.viewer-preview-img {
+            display: block !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            aspect-ratio: auto !important;
+            object-fit: contain !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+        }
+
+        .viewer-load-preview-action {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            z-index: 2;
+            transform: translate(-50%, -50%);
+            max-width: calc(100% - 2rem);
+            padding: 0.78rem 1.08rem;
+            border-radius: 999px;
+            color: #ffffff;
+            background: var(--scaffold-green);
+            box-shadow: 0 12px 28px rgba(31, 122, 90, 0.22);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 800;
+            line-height: 1.15;
+            text-align: center;
+            white-space: normal;
+        }
+
+        .viewer-load-preview-note {
+            position: absolute;
+            left: 50%;
+            bottom: 0.9rem;
+            z-index: 2;
+            max-width: calc(100% - 2rem);
+            transform: translateX(-50%);
+            padding: 0.36rem 0.62rem;
+            border-radius: 999px;
+            background: rgba(7, 11, 9, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(250, 252, 249, 0.86);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            text-align: center;
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+            white-space: normal;
+        }
+
+        .teaser-interactive .synced-viewer-grid,
+        .qualitative-interactive-card .synced-viewer-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.45rem;
+        }
+
+        .synced-viewer-panel {
+            position: relative;
+            min-height: 21rem;
+            border-radius: 17px;
+            overflow: hidden;
+            background: #000000;
+            border: 1px solid rgba(209, 226, 208, 0.16);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 18px 34px rgba(19, 34, 29, 0.14);
+        }
+
+        .synced-viewer-canvas {
+            height: 22rem;
+            width: 100%;
+            background: #000000;
+        }
+
+        .synced-viewer-panel.is-light-bg,
+        .synced-viewer-panel.is-light-bg .synced-viewer-canvas {
+            background: #f7f4ec;
+        }
+
+        .synced-viewer-panel.is-light-bg {
+            border-color: rgba(31, 122, 90, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.58), 0 18px 34px rgba(19, 34, 29, 0.10);
+        }
+
+        .teaser-interactive .synced-viewer-panel,
+        .qualitative-interactive-card .synced-viewer-panel {
+            min-height: 12.5rem;
+            border-radius: 12px;
+        }
+
+        .teaser-interactive .synced-viewer-canvas,
+        .qualitative-interactive-card .synced-viewer-canvas {
+            aspect-ratio: 1.08 / 1;
+            height: auto;
+            min-height: 10.5rem;
+            max-height: 16rem;
+        }
+
+        .teaser-interactive .synced-viewer-label,
+        .qualitative-interactive-card .synced-viewer-label {
+            left: 0.42rem;
+            top: 0.42rem;
+            max-width: calc(100% - 0.84rem);
+            min-width: 0;
+            padding: 0.34rem 0.44rem;
+        }
+
+        .teaser-interactive .synced-viewer-label strong,
+        .qualitative-interactive-card .synced-viewer-label strong {
+            max-width: 100%;
+            font-size: 0.8rem;
+            line-height: 1.08;
+            overflow-wrap: break-word;
+            word-break: normal;
+            hyphens: manual;
+        }
+
+        .teaser-interactive .synced-viewer-subtitle,
+        .qualitative-interactive-card .synced-viewer-subtitle {
+            max-width: 100%;
+            font-size: 0.66rem;
+            line-height: 1.12;
+            overflow-wrap: break-word;
+            word-break: normal;
+            hyphens: manual;
+        }
+
+        .synced-viewer-score {
+            position: absolute;
+            right: 0.42rem;
+            bottom: 0.42rem;
+            z-index: 6;
+            padding: 0.26rem 0.4rem;
+            border-radius: 999px;
+            background: rgba(7, 11, 9, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: rgba(250, 252, 249, 0.96);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.64rem;
+            font-weight: 800;
+            line-height: 1;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(8px);
+        }
+
+        .synced-viewer-score:empty,
+        .synced-viewer-score[hidden] {
+            display: none;
+        }
+
+        .interactive-error-scale {
+            flex: 0 0 4rem;
+            margin-right: auto;
+            color: var(--scaffold-muted);
+            font-size: 0.62rem;
+        }
+
+        .interactive-error-scale-title {
+            display: block;
+            margin-bottom: 0.16rem;
+            color: rgba(19, 34, 29, 0.76);
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 800;
+            line-height: 1;
+            text-align: center;
+        }
+
+        .interactive-error-scale-gradient {
+            display: block;
+            height: 0.4rem;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #000080 0%, #0000ff 12.5%, #0080ff 25%, #16ffe1 37.5%, #7dff7a 50%, #e4ff13 62.5%, #ff9400 75%, #ff1e00 87.5%, #800000 100%);
+            border: 1px solid rgba(19, 34, 29, 0.15);
+        }
+
+        .interactive-error-scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.12rem;
+            font-size: 0.58rem;
+            line-height: 1;
+        }
+
+        .synced-viewer-canvas canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        .synced-viewer-canvas canvas:active {
+            cursor: grabbing;
+        }
+
+        .synced-viewer-label {
+            position: absolute;
+            left: 0.7rem;
+            top: 0.7rem;
+            z-index: 5;
+            max-width: calc(100% - 1.4rem);
+            padding: 0.52rem 0.62rem;
+            border-radius: 12px;
+            background: rgba(7, 11, 9, 0.74);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: rgba(250, 252, 249, 0.96);
+            text-align: left;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+            backdrop-filter: blur(8px);
+        }
+
+        .synced-viewer-label strong {
+            display: block;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .synced-viewer-subtitle {
+            display: block;
+            margin-top: 0.08rem;
+            color: rgba(250, 252, 249, 0.88);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            line-height: 1.15;
+        }
+
+        .synced-viewer-subtitle:empty {
+            display: none;
+        }
+
+        .missing-message {
+            display: none;
+            position: absolute;
+            inset: auto 0.7rem 0.7rem;
+            z-index: 6;
+            padding: 0.58rem 0.65rem;
+            border-radius: 10px;
+            background: rgba(128, 36, 16, 0.88);
+            color: white;
+            font-size: 0.78rem;
+            line-height: 1.3;
+        }
+
+        .synced-viewer-panel.is-missing .missing-message {
+            display: block;
+        }
+
+        .loading-message {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+            color: rgba(250, 252, 249, 0.88);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.9rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 42%, rgba(31, 122, 90, 0.20), rgba(0, 0, 0, 0.88) 68%);
+        }
+
+        .synced-viewer-panel.is-loading .loading-message {
+            display: flex;
+        }
+
+        .interactive-controls,
+        .interactive-controls *,
+        .keyboard-hint,
+        .keyboard-hint *,
+        .touch-nav,
+        .touch-nav * {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .interactive-row-title,
+            .interactive-row-title *,
+            .synced-viewer-label,
+            .synced-viewer-label *,
+            .synced-viewer-score,
+            .interactive-status,
+            .interactive-status * {
+                user-select: text;
+                -webkit-user-select: text;
+            }
+
+            .synced-viewer-label,
+            .synced-viewer-score,
+            .interactive-status {
+                cursor: text;
+            }
+        }
+
+        .keyboard-hint {
+            display: inline-grid;
+            grid-template-columns: 2.05rem 0.34rem repeat(3, 2.05rem);
+            grid-template-rows: repeat(2, 2.05rem);
+            gap: 0.12rem;
+            align-items: center;
+            justify-items: center;
+            padding: 0.34rem;
+            border: 1px solid rgba(19, 34, 29, 0.12);
+            border-radius: 13px;
+            background: rgba(246, 241, 231, 0.72);
+            color: var(--scaffold-ink);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            line-height: 1;
+            touch-action: none;
+        }
+
+        .keyboard-hint button {
+            appearance: none;
+            -webkit-appearance: none;
+            display: grid;
+            width: 100%;
+            height: 100%;
+            place-items: center;
+            border: 1px solid rgba(19, 34, 29, 0.14);
+            border-radius: 0.48rem;
+            background: rgba(255, 255, 255, 0.78);
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            box-shadow: inset 0 -2px 0 rgba(19, 34, 29, 0.16), 0 2px 5px rgba(19, 34, 29, 0.08);
+        }
+
+        .keyboard-hint button:focus-visible {
+            outline: 2px solid var(--scaffold-green);
+            outline-offset: 2px;
+        }
+
+        .keyboard-hint .nav-icon {
+            pointer-events: none;
+        }
+
+        .keyboard-hint .nav-icon::before {
+            content: attr(data-symbol);
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 900;
+            line-height: 1;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .shift-icon {
+            display: block;
+            width: 0.96rem;
+            height: 0.96rem;
+            background: currentColor;
+            pointer-events: none;
+        }
+
+        .shift-icon {
+            clip-path: polygon(50% 0, 100% 45%, 72% 45%, 72% 100%, 28% 100%, 28% 45%, 0 45%);
+        }
+
+        .orbit-icon {
+            position: relative;
+            display: block;
+            width: 1.05rem;
+            height: 1.05rem;
+            border: 0.13rem solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            transform: rotate(-22deg);
+            pointer-events: none;
+        }
+
+        .orbit-icon::after {
+            content: "";
+            position: absolute;
+            right: -0.18rem;
+            top: 0.02rem;
+            width: 0.34rem;
+            height: 0.34rem;
+            border-top: 0.13rem solid currentColor;
+            border-right: 0.13rem solid currentColor;
+            transform: rotate(25deg);
+        }
+
+        .keyboard-hint button.is-active,
+        .keyboard-hint button:active {
+            transform: translateY(1px);
+            background: #d7ead2;
+            box-shadow: inset 0 -1px 0 rgba(19, 34, 29, 0.18);
+        }
+
+        .keyboard-hint .key-shift {
+            grid-column: 1;
+            grid-row: 2;
+            background: #f2c9bf;
+            border-color: rgba(148, 56, 38, 0.26);
+            color: #5c2118;
+            box-shadow: inset 0 -2px 0 rgba(92, 33, 24, 0.18), 0 2px 7px rgba(92, 33, 24, 0.10);
+        }
+
+        .keyboard-hint .key-shift.is-active,
+        .keyboard-hint .key-shift:active {
+            background: #bfe6c4;
+            border-color: rgba(31, 122, 90, 0.32);
+            color: #0f351f;
+        }
+
+        .keyboard-hint .key-orbit {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .keyboard-hint .key-q {
+            grid-column: 3;
+            grid-row: 1;
+        }
+
+        .keyboard-hint .key-w {
+            grid-column: 4;
+            grid-row: 1;
+        }
+
+        .keyboard-hint .key-e {
+            grid-column: 5;
+            grid-row: 1;
+        }
+
+        .keyboard-hint .key-a {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .keyboard-hint .key-s {
+            grid-column: 4;
+            grid-row: 2;
+        }
+
+        .keyboard-hint .key-d {
+            grid-column: 5;
+            grid-row: 2;
+        }
+
+        .touch-nav {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.55rem 0.7rem;
+            border: 1px solid rgba(19, 34, 29, 0.12);
+            border-radius: 22px;
+            background: rgba(246, 241, 231, 0.76);
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .touch-nav button {
+            appearance: none;
+            -webkit-appearance: none;
+            display: grid;
+            width: 2.9rem;
+            height: 2.9rem;
+            place-items: center;
+            border: 1px solid rgba(19, 34, 29, 0.14);
+            border-radius: 0.8rem;
+            background: rgba(255, 255, 255, 0.82);
+            color: var(--scaffold-ink);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 1.16rem;
+            font-weight: 900;
+            line-height: 1;
+            box-shadow: inset 0 -2px 0 rgba(19, 34, 29, 0.14), 0 2px 6px rgba(19, 34, 29, 0.08);
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .touch-nav button.is-active,
+        .touch-nav button:active {
+            transform: translateY(1px);
+            background: #d7ead2;
+            box-shadow: inset 0 -1px 0 rgba(19, 34, 29, 0.18);
+        }
+
+        .touch-nav .touch-speed {
+            background: #f2c9bf;
+            border-color: rgba(148, 56, 38, 0.26);
+            color: #5c2118;
+        }
+
+        .touch-nav .touch-speed.is-active,
+        .touch-nav .touch-speed:active {
+            background: #bfe6c4;
+            border-color: rgba(31, 122, 90, 0.32);
+            color: #0f351f;
+        }
+
+        .touch-nav .touch-orbit .orbit-icon {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .touch-joystick-pad {
+            position: relative;
+            width: 6.7rem;
+            height: 6.7rem;
+            border-radius: 50%;
+            border: 1px solid rgba(31, 122, 90, 0.20);
+            background:
+                radial-gradient(circle at center, rgba(31, 122, 90, 0.14) 0 1.4rem, transparent 1.45rem),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(236, 230, 217, 0.74));
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.58), 0 8px 20px rgba(19, 34, 29, 0.12);
+            touch-action: none;
+        }
+
+        .touch-joystick-pad.is-active {
+            border-color: rgba(31, 122, 90, 0.42);
+        }
+
+        .touch-joystick-handle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 2.35rem;
+            height: 2.35rem;
+            border-radius: 50%;
+            background: var(--scaffold-green);
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 7px 18px rgba(31, 122, 90, 0.25);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .touch-vertical-joystick-pad {
+            position: relative;
+            width: 3.1rem;
+            height: 6.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(31, 122, 90, 0.20);
+            background:
+                linear-gradient(180deg, rgba(31, 122, 90, 0.14), transparent 32%, transparent 68%, rgba(31, 122, 90, 0.14)),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(236, 230, 217, 0.74));
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.58), 0 8px 20px rgba(19, 34, 29, 0.12);
+            touch-action: none;
+        }
+
+        .touch-vertical-joystick-pad.is-active {
+            border-color: rgba(31, 122, 90, 0.42);
+        }
+
+        .touch-vertical-joystick-handle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 2.15rem;
+            height: 2.15rem;
+            border-radius: 50%;
+            background: var(--scaffold-green);
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 7px 18px rgba(31, 122, 90, 0.25);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .interactive-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.42rem;
+        }
+
+        .interactive-status {
+            flex: 1 1 auto;
+            color: var(--scaffold-muted);
+            font-size: 0.76rem;
+            line-height: 1.25;
+            text-align: right;
+        }
+
+        .interactive-status [data-viewer-status] {
+            white-space: nowrap;
+        }
+
+        .interactive-scene-meta {
+            display: inline;
+            margin-left: 0.45rem;
+            color: rgba(76, 90, 82, 0.76);
+            font-size: 0.74rem;
+        }
+
+        .teaser-interactive .interactive-footer,
+        .qualitative-interactive-card .interactive-footer {
+            align-items: center;
+        }
+
+        .teaser-interactive .interactive-status,
+        .qualitative-interactive-card .interactive-status {
+            margin-left: auto;
+            text-align: right;
+            max-width: none;
+        }
+
+        .section {
+            padding-top: 2.2rem;
+            padding-bottom: 2.2rem;
+        }
+
+        .content p {
+            line-height: 1.62;
+        }
+
+        pre {
+            border-radius: 14px;
+            background: #12221d;
+            color: #ecf7f0;
+        }
+
+        @media screen and (max-width: 768px) {
+            .publication-title {
+                font-size: 2.2rem !important;
+            }
+
+            .title-lockup {
+                gap: 0.55rem;
+            }
+
+            .title-icon {
+                width: 2.45rem;
+                height: 2.45rem;
+                border-radius: 0.62rem;
+            }
+
+            .subtitle-copy {
+                font-size: 1rem;
+            }
+
+            .synced-viewer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teaser-interactive .synced-viewer-grid,
+            .qualitative-interactive-card .synced-viewer-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .synced-viewer-canvas {
+                height: 18rem;
+            }
+
+            .teaser-interactive .synced-viewer-canvas,
+            .qualitative-interactive-card .synced-viewer-canvas {
+                aspect-ratio: 1 / 1;
+                height: auto;
+                min-height: 8.8rem;
+            }
+
+            .interactive-controls {
+                justify-content: center;
+            }
+
+            .interactive-row-header {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "title"
+                    "picker"
+                    "controls";
+                justify-items: center;
+            }
+
+            .interactive-row-title {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .qualitative-carousel-picker {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .qualitative-carousel-select {
+                width: min(100%, 18rem);
+            }
+
+            .interactive-error-scale {
+                margin-right: 0;
+            }
+
+            .interactive-footer {
+                justify-content: center;
+                align-items: center;
+                gap: 0.55rem;
+            }
+
+            .interactive-status {
+                width: auto;
+                min-width: 0;
+                text-align: left;
+            }
+
+            .interactive-status [data-viewer-status] {
+                white-space: normal;
+            }
+
+            .teaser-interactive .interactive-status,
+            .qualitative-interactive-card .interactive-status {
+                margin-left: 0;
+                max-width: min(100%, 18rem);
+            }
+
+            .keyboard-hint {
+                order: initial;
+            }
+
+            .touch-nav {
+                order: initial;
+            }
+
+            .keyboard-hint {
+                grid-template-columns: 2.05rem 0.34rem repeat(3, 2.05rem);
+                grid-template-rows: repeat(2, 2.05rem);
+                gap: 0.12rem;
+                padding: 0.34rem;
+            }
+
+            .keyboard-hint .nav-icon::before {
+                font-size: 0.92rem;
+            }
+
+            .keyboard-hint .shift-icon {
+                width: 0.96rem;
+                height: 0.96rem;
+            }
+        }
+
+        @media screen and (max-width: 560px) {
+            .viewer-load-preview-action {
+                max-width: calc(100% - 1rem);
+                padding: 0.48rem 0.66rem;
+                border-radius: 14px;
+                font-size: 0.76rem;
+                line-height: 1.08;
+            }
+
+            .viewer-load-preview-note {
+                display: none;
+            }
+
+            .teaser-interactive .synced-viewer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .qualitative-interactive-card .synced-viewer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .teaser-interactive .synced-viewer-canvas,
+            .qualitative-interactive-card .synced-viewer-canvas {
+                min-height: 9.4rem;
+            }
+
+            .teaser-interactive .interactive-footer,
+            .qualitative-interactive-card .interactive-footer {
+                flex-direction: column;
+                justify-content: center;
+                gap: 0.22rem;
+            }
+
+            .teaser-interactive .interactive-status,
+            .qualitative-interactive-card .interactive-status {
+                width: auto;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                text-align: center;
+                font-size: 0.7rem;
+            }
+
+            .teaser-interactive .interactive-status [data-viewer-status],
+            .qualitative-interactive-card .interactive-status [data-viewer-status] {
+                white-space: normal;
+            }
+        }
+
+        @media screen and (min-width: 561px) and (max-width: 760px) {
+            .viewer-load-preview-action {
+                padding: 0.54rem 0.72rem;
+                font-size: 0.8rem;
+            }
+
+            .viewer-load-preview-note {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 390px) {
+            .teaser-interactive .synced-viewer-grid,
+            .qualitative-interactive-card .synced-viewer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .keyboard-hint {
+                display: none;
+            }
+
+            .touch-nav {
+                display: inline-flex;
+            }
+
+            .synced-viewer-label,
+            .synced-viewer-label *,
+            .synced-viewer-score,
+            .interactive-status,
+            .interactive-status * {
+                user-select: none;
+                -webkit-user-select: none;
+                -webkit-touch-callout: none;
+            }
+
+            .interactive-status {
+                display: block;
+            }
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1023px) {
+            .qualitative-interactive-card .synced-viewer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="hero-body">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered">
+                <div class="column has-text-centered">
+                    <div class="title-lockup" aria-label="Scaffold3D">
+                        <img class="title-icon" src="./static/images/favicon.svg" alt="" aria-hidden="true">
+                        <h1 class="title is-1 publication-title" style="font-size: 3.2rem; margin-bottom: 0;">
+                            Scaffold3D
+                        </h1>
+                    </div>
+                    <h2 class="title is-4 publication-title" style="font-weight: 500; margin-top: -0.2rem; margin-bottom: 0.85rem;">
+                        SfM-Conditioned Pointmap Prediction<br class="is-hidden-mobile"> for Multi-View 3D Reconstruction
+                    </h2>
+
+                    <div class="is-size-5 publication-authors">
+                        <span class="author-block"><a href="https://m43.github.io/">Frano Raji&#x10D;</a><sup>1</sup>,</span>
+                        <span class="author-block"><a href="https://chenyutongthu.github.io">Yutong Chen</a><sup>1</sup>,</span>
+                        <span class="author-block"><a href="https://haofeixu.github.io/">Haofei Xu</a><sup>1</sup>,</span>
+                        <span class="author-block"><a href="https://github.com/Zador-Pataki">Zador Pataki</a><sup>1</sup>,</span>
+                        <span class="author-block"><a href="https://people.inf.ethz.ch/marc.pollefeys/">Marc Pollefeys</a><sup>1,2</sup>,</span>
+                        <span class="author-block"><a href="https://vlg.inf.ethz.ch/team/Prof-Dr-Siyu-Tang.html">Siyu Tang</a><sup>1</sup></span>
+                    </div>
+
+                    <div class="is-size-5 publication-authors">
+                        <span class="author-block"><sup>1</sup>ETH Zurich</span>&nbsp;&nbsp;&nbsp;
+                        <span class="author-block"><sup>2</sup>Microsoft</span>
+                    </div>
+
+                    <div class="hero-summary">
+                        <p class="subtitle-copy">
+                            <strong>TL;DR:</strong> Scaffold3D turns an SfM “scaffold” (cameras + 3D points) into patch-aligned point tokens and injects them into the image-token decoder for more accurate multi-view 3D reconstruction.
+                        </p>
+                        <div class="publication-links">
+                            <span class="link-block">
+                              <a href="./paper.pdf" class="external-link button is-normal is-rounded is-dark">
+                                <span class="icon"><i class="fa-solid fa-file-pdf"></i></span>
+                                <span>Paper</span>
+                              </a>
+                            </span>
+                            <span class="link-block">
+                              <a href="https://github.com/ethz-vlg/scaffold3d" class="external-link button is-normal is-rounded is-dark">
+                                <span class="icon"><i class="fa-brands fa-github"></i></span>
+                                <span>Code</span>
+                              </a>
+                            </span>
+                            <span class="link-block">
+                              <a href="./poster.pdf" class="external-link button is-normal is-rounded is-dark">
+                                <span class="icon"><i class="fa-solid fa-image"></i></span>
+                                <span>Poster</span>
+                              </a>
+                            </span>
+                            <span class="link-block">
+                              <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                                <span>BibTeX</span>
+                              </a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="hero teaser" style="padding-top: 0;">
+    <div class="container is-max-widescreen">
+        <div class="hero-body" style="padding-top: 0;">
+            <video class="hero-figure" autoplay muted loop playsinline preload="metadata"
+                 poster="./resources/videos/hero/teaser_hero_poster.jpg"
+                 aria-label="Scaffold3D teaser: a conditioning-free VGGT reconstruction, the SfM scaffold, and the Scaffold3D result">
+                <source src="./resources/videos/hero/teaser_hero.mp4" type="video/mp4">
+                <img class="hero-figure" src="./resources/figures/teaser.png" alt="Scaffold3D teaser figure">
+            </video>
+
+            <div class="interactive-card teaser-interactive"
+                 data-synced-pointcloud-viewer
+                 data-qualitative-carousel
+                 data-carousel-index="./resources/interactive/teaser_candidates_index.json"
+                 data-priority-load
+                 data-initial-scene-index="0"
+                 data-manifest="./resources/interactive/teaser_pick_eth3d_4__a3ef/manifest.json"
+                 data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/teaser_pick_eth3d_4__a3ef">
+                <div class="interactive-row-header">
+                    <div class="interactive-row-title">
+                        <strong><span data-carousel-title>ETH3D</span> <span class="dataset-tag is-cd" data-carousel-tag>Cross-domain</span></strong>
+                        <span data-carousel-subtitle>Facade scene with a large SfM-conditioning gain.</span>
+                    </div>
+                    <div class="qualitative-carousel-picker" aria-label="Teaser example selector">
+                        <button class="qualitative-carousel-button" type="button" data-carousel-prev>&larr; prev</button>
+                        <select class="qualitative-carousel-select" data-carousel-select aria-label="Teaser example">
+                            <option data-title="ETH3D" data-tag="Cross-domain" data-tag-class="is-cd" data-subtitle="Outdoor geometry with large planar structures." data-manifest="./resources/interactive/teaser_pick_eth3d_4__a3ef/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/teaser_pick_eth3d_4__a3ef">ETH3D / a3efb836ab0f4910</option>
+                            <option data-title="ETH3D" data-tag="Cross-domain" data-tag-class="is-cd" data-subtitle="Outdoor geometry with large planar structures." data-manifest="./resources/interactive/teaser_pick_eth3d_4__aa1f/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/teaser_pick_eth3d_4__aa1f">ETH3D / aa1f76691dc92516</option>
+                        </select>
+                        <button class="qualitative-carousel-button" type="button" data-carousel-next>next &rarr;</button>
+                        <span class="qualitative-carousel-counter" data-carousel-counter>1 / 2</span>
+                    </div>
+                    <div class="interactive-controls">
+                        <label class="interactive-control">
+                            <input type="checkbox" data-toggle-pred checked>
+                            <span>Predictions</span>
+                        </label>
+                        <label class="interactive-control">
+                            <input type="checkbox" data-toggle-gt>
+                            <span>GT RGB</span>
+                        </label>
+                        <label class="interactive-control">
+                            <input type="checkbox" data-toggle-gt-overlap>
+                            <span>GT overlap</span>
+                        </label>
+                        <label class="interactive-control">
+                            <input type="checkbox" data-toggle-light-bg>
+                            <span>light BG</span>
+                        </label>
+                        <button class="interactive-control button-reset" type="button" data-reset-camera>
+                            Reset view
+                        </button>
+                    </div>
+                </div>
+
+                <div class="synced-viewer-grid" data-pointcloud-grid>
+                    <div class="synced-viewer-panel" data-pointcloud-panel>
+                        <div class="synced-viewer-label">
+                            <strong data-method-label>Conditioning-free (VGGT)</strong>
+                            <span class="synced-viewer-subtitle" data-method-subtitle></span>
+                        </div>
+                        <div class="synced-viewer-canvas" data-pointcloud-canvas></div>
+                        <div class="missing-message" data-missing-message></div>
+                    </div>
+                    <div class="synced-viewer-panel" data-pointcloud-panel>
+                        <div class="synced-viewer-label">
+                            <strong data-method-label>SfM scaffold</strong>
+                            <span class="synced-viewer-subtitle" data-method-subtitle></span>
+                        </div>
+                        <div class="synced-viewer-canvas" data-pointcloud-canvas></div>
+                        <div class="missing-message" data-missing-message></div>
+                    </div>
+                    <div class="synced-viewer-panel" data-pointcloud-panel>
+                        <div class="synced-viewer-label">
+                            <strong data-method-label>Scaffold3D</strong>
+                            <span class="synced-viewer-subtitle" data-method-subtitle></span>
+                        </div>
+                        <div class="synced-viewer-canvas" data-pointcloud-canvas></div>
+                        <div class="missing-message" data-missing-message></div>
+                    </div>
+                </div>
+                <div class="viewer-load-preview" data-viewer-preview aria-hidden="true">
+                    <img class="viewer-preview-img" src="./resources/images/viewer_previews/teaser_preview.png" alt="" loading="lazy" style="display:block !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;object-fit:contain !important;border:0 !important;border-radius:0 !important;">
+                    <span class="viewer-load-preview-action">Click to load interactive 3D viewer</span>
+                    <span class="viewer-load-preview-note">Only one 3D viewer stays loaded at a time to keep Safari/WebGL stable.</span>
+                </div>
+
+                <div class="interactive-footer">
+                    <div class="keyboard-hint" aria-label="Keyboard controls: O toggles orbit navigation, Shift toggles nitro speed, Q E vertical, W A S D movement">
+                        <button class="key-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation with O"><span class="orbit-icon" aria-hidden="true"></span></button>
+                        <button class="key-shift" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                        <button class="key-q" type="button" data-nav-key="q" aria-label="Move down"><span class="nav-icon" data-symbol="Q" aria-hidden="true"></span></button>
+                        <button class="key-w" type="button" data-nav-key="w" aria-label="Move forward"><span class="nav-icon" data-symbol="W" aria-hidden="true"></span></button>
+                        <button class="key-e" type="button" data-nav-key="e" aria-label="Move up"><span class="nav-icon" data-symbol="E" aria-hidden="true"></span></button>
+                        <button class="key-a" type="button" data-nav-key="a" aria-label="Move left"><span class="nav-icon" data-symbol="A" aria-hidden="true"></span></button>
+                        <button class="key-s" type="button" data-nav-key="s" aria-label="Move back"><span class="nav-icon" data-symbol="S" aria-hidden="true"></span></button>
+                        <button class="key-d" type="button" data-nav-key="d" aria-label="Move right"><span class="nav-icon" data-symbol="D" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="touch-nav" aria-label="Touch movement controls">
+                        <button class="touch-speed" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                        <button class="touch-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation"><span class="orbit-icon" aria-hidden="true"></span></button>
+                        <div class="touch-joystick-pad" data-joystick-pad aria-label="Move horizontally and forward/back" role="application">
+                            <div class="touch-joystick-handle" data-joystick-handle></div>
+                        </div>
+                        <div class="touch-vertical-joystick-pad" data-vertical-joystick-pad aria-label="Move up and down" role="application">
+                            <div class="touch-vertical-joystick-handle" data-vertical-joystick-handle></div>
+                        </div>
+                    </div>
+                    <div class="interactive-status">
+                        <span data-viewer-status>Loading point clouds...</span>
+                        <span class="interactive-scene-meta" data-scene-name></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 1rem;">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered">
+            <div class="column is-full-width has-text-centered">
+                <h2 class="title is-4" style="font-weight: 700;">Abstract</h2>
+                <div class="content has-text-justified narrative-copy">
+                    <p>
+                        Feed-forward models make multi-view 3D reconstruction fast and robust, but their predictions often remain locally inaccurate and geometrically inconsistent across views. Structure-from-motion (SfM) offers a complementary geometric signal through camera poses and 3D points estimated by correspondence filtering and optimization. To propagate this globally consistent <em>SfM scaffold</em> into dense geometry, we introduce <strong>Scaffold3D</strong>, an SfM-conditioned reconstruction framework that injects image patch-aligned SfM point tokens into a pairwise feed-forward pointmap predictor. Our approach preserves image-token reasoning while using explicit SfM structure to condition dense prediction. Because Scaffold3D predicts pairwise pointmaps in local frames, we fuse them with global alignment and an SfM anchoring term. Scaffold3D achieves stronger overall performance than feed-forward reconstruction models, point-token propagation, depth-completion baselines, and recent geometry-conditioned models on standard benchmarks (ScanNet++, ETH3D, and Tanks&amp;Temples) and out-of-domain MV-dVRK, and is competitive on 4D-DRESS. On standard benchmarks, gains over point-token propagation are especially clear in low- and no-overlap regions. Our pipeline, built around a <em>two-view</em> SfM-conditioned pointmap predictor, outperforms several off-the-shelf <em>multi-view</em> geometry-conditioned baselines. Together, these results establish SfM-scaffold conditioning as a practical interface between learned pointmap prediction and classical geometric optimization.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="columns is-centered">
+            <div class="column is-full-width has-text-centered">
+                <h2 class="title is-4" style="font-weight: 700;">Key insights</h2>
+                <div class="pill-grid">
+                    <div class="insight-pill">
+                        <strong>1. Start from an SfM scaffold</strong>
+                        <span>Feed-forward models are dense but can be inconsistent; an SfM scaffold, i.e., cameras and 3D points, is reliable where matching and triangulation succeed.</span>
+                    </div>
+                    <div class="insight-pill">
+                        <strong>2. Retain image features</strong>
+                        <span>Unlike point-only propagation, Scaffold3D conditions dense pointmap prediction with SfM point tokens while preserving visual cues in the image-token stream.</span>
+                    </div>
+                    <div class="insight-pill">
+                        <strong>3. Anchor to scaffold</strong>
+                        <span>SfM-anchored global alignment after the dense prediction fuses pairwise pointmaps into a coherent scene without drifting away from the optimized scaffold.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="columns is-centered">
+            <div class="column is-full-width">
+                <section class="baseline-contrast" aria-label="How Scaffold3D differs from related methods">
+                    <h2>How Scaffold3D differs from related methods</h2>
+                    <div class="baseline-contrast-grid">
+                        <div class="baseline-contrast-item">
+                            <strong>Feed-forward predictors</strong>
+                            <span>
+                                <a href="https://github.com/naver/dust3r" target="_blank" rel="noopener">DUSt3R</a>,
+                                <a href="https://github.com/naver/mast3r" target="_blank" rel="noopener">MASt3R-SfM</a>,
+                                <a href="https://github.com/facebookresearch/vggt" target="_blank" rel="noopener">VGGT</a>,
+                                and <a href="https://yyfz.github.io/pi3/" target="_blank" rel="noopener">Pi3</a>
+                                predict dense geometry from images first, then optionally align or refine it afterward. Scaffold3D instead uses SfM points to <span class="baseline-key">condition dense prediction</span> and the scaffold cameras and points to anchor global alignment.
+                                <small class="baseline-evidence">Tables 1, 2, 3.</small>
+                            </span>
+                        </div>
+                        <div class="baseline-contrast-item">
+                            <strong>Monocular depth completion</strong>
+                            <span>
+                                <a href="https://zuoym15.github.io/OMNI-DC-Homepage/" target="_blank" rel="noopener">OMNI-DC</a>
+                                and <a href="https://marigolddepthcompletion.github.io/" target="_blank" rel="noopener">Marigold-DC</a>
+                                complete each view independently from scaffold depth samples. Scaffold3D uses the same scaffold as <span class="baseline-key">multi-view conditioning</span>, so other views can help where direct triangulation is missing.
+                                <small class="baseline-evidence">Tables 1, 3, A6, A7.</small>
+                            </span>
+                        </div>
+                        <div class="baseline-contrast-item">
+                            <strong>Point-token propagation</strong>
+                            <span>
+                                <a href="https://chenyutongthu.github.io/research/ggpt/" target="_blank" rel="noopener">GGPT</a>
+                                turns the scaffold into point tokens and refines a 3D point cloud. Scaffold3D keeps explicit point tokens too, but feeds them into the <span class="baseline-key">image-token decoder</span>, so RGB appearance and matching cues remain active.
+                                <small class="baseline-evidence">Tables 1, 2, 3, A8.</small>
+                            </span>
+                        </div>
+                        <div class="baseline-contrast-item">
+                            <strong>Multi-view stereo</strong>
+                            <span>
+                                <a href="https://nianticlabs.github.io/mvsanywhere/" target="_blank" rel="noopener">MVSAnywhere</a>
+                                uses scaffold cameras and point-derived depth ranges to estimate view depths. It gets <span class="baseline-key">camera/depth-range input</span>, but not the triangulated scaffold points as tokens inside the predictor.
+                                <small class="baseline-evidence">Tables 1, 2, A6.</small>
+                            </span>
+                        </div>
+                        <div class="baseline-contrast-item is-wide">
+                            <strong>Geometry-conditioned predictors</strong>
+                            <span>
+                                <a href="https://arxiv.org/abs/2503.17316" target="_blank" rel="noopener">Pow3R</a>,
+                                <a href="https://map-anything.github.io/" target="_blank" rel="noopener">MapAnything</a>,
+                                and <a href="https://github.com/yyfz/Pi3" target="_blank" rel="noopener">Pi3X</a>
+                                already condition dense predictors with SfM-derived depth, camera, or pose features. Scaffold3D studies a different interface: it pools scaffold observations into patch-aligned 3D point tokens, refines those tokens with self-attention, and injects them into the image-token decoder.
+                                <small class="baseline-evidence">Tables 1, 2, A2, A3.</small>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="columns is-centered" style="margin-top: 1.5rem;">
+            <div class="column is-full-width has-text-centered">
+                <h2 class="title is-4 video-title">
+                    <span>Scaffold3D in 5 minutes</span>
+                    <span class="video-title-icon" aria-label="Narrated video"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>
+                </h2>
+                <iframe class="video-embed" width="1280" height="720" loading="lazy"
+                        src="https://www.youtube-nocookie.com/embed/2Dl5fvxB7-s"
+                        title="Scaffold3D narrated presentation"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="columns is-centered" style="margin-top: 1.5rem;">
+            <div class="column is-full-width has-text-centered">
+                <h2 class="title is-4" style="font-weight: 700;">Method</h2>
+                <div class="content has-text-justified narrative-copy">
+                    <p>
+                        Scaffold3D is a two-view SfM-conditioned pointmap predictor with a lightweight point encoder. For each image patch, all SfM 3D points whose projections fall into that patch are encoded together with their within-patch offsets, aggregated into a patch-aligned point token, refined by self-attention, and added to the image tokens before the first decoder layer. This preserves dense visual reasoning while letting the SfM scaffold guide predictions beyond directly triangulated support.
+                    </p>
+                </div>
+                <div class="figure-card">
+                    <img src="./resources/figures/method.png" alt="Scaffold3D method overview">
+                </div>
+                <!-- Disabled duplicate method-predictor sample: teaser ETH3D.
+                <div class="interactive-card qualitative-interactive-card method-predictor-card"
+                     data-synced-pointcloud-viewer
+                     data-qualitative-carousel
+                     data-initial-scene-index="0"
+                     data-manifest="./resources/interactive/method_pairwise_a3ef_view0_view1/manifest.json"
+                     data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view0_view1">
+                    <div class="interactive-row-header">
+                        <div class="interactive-row-title">
+                            <strong>SfM-conditioned pointmap predictor <span class="dataset-tag is-method" data-carousel-tag>predictor</span></strong>
+                            <span data-carousel-subtitle>Teaser ETH3D sample, views 1 and 2.</span>
+                        </div>
+                        <div class="qualitative-carousel-picker" aria-label="Pairwise predictor pair selector">
+                            <button class="qualitative-carousel-button" type="button" data-carousel-prev>&larr; prev</button>
+                            <select class="qualitative-carousel-select" data-carousel-select aria-label="Pairwise predictor pair">
+                                <option data-title="views 1 and 2" data-tag="predictor" data-tag-class="is-method" data-subtitle="Teaser ETH3D sample, views 1 and 2." data-manifest="./resources/interactive/method_pairwise_a3ef_view0_view1/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view0_view1">views 1 and 2</option>
+                                <option data-title="views 1 and 3" data-tag="predictor" data-tag-class="is-method" data-subtitle="Teaser ETH3D sample, views 1 and 3." data-manifest="./resources/interactive/method_pairwise_a3ef_view0_view2/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view0_view2">views 1 and 3</option>
+                                <option data-title="views 1 and 4" data-tag="predictor" data-tag-class="is-method" data-subtitle="Teaser ETH3D sample, views 1 and 4." data-manifest="./resources/interactive/method_pairwise_a3ef_view0_view3/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view0_view3">views 1 and 4</option>
+                                <option data-title="views 2 and 3" data-tag="predictor" data-tag-class="is-method" data-subtitle="Teaser ETH3D sample, views 2 and 3." data-manifest="./resources/interactive/method_pairwise_a3ef_view1_view2/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view1_view2">views 2 and 3</option>
+                                <option data-title="views 2 and 4" data-tag="predictor" data-tag-class="is-method" data-subtitle="Teaser ETH3D sample, views 2 and 4." data-manifest="./resources/interactive/method_pairwise_a3ef_view1_view3/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view1_view3">views 2 and 4</option>
+                                <option data-title="views 3 and 4" data-tag="predictor" data-tag-class="is-method" data-subtitle="Teaser ETH3D sample, views 3 and 4." data-manifest="./resources/interactive/method_pairwise_a3ef_view2_view3/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view2_view3">views 3 and 4</option>
+                            </select>
+                            <button class="qualitative-carousel-button" type="button" data-carousel-next>next &rarr;</button>
+                            <span class="qualitative-carousel-counter" data-carousel-counter>1 / 6</span>
+                        </div>
+                        <div class="interactive-controls">
+                            <label class="interactive-control"><input type="checkbox" data-toggle-pred checked><span>Predictions</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-gt><span>GT RGB</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-light-bg><span>light BG</span></label>
+                            <button class="interactive-control button-reset" type="button" data-reset-camera>Reset view</button>
+                        </div>
+                    </div>
+                    <div class="synced-viewer-grid" data-pointcloud-grid></div>
+                    <div class="interactive-footer">
+                        <div class="keyboard-hint" aria-label="Keyboard controls: O toggles orbit navigation, Shift toggles nitro speed, Q E vertical, W A S D movement">
+                            <button class="key-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation with O"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <button class="key-shift" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="key-q" type="button" data-nav-key="q" aria-label="Move down"><span class="nav-icon" data-symbol="Q" aria-hidden="true"></span></button>
+                            <button class="key-w" type="button" data-nav-key="w" aria-label="Move forward"><span class="nav-icon" data-symbol="W" aria-hidden="true"></span></button>
+                            <button class="key-e" type="button" data-nav-key="e" aria-label="Move up"><span class="nav-icon" data-symbol="E" aria-hidden="true"></span></button>
+                            <button class="key-a" type="button" data-nav-key="a" aria-label="Move left"><span class="nav-icon" data-symbol="A" aria-hidden="true"></span></button>
+                            <button class="key-s" type="button" data-nav-key="s" aria-label="Move back"><span class="nav-icon" data-symbol="S" aria-hidden="true"></span></button>
+                            <button class="key-d" type="button" data-nav-key="d" aria-label="Move right"><span class="nav-icon" data-symbol="D" aria-hidden="true"></span></button>
+                        </div>
+                        <div class="touch-nav" aria-label="Touch movement controls">
+                            <button class="touch-speed" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="touch-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <div class="touch-joystick-pad" data-joystick-pad aria-label="Move horizontally and forward/back" role="application">
+                                <div class="touch-joystick-handle" data-joystick-handle></div>
+                            </div>
+                            <div class="touch-vertical-joystick-pad" data-vertical-joystick-pad aria-label="Move up and down" role="application">
+                                <div class="touch-vertical-joystick-handle" data-vertical-joystick-handle></div>
+                            </div>
+                        </div>
+                        <div class="interactive-status"><span data-viewer-status>Loading point clouds...</span><span class="interactive-scene-meta" data-scene-name></span></div>
+                    </div>
+                </div>
+                -->
+                <div class="method-step-card is-sfm">
+                    <div class="method-step-header">
+                        <strong class="method-step-title">STEP 1: Build the SfM Scaffold</strong>
+                    </div>
+                    <p class="method-step-copy">
+                        We first build an SfM scaffold from the input views. Dense correspondences are matched and filtered, bundle adjustment refines cameras and 3D points, and the surviving correspondences are triangulated into image-aligned 3D points.
+                    </p>
+                    <div class="method-sfm-flow">
+                        <figure class="method-sfm-panel is-input">
+                            <figcaption><span class="method-stage-index">1.1</span> Input Views</figcaption>
+                            <div class="method-sfm-input-grid">
+                                <img src="./resources/images/method_sfm/web/rgb/view_01.png" alt="Input RGB view 1">
+                                <img src="./resources/images/method_sfm/web/rgb/view_04.png" alt="Input RGB view 2">
+                                <img src="./resources/images/method_sfm/web/rgb/view_03.png" alt="Input RGB view 3">
+                                <img src="./resources/images/method_sfm/web/rgb/view_02.png" alt="Input RGB view 4">
+                            </div>
+                        </figure>
+                        <figure class="method-sfm-panel is-matching">
+                            <figcaption><span class="method-stage-index">1.2</span> Matching (RoMa V2)</figcaption>
+                            <div class="method-sfm-pair-grid">
+                                <figure class="method-sfm-pair-card">
+                                    <figcaption>views 1 and 2</figcaption>
+                                    <div class="method-sfm-pair-images">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_01_to_view_04__view_01.png" alt="Filtered RoMa rainbow matches in view 1 for pair 1 and 2">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_01_to_view_04__view_04.png" alt="Filtered RoMa rainbow matches in view 2 for pair 1 and 2">
+                                    </div>
+                                </figure>
+                                <figure class="method-sfm-pair-card">
+                                    <figcaption>views 1 and 3</figcaption>
+                                    <div class="method-sfm-pair-images">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_01_to_view_03__view_01.png" alt="Filtered RoMa rainbow matches in view 1 for pair 1 and 3">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_01_to_view_03__view_03.png" alt="Filtered RoMa rainbow matches in view 3 for pair 1 and 3">
+                                    </div>
+                                </figure>
+                                <figure class="method-sfm-pair-card">
+                                    <figcaption>views 1 and 4</figcaption>
+                                    <div class="method-sfm-pair-images">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_01_to_view_02__view_01.png" alt="Filtered RoMa rainbow matches in view 1 for pair 1 and 4">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_01_to_view_02__view_02.png" alt="Filtered RoMa rainbow matches in view 4 for pair 1 and 4">
+                                    </div>
+                                </figure>
+                                <figure class="method-sfm-pair-card">
+                                    <figcaption>views 2 and 3</figcaption>
+                                    <div class="method-sfm-pair-images">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_03_to_view_04__view_04.png" alt="Filtered RoMa rainbow matches in view 2 for pair 2 and 3">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_03_to_view_04__view_03.png" alt="Filtered RoMa rainbow matches in view 3 for pair 2 and 3">
+                                    </div>
+                                </figure>
+                                <figure class="method-sfm-pair-card">
+                                    <figcaption>views 2 and 4</figcaption>
+                                    <div class="method-sfm-pair-images">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_02_to_view_04__view_04.png" alt="Filtered RoMa rainbow matches in view 2 for pair 2 and 4">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_02_to_view_04__view_02.png" alt="Filtered RoMa rainbow matches in view 4 for pair 2 and 4">
+                                    </div>
+                                </figure>
+                                <figure class="method-sfm-pair-card">
+                                    <figcaption>views 3 and 4</figcaption>
+                                    <div class="method-sfm-pair-images">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_02_to_view_03__view_03.png" alt="Filtered RoMa rainbow matches in view 3 for pair 3 and 4">
+                                        <img src="./resources/images/method_sfm/web/matches_roma_pretriang_filtered_baked/view_02_to_view_03__view_02.png" alt="Filtered RoMa rainbow matches in view 4 for pair 3 and 4">
+                                    </div>
+                                </figure>
+                            </div>
+                        </figure>
+                        <figure class="method-sfm-panel is-ba">
+                            <figcaption><span class="method-stage-index">1.3</span> Bundle Adjustment</figcaption>
+                            <video src="./resources/videos/method_sfm/web/ba_optimization_0522.mp4"
+                                   class="hover-controls"
+                                   autoplay
+                                   muted
+                                   loop
+                                   playsinline
+                                   preload="auto"
+                                   data-playback-rate="2"></video>
+                        </figure>
+                        <figure class="method-sfm-panel is-dlt">
+                            <figcaption><span class="method-stage-index">1.4</span> Direct Linear Triangulation</figcaption>
+                            <img src="./resources/images/method_sfm/web/dlt_overlay_0522.png" alt="Final triangulated scaffold overlay">
+                        </figure>
+                    </div>
+                </div>
+                <div class="interactive-card qualitative-interactive-card method-predictor-card"
+                     data-synced-pointcloud-viewer
+                     data-qualitative-carousel
+                     data-initial-scene-index="0"
+                     data-manifest="./resources/interactive/method_pairwise_method_bdc5_view0_view3/manifest.json"
+                     data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view0_view3">
+                    <div class="method-step-header">
+                        <strong class="method-step-title">STEP 2: SfM-Conditioned Pointmap Prediction</strong>
+                    </div>
+                    <p class="method-step-copy has-text-left">
+                        For each view pair, Scaffold3D predicts complete pointmaps from RGB images and their SfM scaffolds. SfM observations in the same image patch are encoded as a patch-aligned point token and added to the image-token decoder, so dense visual reasoning stays active while the scaffold guides geometry beyond directly triangulated regions.
+                    </p>
+                    <div class="interactive-row-header">
+                        <div class="interactive-row-title">
+                            <strong><span data-carousel-title>Views 1 | 2</span></strong>
+                        </div>
+                        <div class="qualitative-carousel-picker" aria-label="Pairwise predictor pair selector">
+                            <button class="qualitative-carousel-button" type="button" data-carousel-prev>&larr; prev</button>
+                            <select class="qualitative-carousel-select" data-carousel-select aria-label="Pairwise predictor pair">
+                                <option data-title="Views 1 | 2" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view0_view3/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view0_view3">Views 1 | 2</option>
+                                <option data-title="Views 2 | 1" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view3_view0/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view3_view0">Views 2 | 1</option>
+                                <option data-title="Views 1 | 3" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view0_view2/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view0_view2">Views 1 | 3</option>
+                                <option data-title="Views 3 | 1" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view2_view0/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view2_view0">Views 3 | 1</option>
+                                <option data-title="Views 1 | 4" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view0_view1/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view0_view1">Views 1 | 4</option>
+                                <option data-title="Views 4 | 1" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view1_view0/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view1_view0">Views 4 | 1</option>
+                                <option data-title="Views 2 | 3" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view3_view2/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view3_view2">Views 2 | 3</option>
+                                <option data-title="Views 3 | 2" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view2_view3/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view2_view3">Views 3 | 2</option>
+                                <option data-title="Views 2 | 4" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view3_view1/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view3_view1">Views 2 | 4</option>
+                                <option data-title="Views 4 | 2" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view1_view3/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view1_view3">Views 4 | 2</option>
+                                <option data-title="Views 3 | 4" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view2_view1/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view2_view1">Views 3 | 4</option>
+                                <option data-title="Views 4 | 3" data-manifest="./resources/interactive/method_pairwise_method_bdc5_view1_view2/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_bdc5_view1_view2">Views 4 | 3</option>
+                            </select>
+                            <button class="qualitative-carousel-button" type="button" data-carousel-next>next &rarr;</button>
+                            <span class="qualitative-carousel-counter" data-carousel-counter>1 / 12</span>
+                        </div>
+                        <div class="interactive-controls">
+                            <label class="interactive-control"><input type="checkbox" data-toggle-pred checked><span>Predictions</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-gt><span>GT RGB</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-light-bg><span>light BG</span></label>
+                            <button class="interactive-control button-reset" type="button" data-reset-camera>Reset view</button>
+                        </div>
+                    </div>
+                    <div class="synced-viewer-grid" data-pointcloud-grid></div>
+                    <div class="viewer-load-preview" data-viewer-preview aria-hidden="true">
+                        <img class="viewer-preview-img" src="./resources/images/viewer_previews/method_step2_preview.png" alt="" loading="lazy" style="display:block !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;object-fit:contain !important;border:0 !important;border-radius:0 !important;">
+                        <span class="viewer-load-preview-action">Click to load interactive 3D viewer</span>
+                        <span class="viewer-load-preview-note">Only one 3D viewer stays loaded at a time to keep Safari/WebGL stable.</span>
+                    </div>
+                    <div class="interactive-footer">
+                        <div class="keyboard-hint" aria-label="Keyboard controls: O toggles orbit navigation, Shift toggles nitro speed, Q E vertical, W A S D movement">
+                            <button class="key-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation with O"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <button class="key-shift" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="key-q" type="button" data-nav-key="q" aria-label="Move down"><span class="nav-icon" data-symbol="Q" aria-hidden="true"></span></button>
+                            <button class="key-w" type="button" data-nav-key="w" aria-label="Move forward"><span class="nav-icon" data-symbol="W" aria-hidden="true"></span></button>
+                            <button class="key-e" type="button" data-nav-key="e" aria-label="Move up"><span class="nav-icon" data-symbol="E" aria-hidden="true"></span></button>
+                            <button class="key-a" type="button" data-nav-key="a" aria-label="Move left"><span class="nav-icon" data-symbol="A" aria-hidden="true"></span></button>
+                            <button class="key-s" type="button" data-nav-key="s" aria-label="Move back"><span class="nav-icon" data-symbol="S" aria-hidden="true"></span></button>
+                            <button class="key-d" type="button" data-nav-key="d" aria-label="Move right"><span class="nav-icon" data-symbol="D" aria-hidden="true"></span></button>
+                        </div>
+                        <div class="touch-nav" aria-label="Touch movement controls">
+                            <button class="touch-speed" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="touch-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <div class="touch-joystick-pad" data-joystick-pad aria-label="Move horizontally and forward/back" role="application">
+                                <div class="touch-joystick-handle" data-joystick-handle></div>
+                            </div>
+                            <div class="touch-vertical-joystick-pad" data-vertical-joystick-pad aria-label="Move up and down" role="application">
+                                <div class="touch-vertical-joystick-handle" data-vertical-joystick-handle></div>
+                            </div>
+                        </div>
+                        <div class="interactive-status"><span data-viewer-status>Loading point clouds...</span><span class="interactive-scene-meta" data-scene-name></span></div>
+                    </div>
+                </div>
+                <!-- Disabled duplicate method-predictor sample: outdoor Tanks&Temples.
+                <div class="interactive-card qualitative-interactive-card method-predictor-card"
+                     data-synced-pointcloud-viewer
+                     data-qualitative-carousel
+                     data-initial-scene-index="0"
+                     data-manifest="./resources/interactive/method_pairwise_method_tandt_1f17_view0_view1/manifest.json"
+                     data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_tandt_1f17_view0_view1">
+                    <div class="interactive-row-header">
+                        <div class="interactive-row-title">
+                            <strong>SfM-conditioned pointmap predictor <span class="dataset-tag is-method" data-carousel-tag>predictor</span></strong>
+                            <span data-carousel-subtitle>Outdoor Tanks&amp;Temples sample, views 1 and 2.</span>
+                        </div>
+                        <div class="qualitative-carousel-picker" aria-label="Outdoor pairwise predictor pair selector">
+                            <button class="qualitative-carousel-button" type="button" data-carousel-prev>&larr; prev</button>
+                            <select class="qualitative-carousel-select" data-carousel-select aria-label="Outdoor pairwise predictor pair">
+                                <option data-title="views 1 and 2" data-tag="predictor" data-tag-class="is-method" data-subtitle="Outdoor Tanks&amp;Temples sample, views 1 and 2." data-manifest="./resources/interactive/method_pairwise_method_tandt_1f17_view0_view1/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_tandt_1f17_view0_view1">views 1 and 2</option>
+                            </select>
+                            <button class="qualitative-carousel-button" type="button" data-carousel-next>next &rarr;</button>
+                            <span class="qualitative-carousel-counter" data-carousel-counter>1 / 1</span>
+                        </div>
+                        <div class="interactive-controls">
+                            <label class="interactive-control"><input type="checkbox" data-toggle-pred checked><span>Predictions</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-gt><span>GT RGB</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-light-bg><span>light BG</span></label>
+                            <button class="interactive-control button-reset" type="button" data-reset-camera>Reset view</button>
+                        </div>
+                    </div>
+                    <div class="synced-viewer-grid" data-pointcloud-grid></div>
+                    <div class="interactive-footer">
+                        <div class="keyboard-hint" aria-label="Keyboard controls: O toggles orbit navigation, Shift toggles nitro speed, Q E vertical, W A S D movement">
+                            <button class="key-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation with O"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <button class="key-shift" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="key-q" type="button" data-nav-key="q" aria-label="Move down"><span class="nav-icon" data-symbol="Q" aria-hidden="true"></span></button>
+                            <button class="key-w" type="button" data-nav-key="w" aria-label="Move forward"><span class="nav-icon" data-symbol="W" aria-hidden="true"></span></button>
+                            <button class="key-e" type="button" data-nav-key="e" aria-label="Move up"><span class="nav-icon" data-symbol="E" aria-hidden="true"></span></button>
+                            <button class="key-a" type="button" data-nav-key="a" aria-label="Move left"><span class="nav-icon" data-symbol="A" aria-hidden="true"></span></button>
+                            <button class="key-s" type="button" data-nav-key="s" aria-label="Move back"><span class="nav-icon" data-symbol="S" aria-hidden="true"></span></button>
+                            <button class="key-d" type="button" data-nav-key="d" aria-label="Move right"><span class="nav-icon" data-symbol="D" aria-hidden="true"></span></button>
+                        </div>
+                        <div class="touch-nav" aria-label="Touch movement controls">
+                            <button class="touch-speed" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="touch-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <div class="touch-joystick-pad" data-joystick-pad aria-label="Move horizontally and forward/back" role="application">
+                                <div class="touch-joystick-handle" data-joystick-handle></div>
+                            </div>
+                            <div class="touch-vertical-joystick-pad" data-vertical-joystick-pad aria-label="Move up and down" role="application">
+                                <div class="touch-vertical-joystick-handle" data-vertical-joystick-handle></div>
+                            </div>
+                        </div>
+                        <div class="interactive-status"><span data-viewer-status>Loading point clouds...</span><span class="interactive-scene-meta" data-scene-name></span></div>
+                    </div>
+                </div>
+                -->
+                <div class="interactive-card method-dga-card">
+                    <div class="method-dga-header">
+                        <div class="interactive-row-title">
+                            <strong>STEP 3: SfM-Anchored Global Alignment</strong>
+                        </div>
+                        <a class="method-dga-rerun-button"
+                           href="https://app.rerun.io/version/0.21.0/index.html?url=https%3A%2F%2Fhuggingface.co%2Fethz-vlg%2Fscaffold3d%2Fresolve%2F0e3cd910643df684255ff2319145a0b86d8fc02e%2Frerun%2Fmethod_step3_ours_dga_bdc5_err30_n100_adaptive.rrd"
+                           target="_blank"
+                           rel="noopener"
+                           data-rerun-link="https://huggingface.co/ethz-vlg/scaffold3d/resolve/0e3cd910643df684255ff2319145a0b86d8fc02e/rerun/method_step3_ours_dga_bdc5_err30_n100_adaptive.rrd">
+                            <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                            <span>Open in Rerun</span>
+                        </a>
+                    </div>
+                    <p class="has-text-left">
+                        Fixed-camera dense global alignment fuses the pairwise pointmaps into one multi-view reconstruction. Pairwise terms complete dense geometry, and SfM anchors constrain pixels with triangulated scaffold support.
+                    </p>
+                    <div class="method-dga-video-grid" data-sync-video-group>
+                        <figure class="method-dga-video-panel">
+                            <figcaption>3D error (no scaffold)</figcaption>
+                            <video data-sync-video-src="./resources/videos/method_dga/web/first_pass_dga_0522.mp4"
+                                   muted
+                                   loop
+                                   playsinline
+                                   preload="auto"
+                                   data-sync-video></video>
+                        </figure>
+                        <figure class="method-dga-video-panel">
+                            <figcaption>SfM scaffold (fixed)</figcaption>
+                            <video data-sync-video-src="./resources/videos/method_dga/web/scaffold_loop_0522.mp4"
+                                   muted
+                                   loop
+                                   playsinline
+                                   preload="auto"
+                                   data-sync-video></video>
+                        </figure>
+                        <figure class="method-dga-video-panel">
+                            <figcaption>3D error (full scene)</figcaption>
+                            <video data-sync-video-src="./resources/videos/method_dga/web/error_zoomedout_0522.mp4"
+                                   muted
+                                   loop
+                                   playsinline
+                                   preload="auto"
+                                   data-sync-video></video>
+                        </figure>
+                        <figure class="method-dga-video-panel">
+                            <figcaption>3D error (close-up)</figcaption>
+                            <video data-sync-video-src="./resources/videos/method_dga/web/error_zoomin_0522.mp4"
+                                   muted
+                                   loop
+                                   playsinline
+                                   preload="auto"
+                                   data-sync-video></video>
+                        </figure>
+                    </div>
+                    <div class="method-dga-progress">
+                        <label for="method-dga-progress-slider">optimization progress</label>
+                        <input id="method-dga-progress-slider"
+                               type="range"
+                               min="0"
+                               max="100"
+                               step="0.1"
+                               value="0"
+                               data-sync-video-progress
+                               aria-label="Optimization progress">
+                        <span class="method-dga-progress-value" data-sync-video-progress-value>0%</span>
+                        <span class="method-dga-load-status" data-sync-video-load-status>Loading Step 3 videos before synced playback...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="columns is-centered" style="margin-top: 1.5rem;">
+            <div class="column is-full-width has-text-centered">
+                <h2 class="title is-4" id="qualitative" style="font-weight: 700;">Qualitative comparison</h2>
+                <div class="content has-text-justified narrative-copy">
+                    <p>
+                        The paper evaluates Scaffold3D against feed-forward predictors
+                        (<a href="https://github.com/naver/dust3r" target="_blank" rel="noopener">DUSt3R</a>,
+                        <a href="https://github.com/naver/mast3r" target="_blank" rel="noopener">MASt3R</a>,
+                        <a href="https://github.com/naver/mast3r" target="_blank" rel="noopener">MASt3R-SfM</a>,
+                        <a href="https://github.com/facebookresearch/vggt" target="_blank" rel="noopener">VGGT</a>,
+                        <a href="https://yyfz.github.io/pi3/" target="_blank" rel="noopener">Pi3</a>,
+                        <a href="https://github.com/yyfz/Pi3" target="_blank" rel="noopener">Pi3X</a>,
+                        <a href="https://arxiv.org/abs/2503.17316" target="_blank" rel="noopener">Pow3R</a>,
+                        and <a href="https://map-anything.github.io/" target="_blank" rel="noopener">MapAnything</a>),
+                        monocular depth-completion methods
+                        (<a href="https://zuoym15.github.io/OMNI-DC-Homepage/" target="_blank" rel="noopener">OMNI-DC</a>
+                        and <a href="https://marigolddepthcompletion.github.io/" target="_blank" rel="noopener">Marigold-DC</a>),
+                        point-token propagation
+                        (<a href="https://chenyutongthu.github.io/research/ggpt/" target="_blank" rel="noopener">GGPT</a>),
+                        and geometry-conditioned predictors
+                        (<a href="https://nianticlabs.github.io/mvsanywhere/" target="_blank" rel="noopener">MVSAnywhere</a>,
+                        <a href="https://map-anything.github.io/" target="_blank" rel="noopener">MapAnything</a>,
+                        <a href="https://github.com/yyfz/Pi3" target="_blank" rel="noopener">Pi3X</a>,
+                        and <a href="https://arxiv.org/abs/2503.17316" target="_blank" rel="noopener">Pow3R</a>).
+                        In the interactive viewer below, any evaluation scene from any
+                        dataset can be selected to compare full point clouds from a compact set of representative
+                        methods. Geometry-conditioned predictors receive the same SfM scaffold as Scaffold3D for each scene.
+                    </p>
+                </div>
+                <div class="qualitative-interactive-wide">
+                    <div class="interactive-card qualitative-interactive-card"
+                         data-synced-pointcloud-viewer
+                         data-qualitative-carousel
+                         data-carousel-index="./resources/interactive/qualitative_index.json"
+                         data-carousel-group-by-dataset
+                         data-initial-scene-index="0"
+                         data-manifest="./resources/interactive/qual_all_eth3d_4__a3efb836ab0f4910/manifest.json"
+                         data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/qual_all_eth3d_4__a3efb836ab0f4910">
+                        <div class="interactive-row-header">
+                            <div class="interactive-row-title">
+                                <strong><span data-carousel-title>ETH3D</span> <span class="dataset-tag is-cd" data-carousel-tag>Cross-domain</span></strong>
+                                <span data-carousel-subtitle>Outdoor geometry with large planar structures.</span>
+                            </div>
+                            <div class="qualitative-carousel-picker" aria-label="Qualitative example selector">
+                                <button class="qualitative-carousel-button" type="button" data-carousel-prev>&larr; prev</button>
+                                <select class="qualitative-carousel-select" data-carousel-dataset-select aria-label="Qualitative dataset">
+                                    <option value="eth3d_4">ETH3D</option>
+                                </select>
+                                <select class="qualitative-carousel-select" data-carousel-select aria-label="Qualitative example">
+                                    <option data-title="ETH3D" data-tag="Cross-domain" data-tag-class="is-cd" data-subtitle="Outdoor geometry with large planar structures." data-manifest="./resources/interactive/qual_all_eth3d_4__a3efb836ab0f4910/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/qual_all_eth3d_4__a3efb836ab0f4910">ETH3D / a3efb836ab0f4910</option>
+                                </select>
+                                <button class="qualitative-carousel-button" type="button" data-carousel-next>next &rarr;</button>
+                                <span class="qualitative-carousel-counter" data-carousel-counter>1 / all</span>
+                            </div>
+                            <div class="interactive-controls">
+                                <label class="interactive-control"><input type="checkbox" data-toggle-pred checked><span>Predictions</span></label>
+                                <label class="interactive-control"><input type="checkbox" data-toggle-gt><span>GT RGB</span></label>
+                                <label class="interactive-control"><input type="checkbox" data-toggle-gt-overlap><span>GT overlap</span></label>
+                                <label class="interactive-control"><input type="checkbox" data-toggle-light-bg><span>light BG</span></label>
+                                <button class="interactive-control button-reset" type="button" data-reset-camera>Reset view</button>
+                            </div>
+                        </div>
+                        <div class="synced-viewer-grid" data-pointcloud-grid></div>
+                        <div class="viewer-load-preview" data-viewer-preview aria-hidden="true">
+                            <img class="viewer-preview-img" src="./resources/images/viewer_previews/qual_comp_preview.png" alt="" loading="lazy" style="display:block !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;object-fit:contain !important;border:0 !important;border-radius:0 !important;">
+                            <span class="viewer-load-preview-action">Click to load interactive 3D viewer</span>
+                            <span class="viewer-load-preview-note">Only one 3D viewer stays loaded at a time to keep Safari/WebGL stable.</span>
+                        </div>
+                        <div class="interactive-footer">
+                            <div class="keyboard-hint" aria-label="Keyboard controls: O toggles orbit navigation, Shift toggles nitro speed, Q E vertical, W A S D movement">
+                                <button class="key-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation with O"><span class="orbit-icon" aria-hidden="true"></span></button>
+                                <button class="key-shift" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                                <button class="key-q" type="button" data-nav-key="q" aria-label="Move down"><span class="nav-icon" data-symbol="Q" aria-hidden="true"></span></button>
+                                <button class="key-w" type="button" data-nav-key="w" aria-label="Move forward"><span class="nav-icon" data-symbol="W" aria-hidden="true"></span></button>
+                                <button class="key-e" type="button" data-nav-key="e" aria-label="Move up"><span class="nav-icon" data-symbol="E" aria-hidden="true"></span></button>
+                                <button class="key-a" type="button" data-nav-key="a" aria-label="Move left"><span class="nav-icon" data-symbol="A" aria-hidden="true"></span></button>
+                                <button class="key-s" type="button" data-nav-key="s" aria-label="Move back"><span class="nav-icon" data-symbol="S" aria-hidden="true"></span></button>
+                                <button class="key-d" type="button" data-nav-key="d" aria-label="Move right"><span class="nav-icon" data-symbol="D" aria-hidden="true"></span></button>
+                            </div>
+                            <div class="touch-nav" aria-label="Touch movement controls">
+                                <button class="touch-speed" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                                <button class="touch-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation"><span class="orbit-icon" aria-hidden="true"></span></button>
+                                <div class="touch-joystick-pad" data-joystick-pad aria-label="Move horizontally and forward/back" role="application">
+                                    <div class="touch-joystick-handle" data-joystick-handle></div>
+                                </div>
+                                <div class="touch-vertical-joystick-pad" data-vertical-joystick-pad aria-label="Move up and down" role="application">
+                                    <div class="touch-vertical-joystick-handle" data-vertical-joystick-handle></div>
+                                </div>
+                            </div>
+                            <div class="interactive-status"><span data-viewer-status>Loading point clouds...</span><span class="interactive-scene-meta" data-scene-name></span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section limitations-section" id="Limitations" style="padding-top: 0rem;">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered">
+            <div class="column is-full-width has-text-centered">
+                <h2 class="title is-4" style="font-weight: 700;">Limitations</h2>
+                <div class="content has-text-justified">
+                    <p>
+                        Scaffold3D uses the SfM scaffold as reliable but incomplete geometric guidance. Conditioning improves our backbone across the five main benchmarks. On challenging hand-object scenes with textureless surfaces and extreme perspective changes, we observed matching errors along epipolar lines that survive filtering and triangulate to incorrect depths. Conditioning still improves our backbone in these cases, but strong feed-forward priors such as Pi3 remain ahead. Another limitation is the released checkpoint's sensitivity to input resolution. We recommend using it at the evaluated resolution of 512&times;384 pixels, as development experiments showed reduced accuracy at input resolutions not seen during training.
+                    </p>
+                </div>
+                <div class="interactive-card qualitative-interactive-card limitations-interactive"
+                     data-synced-pointcloud-viewer
+                     data-qualitative-carousel
+                     data-initial-scene-index="0"
+                     data-manifest="./resources/interactive/lim_dexycb_4b_s08_last/manifest.json"
+                     data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/lim_dexycb_4b_s08_last">
+                    <div class="interactive-row-header">
+                        <div class="interactive-row-title">
+                            <strong><span data-carousel-title>DexYCB</span> <span class="dataset-tag is-od" data-carousel-tag>Limitation</span></strong>
+                            <span data-carousel-subtitle>4B hand-object scene with a different subject and object layout.</span>
+                        </div>
+                        <div class="qualitative-carousel-picker" aria-label="Limitation example selector">
+                            <button class="qualitative-carousel-button" type="button" data-carousel-prev>&larr; prev</button>
+                            <select class="qualitative-carousel-select" data-carousel-select aria-label="Limitation example">
+                                <option data-title="DexYCB" data-tag="Limitation" data-tag-class="is-od" data-subtitle="4B hand-object scene with a different subject and object layout." data-manifest="./resources/interactive/lim_dexycb_4b_s08_last/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/lim_dexycb_4b_s08_last">DexYCB 4B / subject-08</option>
+                                <option data-title="DexYCB" data-tag="Limitation" data-tag-class="is-od" data-subtitle="4A hand-object scene where SfM support is unreliable." data-manifest="./resources/interactive/lim_dexycb_4a_s09_mid/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/lim_dexycb_4a_s09_mid">DexYCB 4A / subject-09</option>
+                                <option data-title="DexYCB" data-tag="Limitation" data-tag-class="is-od" data-subtitle="4C hand-object scene where the scaffold remains hard to trust." data-manifest="./resources/interactive/lim_dexycb_4c_s04_last/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/lim_dexycb_4c_s04_last">DexYCB 4C / subject-04</option>
+                                <option data-title="EgoBody-Exo" data-tag="Limitation" data-tag-class="is-od" data-subtitle="Human-centric out-of-domain scene with weak SfM geometry." data-manifest="./resources/interactive/lim_egobody_s17s15/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/lim_egobody_s17s15">EgoBody-Exo / S17-S15</option>
+                                <option data-title="EgoBody-Exo" data-tag="Limitation" data-tag-class="is-od" data-subtitle="Different human-centric out-of-domain scene with weak geometry." data-manifest="./resources/interactive/lim_egobody_s35s36/manifest.json" data-asset-root="https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/lim_egobody_s35s36">EgoBody-Exo / S35-S36</option>
+                            </select>
+                            <button class="qualitative-carousel-button" type="button" data-carousel-next>next &rarr;</button>
+                            <span class="qualitative-carousel-counter" data-carousel-counter>1 / 5</span>
+                        </div>
+                        <div class="interactive-controls">
+                            <label class="interactive-control"><input type="checkbox" data-toggle-pred checked><span>Predictions</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-gt><span>GT RGB</span></label>
+                            <label class="interactive-control"><input type="checkbox" data-toggle-light-bg><span>light BG</span></label>
+                            <button class="interactive-control button-reset" type="button" data-reset-camera>Reset view</button>
+                        </div>
+                    </div>
+                    <div class="synced-viewer-grid" data-pointcloud-grid></div>
+                    <div class="viewer-load-preview" data-viewer-preview aria-hidden="true">
+                        <img class="viewer-preview-img" src="./resources/images/viewer_previews/limitations_preview.png" alt="" loading="lazy" style="display:block !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;object-fit:contain !important;border:0 !important;border-radius:0 !important;">
+                        <span class="viewer-load-preview-action">Click to load interactive 3D viewer</span>
+                        <span class="viewer-load-preview-note">Only one 3D viewer stays loaded at a time to keep Safari/WebGL stable.</span>
+                    </div>
+                    <div class="interactive-footer">
+                        <div class="keyboard-hint" aria-label="Keyboard controls: O toggles orbit navigation, Shift toggles nitro speed, Q E vertical, W A S D movement">
+                            <button class="key-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation with O"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <button class="key-shift" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="key-q" type="button" data-nav-key="q" aria-label="Move down"><span class="nav-icon" data-symbol="Q" aria-hidden="true"></span></button>
+                            <button class="key-w" type="button" data-nav-key="w" aria-label="Move forward"><span class="nav-icon" data-symbol="W" aria-hidden="true"></span></button>
+                            <button class="key-e" type="button" data-nav-key="e" aria-label="Move up"><span class="nav-icon" data-symbol="E" aria-hidden="true"></span></button>
+                            <button class="key-a" type="button" data-nav-key="a" aria-label="Move left"><span class="nav-icon" data-symbol="A" aria-hidden="true"></span></button>
+                            <button class="key-s" type="button" data-nav-key="s" aria-label="Move back"><span class="nav-icon" data-symbol="S" aria-hidden="true"></span></button>
+                            <button class="key-d" type="button" data-nav-key="d" aria-label="Move right"><span class="nav-icon" data-symbol="D" aria-hidden="true"></span></button>
+                        </div>
+                        <div class="touch-nav" aria-label="Touch movement controls">
+                            <button class="touch-speed" type="button" data-nav-fast aria-label="Toggle nitro speed"><span class="shift-icon" aria-hidden="true"></span></button>
+                            <button class="touch-orbit" type="button" data-nav-orbit aria-label="Toggle orbit navigation"><span class="orbit-icon" aria-hidden="true"></span></button>
+                            <div class="touch-joystick-pad" data-joystick-pad aria-label="Move horizontally and forward/back" role="application">
+                                <div class="touch-joystick-handle" data-joystick-handle></div>
+                            </div>
+                            <div class="touch-vertical-joystick-pad" data-vertical-joystick-pad aria-label="Move up and down" role="application">
+                                <div class="touch-vertical-joystick-handle" data-vertical-joystick-handle></div>
+                            </div>
+                        </div>
+                        <div class="interactive-status"><span data-viewer-status>Loading point clouds...</span><span class="interactive-scene-meta" data-scene-name></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="Acknowledgements" style="padding-top: 0rem;">
+    <div class="container is-max-desktop content has-text-justified">
+        <h2 class="title is-4" style="font-weight: 700;">Acknowledgements</h2>
+        <p>
+            This study was conducted within the national “Proficiency” research project (No. PFFS-21-19), funded by the Swiss Innovation Agency Innosuisse in 2021 as one of 15 flagship initiatives. This work was supported by the Swiss AI Initiative, with computational resources provided by the Swiss National Supercomputing Centre (CSCS) on the Alps infrastructure. This work was also supported by the ETH Future Computing Laboratory. Yutong Chen is supported by a Google PhD Fellowship. We thank Luigi Piccinelli, Yiming Wang, Sergey Prokudin, Nikita Karaev, and Xudong Jiang for valuable discussions and support.
+        </p>
+    </div>
+</section>
+
+<section class="section" id="BibTeX" style="padding-top: 0rem;">
+    <div class="container is-max-desktop content">
+        <h2 class="title is-4" style="font-weight: 700;">BibTeX</h2>
+        <pre><code>@inproceedings{rajic2026scaffold3d,
+  title     = {Scaffold3D: SfM-Conditioned Pointmap Prediction for Multi-View 3D Reconstruction},
+  author    = {Raji{\v{c}}, Frano and Chen, Yutong and Xu, Haofei and Pataki, Zador and Pollefeys, Marc and Tang, Siyu},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</code></pre>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-8">
+                <div class="content has-text-centered">
+                    <p>
+                        This webpage template is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>,
+                        under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (() => {
+        function initRerunLinks() {
+            const viewerBase = 'https://app.rerun.io/version/0.21.0/index.html?url=';
+            for (const link of document.querySelectorAll('[data-rerun-link]')) {
+                const assetUrl = new URL(link.dataset.rerunLink, window.location.href).href;
+                link.href = `${viewerBase}${encodeURIComponent(assetUrl)}`;
+            }
+        }
+
+        function initSyncedVideos() {
+            const groups = document.querySelectorAll('[data-sync-video-group]');
+            for (const group of groups) {
+                const videos = Array.from(group.querySelectorAll('[data-sync-video]'));
+                if (videos.length === 0) continue;
+                const card = group.closest('.method-dga-card');
+                const progressRow = card ? card.querySelector('.method-dga-progress') : null;
+                const progress = card ? card.querySelector('[data-sync-video-progress]') : null;
+                const progressValue = card ? card.querySelector('[data-sync-video-progress-value]') : null;
+                const loadStatus = card ? card.querySelector('[data-sync-video-load-status]') : null;
+                let isScrubbing = false;
+                let assetsReady = false;
+                const objectUrls = [];
+
+                const showLoadStatus = (message) => {
+                    if (!loadStatus) return;
+                    loadStatus.textContent = message;
+                    if (progressRow) progressRow.classList.remove('is-ready');
+                };
+                const hideLoadStatus = () => {
+                    if (progressRow) progressRow.classList.add('is-ready');
+                };
+
+                if (progress) progress.disabled = true;
+
+                for (const video of videos) {
+                    video.muted = true;
+                    video.defaultMuted = true;
+                    video.loop = true;
+                    video.playsInline = true;
+                    video.preload = 'auto';
+                    video.setAttribute('muted', '');
+                    video.setAttribute('loop', '');
+                    video.setAttribute('playsinline', '');
+                }
+
+                const duration = () => {
+                    const validDurations = videos
+                        .map((video) => video.duration)
+                        .filter((value) => Number.isFinite(value) && value > 0);
+                    return validDurations.length > 0 ? Math.min(...validDurations) : 0;
+                };
+                const updateProgress = (time) => {
+                    const d = duration();
+                    if (d <= 0) return;
+                    const target = ((time % d) + d) % d;
+                    const percent = target / d * 100;
+                    if (progress) progress.value = String(percent);
+                    if (progressValue) progressValue.textContent = `${Math.round(percent)}%`;
+                };
+                const seekToPercent = (percent) => {
+                    if (!assetsReady) return;
+                    const d = duration();
+                    if (d <= 0) return;
+                    const target = Math.max(0, Math.min(100, percent)) / 100 * d;
+                    for (const video of videos) {
+                        if (video.readyState < 1) continue;
+                        video.currentTime = target;
+                        if (Math.abs(video.currentTime - target) > 0.25) {
+                            const retrySeek = () => {
+                                if (video.readyState >= 1) video.currentTime = target;
+                            };
+                            video.addEventListener('canplaythrough', retrySeek, { once: true });
+                            video.addEventListener('progress', retrySeek, { once: true });
+                            window.setTimeout(retrySeek, 250);
+                            window.setTimeout(retrySeek, 750);
+                        }
+                    }
+                    updateProgress(target);
+                };
+
+                const playVideos = () => {
+                    if (!assetsReady || isScrubbing) return;
+                    syncVideoTimes(videos[0]);
+                    const attempts = videos.map((video) => video.play());
+                    Promise.allSettled(attempts).then((results) => {
+                        if (results.some((result) => result.status === 'rejected')) {
+                            showLoadStatus('Click any Step 3 video to start synced playback.');
+                        } else {
+                            hideLoadStatus();
+                        }
+                    });
+                };
+                const pauseVideos = () => {
+                    for (const video of videos) {
+                        video.pause();
+                    }
+                };
+                const syncVideoTimes = (reference = videos[0]) => {
+                    if (!assetsReady) return;
+                    if (!reference || reference.readyState < 1) return;
+                    for (const video of videos) {
+                        if (video === reference || video.readyState < 1) continue;
+                        if (Math.abs(video.currentTime - reference.currentTime) > 0.08) {
+                            video.currentTime = reference.currentTime;
+                        }
+                    }
+                };
+                const toggleVideos = (reference) => {
+                    if (!assetsReady) return;
+                    if (videos.some((video) => video.paused)) {
+                        syncVideoTimes(reference);
+                        playVideos();
+                    } else {
+                        pauseVideos();
+                    }
+                };
+                const finishScrub = () => {
+                    if (!isScrubbing) return;
+                    isScrubbing = false;
+                    playVideos();
+                };
+                const waitForMetadata = (video) => new Promise((resolve, reject) => {
+                    if (video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0) {
+                        resolve();
+                        return;
+                    }
+                    const onLoaded = () => {
+                        cleanup();
+                        resolve();
+                    };
+                    const onError = () => {
+                        cleanup();
+                        reject(new Error(`Failed to load ${video.dataset.syncVideoSrc || video.src}`));
+                    };
+                    const cleanup = () => {
+                        video.removeEventListener('loadedmetadata', onLoaded);
+                        video.removeEventListener('error', onError);
+                    };
+                    video.addEventListener('loadedmetadata', onLoaded, { once: true });
+                    video.addEventListener('error', onError, { once: true });
+                });
+                const loadVideoBlob = async (video) => {
+                    const rawSource = video.dataset.syncVideoSrc || video.getAttribute('src');
+                    if (!rawSource) throw new Error('Missing Step 3 video source');
+                    const source = new URL(rawSource, window.location.href).href;
+                    try {
+                        const response = await fetch(source, { cache: 'force-cache' });
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                        const blob = await response.blob();
+                        const objectUrl = URL.createObjectURL(blob);
+                        objectUrls.push(objectUrl);
+                        video.src = objectUrl;
+                    } catch (error) {
+                        console.warn('Falling back to streamed Step 3 video source:', source, error);
+                        video.src = source;
+                    }
+                    video.load();
+                    await waitForMetadata(video);
+                };
+                const loadAllVideos = async () => {
+                    let loadedCount = 0;
+                    showLoadStatus(`Loading Step 3 videos before synced playback... 0/${videos.length}`);
+                    try {
+                        await Promise.all(videos.map(async (video) => {
+                            await loadVideoBlob(video);
+                            loadedCount += 1;
+                            showLoadStatus(`Loading Step 3 videos before synced playback... ${loadedCount}/${videos.length}`);
+                        }));
+                        assetsReady = true;
+                        if (progress) progress.disabled = false;
+                        seekToPercent(0);
+                        hideLoadStatus();
+                        playVideos();
+                    } catch (error) {
+                        console.warn('Could not prepare synced Step 3 videos:', error);
+                        showLoadStatus('Could not preload all Step 3 videos. Reload and try again.');
+                    }
+                };
+
+                for (const video of videos) {
+                    video.addEventListener('loadedmetadata', () => updateProgress(videos[0].currentTime));
+                    video.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        toggleVideos(video);
+                    });
+                }
+                videos[0].addEventListener('timeupdate', () => {
+                    if (!isScrubbing) {
+                        syncVideoTimes(videos[0]);
+                        updateProgress(videos[0].currentTime);
+                    }
+                });
+
+                if (progress) {
+                    progress.addEventListener('pointerdown', () => {
+                        isScrubbing = true;
+                        pauseVideos();
+                    });
+                    window.addEventListener('pointerup', () => {
+                        if (isScrubbing) finishScrub();
+                    });
+                    progress.addEventListener('pointerup', finishScrub);
+                    progress.addEventListener('pointercancel', finishScrub);
+                    progress.addEventListener('blur', finishScrub);
+                    progress.addEventListener('input', () => {
+                        isScrubbing = true;
+                        pauseVideos();
+                        seekToPercent(Number(progress.value));
+                    });
+                    progress.addEventListener('change', finishScrub);
+                }
+                window.addEventListener('beforeunload', () => {
+                    for (const objectUrl of objectUrls) {
+                        URL.revokeObjectURL(objectUrl);
+                    }
+                }, { once: true });
+                loadAllVideos();
+            }
+        }
+
+        function initPlaybackRateVideos() {
+            const videos = document.querySelectorAll('[data-playback-rate]');
+            for (const video of videos) {
+                const playbackRate = Number(video.dataset.playbackRate || 1);
+                const setPlaybackRate = () => {
+                    video.playbackRate = playbackRate;
+                };
+                if (video.readyState >= 1) setPlaybackRate();
+                else video.addEventListener('loadedmetadata', setPlaybackRate, { once: true });
+            }
+        }
+
+        function initHoverControlsVideos() {
+            for (const video of document.querySelectorAll('video.hover-controls')) {
+                const showControls = () => video.setAttribute('controls', 'controls');
+                const hideControls = () => video.removeAttribute('controls');
+                hideControls();
+                video.addEventListener('mouseenter', showControls);
+                video.addEventListener('mouseleave', hideControls);
+                video.addEventListener('focus', showControls);
+                video.addEventListener('blur', hideControls);
+                video.addEventListener('touchstart', showControls, { passive: true });
+            }
+        }
+
+        function initMethodVideos() {
+            initRerunLinks();
+            initPlaybackRateVideos();
+            initHoverControlsVideos();
+            initSyncedVideos();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMethodVideos);
+        } else {
+            initMethodVideos();
+        }
+    })();
+</script>
+<script type="module" src="./static/js/synced_pointcloud_viewer.js"></script>
+</body>
+</html>

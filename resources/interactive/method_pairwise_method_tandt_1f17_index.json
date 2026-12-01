@@ -1,0 +1,10 @@
+[
+  {
+    "pair": "view0-view1",
+    "slug": "view0_view1",
+    "manifest": "./resources/interactive/method_pairwise_method_tandt_1f17_view0_view1/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_tandt_1f17_view0_view1",
+    "firstPassMeanError": 0.023889722302556038,
+    "sfmConditionedMeanError": 0.013991711661219597
+  }
+]

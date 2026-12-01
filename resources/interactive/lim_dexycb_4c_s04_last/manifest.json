@@ -1,0 +1,61 @@
+{
+  "title": "dexycb_lt2m_4c limitation scene",
+  "dataset": "dexycb_lt2m_4c",
+  "sequence": "20200903-subject-04__20200903_104428__last__f00023",
+  "errorMax": 10,
+  "errorUnit": "cm",
+  "errorScaleLabel": "3D error: 0-10 cm",
+  "maxPointsPerCloud": 18000,
+  "pixelStride": 3,
+  "pointSize": 2.0,
+  "gtPointSize": 1.5,
+  "gtOpacity": 1.0,
+  "camera": {
+    "near": 0.001,
+    "far": 1000.0,
+    "position": [
+      0.34814,
+      -0.69575,
+      -0.41734
+    ],
+    "target": [
+      -0.08343,
+      0.12741,
+      -0.23148
+    ],
+    "up": [
+      -0.66308,
+      -0.1838,
+      -0.72563
+    ],
+    "navigationSpeed": 0.5213,
+    "viewIndex": 0
+  },
+  "methods": [
+    {
+      "id": "pi3x",
+      "label": "Pi3X",
+      "subtitle": "feed-forward",
+      "errorPly": "pi3x_error_10cm.ply",
+      "score": "auc@10cm=83.0"
+    },
+    {
+      "id": "sfm_scaffold",
+      "label": "SfM scaffold",
+      "subtitle": "DLT support",
+      "errorPly": "sfm_scaffold_error_10cm.ply",
+      "score": "auc@10cm=9.9"
+    },
+    {
+      "id": "scaffold3d",
+      "label": "Scaffold3D",
+      "subtitle": "SfM-conditioned",
+      "errorPly": "scaffold3d_error_10cm.ply",
+      "score": "auc@10cm=69.4"
+    }
+  ],
+  "overlays": {
+    "gtRgbPly": "gt_rgb.ply"
+  },
+  "vertexStride": 4
+}

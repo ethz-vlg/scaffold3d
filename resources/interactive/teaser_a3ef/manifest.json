@@ -1,0 +1,58 @@
+{
+  "title": "ETH3D teaser scene",
+  "dataset": "eth3d_4",
+  "sequence": "a3efb836ab0f4910",
+  "pointSize": 2.2,
+  "gtPointSize": 1.8,
+  "gtOpacity": 1.0,
+  "gtOverlapPointSize": 2.0,
+  "gtOverlapOpacity": 0.52,
+  "camera": {
+    "near": 0.001,
+    "far": 1000.0,
+    "target": [
+      8.83141,
+      5.00497,
+      -2.69905
+    ],
+    "position": [
+      8.83141,
+      -17.57306,
+      5.51115
+    ],
+    "navigationSpeed": 9.23647
+  },
+  "methods": [
+    {
+      "id": "no_conditioning",
+      "label": "Conditioning-free",
+      "subtitle": "(VGGT)",
+      "errorPly": "no_conditioning_error_50cm.ply",
+      "score": "auc@10cm=30.3"
+    },
+    {
+      "id": "sfm_scaffold",
+      "label": "SfM Scaffold",
+      "subtitle": "(RoMaV2 BA+DLT)",
+      "errorPly": "sfm_scaffold_constant.ply",
+      "score": "auc@10cm=52.8"
+    },
+    {
+      "id": "scaffold3d",
+      "label": "Scaffold3D",
+      "subtitle": "(ours, SfM-conditioned)",
+      "errorPly": "scaffold3d_error_50cm.ply",
+      "score": "auc@10cm=69.4"
+    }
+  ],
+  "overlays": {
+    "gtRgbPly": "gt_rgb.ply",
+    "gtOverlapPly": "gt_overlap.ply"
+  },
+  "errorMax": 50,
+  "errorUnit": "cm",
+  "errorScaleLabel": "3D error: 0-50 cm",
+  "maxPointsPerCloud": 25000,
+  "pixelStride": 2,
+  "vertexStride": 3
+}

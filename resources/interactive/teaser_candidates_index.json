@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "eth3d_4",
+    "sequence": "a3efb836ab0f4910",
+    "slug": "teaser_pick_eth3d_4__a3ef",
+    "title": "ETH3D",
+    "tag": "Cross-domain",
+    "tagClass": "is-cd",
+    "subtitle": "Outdoor geometry with large planar structures.",
+    "label": "ETH3D / a3efb836ab0f4910",
+    "manifest": "./resources/interactive/teaser_pick_eth3d_4__a3ef/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/teaser_pick_eth3d_4__a3ef"
+  },
+  {
+    "dataset": "eth3d_4",
+    "sequence": "aa1f76691dc92516",
+    "slug": "teaser_pick_eth3d_4__aa1f",
+    "title": "ETH3D",
+    "tag": "Cross-domain",
+    "tagClass": "is-cd",
+    "subtitle": "Outdoor geometry with large planar structures.",
+    "label": "ETH3D / aa1f76691dc92516",
+    "manifest": "./resources/interactive/teaser_pick_eth3d_4__aa1f/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/teaser_pick_eth3d_4__aa1f"
+  }
+]

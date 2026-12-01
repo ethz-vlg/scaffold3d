@@ -1,0 +1,50 @@
+[
+  {
+    "pair": "view0-view1",
+    "slug": "view0_view1",
+    "manifest": "./resources/interactive/method_pairwise_a3ef_view0_view1/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view0_view1",
+    "firstPassMeanError": 0.030656365677714348,
+    "sfmConditionedMeanError": 0.011396143585443497
+  },
+  {
+    "pair": "view0-view2",
+    "slug": "view0_view2",
+    "manifest": "./resources/interactive/method_pairwise_a3ef_view0_view2/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view0_view2",
+    "firstPassMeanError": 0.04118697717785835,
+    "sfmConditionedMeanError": 0.01251364778727293
+  },
+  {
+    "pair": "view0-view3",
+    "slug": "view0_view3",
+    "manifest": "./resources/interactive/method_pairwise_a3ef_view0_view3/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view0_view3",
+    "firstPassMeanError": 0.03512135520577431,
+    "sfmConditionedMeanError": 0.018497468903660774
+  },
+  {
+    "pair": "view1-view2",
+    "slug": "view1_view2",
+    "manifest": "./resources/interactive/method_pairwise_a3ef_view1_view2/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view1_view2",
+    "firstPassMeanError": 0.02143223024904728,
+    "sfmConditionedMeanError": 0.011059723794460297
+  },
+  {
+    "pair": "view1-view3",
+    "slug": "view1_view3",
+    "manifest": "./resources/interactive/method_pairwise_a3ef_view1_view3/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view1_view3",
+    "firstPassMeanError": 0.03720943257212639,
+    "sfmConditionedMeanError": 0.017055468633770943
+  },
+  {
+    "pair": "view2-view3",
+    "slug": "view2_view3",
+    "manifest": "./resources/interactive/method_pairwise_a3ef_view2_view3/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_a3ef_view2_view3",
+    "firstPassMeanError": 0.035212304443120956,
+    "sfmConditionedMeanError": 0.01870475336909294
+  }
+]

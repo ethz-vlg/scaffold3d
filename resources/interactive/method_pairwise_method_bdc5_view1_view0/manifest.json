@@ -1,0 +1,61 @@
+{
+  "title": "SfM-conditioned pointmap predictor",
+  "dataset": "eth3d_4",
+  "sequence": "bdc5e6fed509f776",
+  "pair": "view1->view0",
+  "errorScaleTitle": "normalized point error",
+  "errorScaleLabels": false,
+  "errorMax": 0.05,
+  "errorUnit": "",
+  "pointSize": 2.2,
+  "gtPointSize": 1.6,
+  "gtOpacity": 0.34,
+  "pixelStride": 2,
+  "camera": {
+    "near": 0.001,
+    "far": 1000.0,
+    "position": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "target": [
+      -0.0,
+      -0.0,
+      2.30898
+    ],
+    "up": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "navigationSpeed": 0.54731,
+    "sourceView": 1
+  },
+  "methods": [
+    {
+      "id": "first_pass",
+      "label": "First pass",
+      "subtitle": "unconditioned pointmaps",
+      "errorPly": "first_pass_error.ply",
+      "score": "mean error=0.256"
+    },
+    {
+      "id": "sfm_scaffold",
+      "label": "SfM scaffold",
+      "subtitle": "projected DLT support",
+      "errorPly": "sfm_scaffold.ply",
+      "score": "support=14,917 pts"
+    },
+    {
+      "id": "sfm_conditioned",
+      "label": "SfM-conditioned",
+      "subtitle": "point-token injection",
+      "errorPly": "sfm_conditioned_error.ply",
+      "score": "mean error=0.141"
+    }
+  ],
+  "overlays": {
+    "gtRgbPly": "gt_rgb.ply"
+  }
+}

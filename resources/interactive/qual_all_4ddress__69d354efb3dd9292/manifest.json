@@ -1,0 +1,78 @@
+{
+  "title": "4D-DRESS qualitative scene",
+  "dataset": "4ddress",
+  "sequence": "69d354efb3dd9292",
+  "errorMax": 10,
+  "errorUnit": "cm",
+  "errorScaleLabel": "3D error: 0-10 cm",
+  "maxPointsPerCloud": 25000,
+  "pixelStride": 5,
+  "pointSize": 2.0,
+  "gtPointSize": 1.5,
+  "gtOpacity": 0.32,
+  "gtOverlapPointSize": 1.8,
+  "gtOverlapOpacity": 0.5,
+  "camera": {
+    "near": 0.001,
+    "far": 1000.0,
+    "target": [
+      0.00104,
+      0.01041,
+      0.00694
+    ],
+    "position": [
+      0.00104,
+      -1.90354,
+      0.70292
+    ],
+    "navigationSpeed": 0.78298
+  },
+  "methods": [
+    {
+      "id": "vggt",
+      "label": "VGGT",
+      "subtitle": "(feed-forward)",
+      "errorPly": "vggt_error_10cm.ply",
+      "score": "auc@10cm=74.6"
+    },
+    {
+      "id": "pi3x",
+      "label": "Pi3X",
+      "subtitle": "(feed-forward)",
+      "errorPly": "pi3x_error_10cm.ply",
+      "score": "auc@10cm=11.9"
+    },
+    {
+      "id": "pi3x_cond",
+      "label": "Pi3X + SfM",
+      "subtitle": "",
+      "errorPly": "pi3x_cond_error_10cm.ply",
+      "score": "auc@10cm=89.2"
+    },
+    {
+      "id": "ggpt_pi3x",
+      "label": "GGPT (Pi3X)",
+      "subtitle": "",
+      "errorPly": "ggpt_pi3x_error_10cm.ply",
+      "score": "auc@10cm=92.6"
+    },
+    {
+      "id": "pow3r_cond",
+      "label": "Pow3R + SfM",
+      "subtitle": "",
+      "errorPly": "pow3r_cond_error_10cm.ply",
+      "score": "auc@10cm=95.5"
+    },
+    {
+      "id": "scaffold3d",
+      "label": "Scaffold3D",
+      "subtitle": "",
+      "errorPly": "scaffold3d_error_10cm.ply",
+      "score": "auc@10cm=95.4"
+    }
+  ],
+  "overlays": {
+    "gtRgbPly": "gt_rgb.ply",
+    "gtOverlapPly": "gt_overlap.ply"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "SfM-conditioned pointmap predictor",
+  "dataset": "eth3d_4",
+  "sequence": "a3efb836ab0f4910",
+  "pair": "view0-view2",
+  "errorScaleTitle": "normalized point error",
+  "errorScaleLabels": false,
+  "errorMax": 0.05,
+  "errorUnit": "",
+  "pointSize": 2.2,
+  "gtPointSize": 1.6,
+  "gtOpacity": 1.0,
+  "pixelStride": 2,
+  "camera": {
+    "near": 0.001,
+    "far": 1000.0,
+    "position": [
+      0.00536,
+      0.00191,
+      -0.25422
+    ],
+    "target": [
+      -0.04828,
+      0.00313,
+      1.23693
+    ],
+    "up": [
+      0.00418,
+      -0.99999,
+      0.00096
+    ],
+    "navigationSpeed": 0.25712,
+    "sourceView": 2
+  },
+  "methods": [
+    {
+      "id": "first_pass",
+      "label": "First pass",
+      "subtitle": "unconditioned pointmaps",
+      "errorPly": "first_pass_error.ply",
+      "score": "mean error=0.041"
+    },
+    {
+      "id": "sfm_scaffold",
+      "label": "SfM scaffold",
+      "subtitle": "projected DLT support",
+      "errorPly": "sfm_scaffold.ply",
+      "score": "support=88,000 pts"
+    },
+    {
+      "id": "sfm_conditioned",
+      "label": "SfM-conditioned",
+      "subtitle": "point-token injection",
+      "errorPly": "sfm_conditioned_error.ply",
+      "score": "mean error=0.013"
+    }
+  ],
+  "overlays": {
+    "gtRgbPly": "gt_rgb.ply"
+  },
+  "maxPointsPerCloud": 12000,
+  "vertexStride": 3
+}

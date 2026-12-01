@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Scaffold3D icon">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="440" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f7a5a"/>
+      <stop offset="1" stop-color="#13221d"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="112" y1="118" x2="406" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8fff3"/>
+      <stop offset="1" stop-color="#86d6b4"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#07120e" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M88 414 C128 342 152 244 92 96 C174 120 247 90 320 66 C348 148 394 200 438 250 C381 312 356 373 370 438 C278 396 183 392 88 414Z" fill="#f6f1e7" opacity="0.10"/>
+
+  <g filter="url(#softShadow)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 185 L256 122 L364 185 L364 325 L256 390 L148 325 Z" fill="none" stroke="url(#edge)" stroke-width="22"/>
+    <path d="M148 185 L256 255 L364 185 M256 255 L256 390 M148 325 L256 255 L364 325" fill="none" stroke="#bfe8d4" stroke-width="16" opacity="0.92"/>
+    <path d="M256 122 L256 255" fill="none" stroke="#f0c27a" stroke-width="18" opacity="0.98"/>
+  </g>
+
+  <g>
+    <circle cx="148" cy="185" r="23" fill="#f0c27a"/>
+    <circle cx="256" cy="122" r="23" fill="#e8fff3"/>
+    <circle cx="364" cy="185" r="23" fill="#f0c27a"/>
+    <circle cx="148" cy="325" r="23" fill="#86d6b4"/>
+    <circle cx="256" cy="390" r="23" fill="#e8fff3"/>
+    <circle cx="364" cy="325" r="23" fill="#86d6b4"/>
+    <circle cx="256" cy="255" r="27" fill="#ffffff"/>
+  </g>
+</svg>

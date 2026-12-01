@@ -1,0 +1,98 @@
+[
+  {
+    "pair": "view0-view1",
+    "slug": "view0_view1",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view0_view1/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view0_view1",
+    "firstPassMeanError": 0.039023105055093765,
+    "sfmConditionedMeanError": 0.045178793370723724
+  },
+  {
+    "pair": "view0-view2",
+    "slug": "view0_view2",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view0_view2/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view0_view2",
+    "firstPassMeanError": 0.032374002039432526,
+    "sfmConditionedMeanError": 0.018984271213412285
+  },
+  {
+    "pair": "view0-view3",
+    "slug": "view0_view3",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view0_view3/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view0_view3",
+    "firstPassMeanError": 0.033399343490600586,
+    "sfmConditionedMeanError": 0.032030265778303146
+  },
+  {
+    "pair": "view1-view2",
+    "slug": "view1_view2",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view1_view2/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view1_view2",
+    "firstPassMeanError": 0.017008880153298378,
+    "sfmConditionedMeanError": 0.020411796867847443
+  },
+  {
+    "pair": "view1-view3",
+    "slug": "view1_view3",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view1_view3/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view1_view3",
+    "firstPassMeanError": 0.032581280916929245,
+    "sfmConditionedMeanError": 0.021197335794568062
+  },
+  {
+    "pair": "view2-view3",
+    "slug": "view2_view3",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view2_view3/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view2_view3",
+    "firstPassMeanError": 0.01515471376478672,
+    "sfmConditionedMeanError": 0.022356081753969193
+  },
+  {
+    "pair": "view1->view0",
+    "slug": "view1_view0",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view1_view0/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view1_view0",
+    "firstPassMeanError": 0.03508923575282097,
+    "sfmConditionedMeanError": 0.024155108258128166
+  },
+  {
+    "pair": "view2->view0",
+    "slug": "view2_view0",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view2_view0/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view2_view0",
+    "firstPassMeanError": 0.021341845393180847,
+    "sfmConditionedMeanError": 0.01849931851029396
+  },
+  {
+    "pair": "view3->view0",
+    "slug": "view3_view0",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view3_view0/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view3_view0",
+    "firstPassMeanError": 0.03271728754043579,
+    "sfmConditionedMeanError": 0.032456234097480774
+  },
+  {
+    "pair": "view2->view1",
+    "slug": "view2_view1",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view2_view1/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view2_view1",
+    "firstPassMeanError": 0.023250631988048553,
+    "sfmConditionedMeanError": 0.016866348683834076
+  },
+  {
+    "pair": "view3->view1",
+    "slug": "view3_view1",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view3_view1/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view3_view1",
+    "firstPassMeanError": 0.015906279906630516,
+    "sfmConditionedMeanError": 0.01847742684185505
+  },
+  {
+    "pair": "view3->view2",
+    "slug": "view3_view2",
+    "manifest": "./resources/interactive/method_pairwise_method_4121_view3_view2/manifest.json",
+    "assetRoot": "https://huggingface.co/ethz-vlg/scaffold3d/resolve/ae4de499fd9af28aa43271dafd43e1a22fa0541a/interactive/method_pairwise_method_4121_view3_view2",
+    "firstPassMeanError": 0.010513313114643097,
+    "sfmConditionedMeanError": 0.012423611246049404
+  }
+]
